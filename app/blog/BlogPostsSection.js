@@ -33,7 +33,7 @@ export default function BlogPostsSection({ posts }) {
           <Card
             key={post.slug}
             type="post"
-            tag={post.tag || "ARTIGO"}
+            tag={toTitleCase(post.tag || "Artigo")}
             title={post.title}
             description={post.description}
             href={`/blog/${post.slug}`}

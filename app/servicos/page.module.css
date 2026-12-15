@@ -31,11 +31,9 @@
 .processNumber {
   display: block;
   margin-bottom: 16px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-label);
-  letter-spacing: 0.05em;
-  color: var(--color-primary);
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }
 
 .processStep h3 {

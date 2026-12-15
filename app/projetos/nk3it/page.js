@@ -31,7 +31,7 @@ export default function NK3IT() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>CLIENTE · INSTITUCIONAL</p>
+          <p className={styles.meta}>Cliente · Institucional</p>
           <h1 className={styles.heroTitle}>NK3IT</h1>
           <p className={styles.heroDescription}>
             Site institucional para a NK3IT, empresa de infraestrutura e suporte de TI: gestão de cloud, backup, segurança e Microsoft 365 para empresas que não podem parar. O desafio era transmitir a mesma confiabilidade que a NK3IT entrega há 21 anos no mercado.

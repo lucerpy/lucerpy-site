@@ -31,7 +31,7 @@ export default function Torqx() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>E-COMMERCE</p>
+          <p className={styles.meta}>E-commerce</p>
           <h1 className={styles.heroTitle}>Torqx Testing Equipment</h1>
           <p className={styles.heroDescription}>
             Loja Shopify para a Torqx, distribuidora exclusiva da AW Dynamometer na América Latina — equipamentos de teste para tratores e motores usados por marcas como John Deere, Case IH e New Holland. Um catálogo técnico que precisa vender para engenheiro, não para consumidor final.

@@ -31,7 +31,7 @@ export default function CaventEngenharia() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>DESTAQUE</p>
+          <p className={styles.meta}>Institucional</p>
           <h1 className={styles.heroTitle}>Cavent Engenharia</h1>
           <p className={styles.heroDescription}>
             Redesign completo do site institucional focado em conversão de leads B2B. A Cavent precisava transmitir a mesma autoridade e precisão que aplicam em seus projetos de engenharia.

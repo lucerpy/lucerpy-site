@@ -31,7 +31,7 @@ export default function EduardoSerpa() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>LANDING PAGE · PORTFÓLIO PESSOAL</p>
+          <p className={styles.meta}>Landing page · Portfólio pessoal</p>
           <h1 className={styles.heroTitle}>Eduardo Serpa</h1>
           <p className={styles.heroDescription}>
             Portfólio pessoal de Eduardo Serpa, fundador da Lucerpy: currículo, stack técnica, experiência profissional, projetos reais e automações publicadas em código aberto, tudo numa única página de rolagem. Veja o site no ar em{' '}

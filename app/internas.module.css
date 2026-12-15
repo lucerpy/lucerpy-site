@@ -16,10 +16,7 @@
 
 /* Linha de contexto em mono, sem moldura (substitui o selo em cima do título) */
 .meta {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }

@@ -88,7 +88,7 @@ export default function ConceitoMetais() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>E-COMMERCE · SHOPIFY · REBRANDING</p>
+          <p className={styles.meta}>E-commerce · Shopify · Rebranding</p>
           <h1 className={styles.heroTitle}>Conceito Metais</h1>
           <p className={styles.heroDescription}>
             A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar. Migramos tudo para a Shopify com uma nova identidade visual, redesenhamos cada página e mapeamos cada URL antiga para o novo endereço, para a loja não perder o que já tinha conquistado no Google.

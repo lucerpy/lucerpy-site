@@ -31,7 +31,7 @@ export default function Weaver() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>CLIENTE · E-COMMERCE</p>
+          <p className={styles.meta}>Cliente · E-commerce</p>
           <h1 className={styles.heroTitle}>Weaver</h1>
           <p className={styles.heroDescription}>
             E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca. O desafio era vender produto sem perder a autenticidade da cena — nada de loja genérica com cara de catálogo.

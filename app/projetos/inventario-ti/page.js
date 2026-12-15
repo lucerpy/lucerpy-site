@@ -31,7 +31,7 @@ export default function InventarioTI() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>CONCEITO · SAAS</p>
+          <p className={styles.meta}>Conceito · SaaS</p>
           <h1 className={styles.heroTitle}>Inventário de TI</h1>
           <p className={styles.heroDescription}>
             Exercício autoral: um dashboard completo para times de TI controlarem cada equipamento da empresa — notebooks, monitores, celulares, servidores — do cadastro até a devolução, com visão em tempo real de onde está tudo e com quem.

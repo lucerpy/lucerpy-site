@@ -123,11 +123,8 @@
 .infoLabel {
   display: block;
   margin-bottom: 4px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-label);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 

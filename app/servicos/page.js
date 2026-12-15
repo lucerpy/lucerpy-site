@@ -30,7 +30,7 @@ const SERVICES = [
     size: 'sm',
     title: 'Integrações',
     description: 'Conectamos seu site a qualquer plataforma: CRM, ERP, APIs de pagamento, e-mail marketing e ferramentas customizadas.',
-    image: '/cases/torqx/torqx-check.jpg',
+    image: '/cases/torqx/torqx-form.jpg',
   },
   {
     size: 'xl',

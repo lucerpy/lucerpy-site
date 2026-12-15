@@ -26,7 +26,7 @@ export default function GuiaLMS() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>INSTITUCIONAL</p>
+          <p className={styles.meta}>Institucional</p>
           <h1 className={styles.heroTitle}>GuiaLMS</h1>
           <p className={styles.heroDescription}>
             Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico pra quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.

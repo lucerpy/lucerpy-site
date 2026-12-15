@@ -1,9 +1,6 @@
 .meta {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -72,17 +69,16 @@
     gap: 32px;
   }
   .stacked .featureText {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
     gap: 16px 48px;
+  }
+  .stacked .featureText > .meta {
+    grid-column: 1 / -1;
   }
   .stacked .featureTitle {
     font-size: var(--text-h1-sm);
-  }
-  .stacked .featureDesc {
-    flex: 1 1 320px;
   }
   .stacked .featureMedia {
     order: 2;

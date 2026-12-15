@@ -15,11 +15,8 @@
 
 .meta {
   margin-bottom: 24px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -174,11 +171,9 @@
 .itemLabel {
   display: block;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--color-primary);
+  font-weight: 600;
+  color: var(--color-text-muted);
   margin-bottom: 8px;
-  text-transform: uppercase;
 }
 
 .mobileSection {
@@ -236,8 +231,8 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-light);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 

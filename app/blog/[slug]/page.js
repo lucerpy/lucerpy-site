@@ -50,6 +50,12 @@ export async function generateStaticParams() {
   }));
 }
 
+// SEO e IA ficam em maiúsculas; o resto em texto normal
+function formatTag(tag) {
+  if (tag.length <= 3) return tag.toUpperCase();
+  return tag.charAt(0).toUpperCase() + tag.slice(1).toLowerCase();
+}
+
 export default async function Post({ params }) {
   const { slug } = await params;
   const postData = await getPostData(slug);
@@ -103,7 +109,7 @@ export default async function Post({ params }) {
       <header className={styles.header}>
         <div className="container">
           <Link href="/blog" className={styles.backLink}>← Voltar para o blog</Link>
-          <p className={styles.meta}>{postData.tag || 'ARTIGO'}</p>
+          <p className={styles.meta}>{formatTag(postData.tag || 'Artigo')}</p>
           <h1 className={styles.title}>{postData.title}</h1>
           <p className={styles.description}>{postData.description}</p>
           <div className={styles.authorRow}>
