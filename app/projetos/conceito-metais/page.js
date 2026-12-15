@@ -1,6 +1,6 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
-import ScreenReveal from '../ScreenReveal';
+import ScreenReveal from '@/components/ScreenReveal/ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 

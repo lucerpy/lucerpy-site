@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
@@ -7,7 +6,7 @@ import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import Stat from '@/components/Stat/Stat';
 import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import ScreenReveal from '../projetos/ScreenReveal';
+import ServiceBands from '@/components/ServiceBands/ServiceBands';
 
 // Cada serviço mostra uma tela real. Nome do projeto só onde o case comprova o serviço.
 const SERVICES = [
@@ -81,23 +80,7 @@ export default function Servicos() {
 
       <section className={base.section}>
         <div className="container">
-          {SERVICES.map((svc, i) => (
-            <article key={svc.title} className={`${styles.band} ${styles[svc.size]} ${i % 2 ? styles.flip : ''}`}>
-              <div className={styles.bandText}>
-                <h2 className={styles.bandTitle}>{svc.title}</h2>
-                <p className={styles.bandDesc}>{svc.description}</p>
-                {svc.project && (
-                  <p className={styles.bandCaption}>
-                    <span className={base.meta}>Em projeto</span>
-                    <Link href={svc.href} className={styles.bandLink}>{svc.project}</Link>
-                  </p>
-                )}
-              </div>
-              <div className={styles.bandMedia}>
-                <ScreenReveal src={svc.image} alt={svc.project ? `${svc.project}: tela do projeto` : 'Tela de um projeto da Lucerpy'} priority={i === 0} />
-              </div>
-            </article>
-          ))}
+          <ServiceBands items={SERVICES} priorityFirst />
         </div>
       </section>
 

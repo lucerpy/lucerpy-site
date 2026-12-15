@@ -1,7 +1,7 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import ScreenReveal from '../ScreenReveal';
+import ScreenReveal from '@/components/ScreenReveal/ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 
 export const metadata = {
