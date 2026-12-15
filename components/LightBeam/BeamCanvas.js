@@ -1,13 +1,13 @@
 "use client";
 
-/* Farol: malha de pontos que um feixe lima acende. Canvas 2D, sem three.
+/* Feixe de luz: malha de pontos que um feixe lima acende. Canvas 2D, sem three.
    Toque/mouse apontam o feixe; rolagem abre o feixe e apaga a malha ao sair.
    Pausa fora da tela/aba, DPR <= 2, menos pontos no celular, parado com
    prefers-reduced-motion. */
 
 import { useEffect, useRef } from "react";
 
-export default function FarolBeam() {
+export default function BeamCanvas() {
   const ref = useRef(null);
 
   useEffect(() => {
