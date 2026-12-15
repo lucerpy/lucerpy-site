@@ -63,13 +63,13 @@ function initSilktide() {
 
   window.silktideConsentManager.init({
     backdrop: {
-      show: true,
+      show: false,
     },
     icon: {
       position: 'bottomLeft',
     },
     prompt: {
-      position: 'center',
+      position: 'bottomLeft',
     },
     consentTypes: [
       {

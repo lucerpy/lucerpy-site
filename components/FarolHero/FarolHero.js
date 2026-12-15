@@ -68,7 +68,7 @@ export default function FarolHero() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(55% 50% at 50% 45%, rgba(12,13,17,0.82) 0%, rgba(12,13,17,0.6) 60%, rgba(12,13,17,0) 100%)" }}
+        style={{ background: "radial-gradient(55% 50% at 50% 45%, rgba(12,13,17,0.62) 0%, rgba(12,13,17,0.35) 60%, rgba(12,13,17,0) 100%)" }}
       />
 
       <motion.div

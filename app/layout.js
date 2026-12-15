@@ -52,8 +52,16 @@ const SILKTIDE_THEME_CSS = `
   border-radius: 8px;
 }
 #stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #0C0D11; }
-#stcm-wrapper .stcm-button-secondary { background-color: transparent; border-color: #2D3039; color: #FFFFFF; }
-#stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #CCEC7B; }
+#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border-color: #2D3039; color: #FFFFFF; }
+#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #CCEC7B; }
+#stcm-wrapper #stcm-banner .stcm-reject-all { border: 1px solid #2D3039; color: #FFFFFF; }
+#stcm-wrapper #stcm-banner .stcm-actions { gap: 8px; }
+#stcm-wrapper #stcm-banner { left: 16px; right: auto; bottom: 16px; width: 440px; }
+@media (max-width: 640px) {
+  #stcm-wrapper #stcm-banner { width: auto; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; }
+  #stcm-wrapper #stcm-banner p { font-size: 13px; margin-bottom: 8px; }
+  #stcm-wrapper .stcm-button { min-height: 40px; padding: 8px 16px; }
+}
 #stcm-wrapper #stcm-modal { background-color: #16181F; border-radius: 16px; border: 1px solid #2D3039; }
 
 #stcm-icon {
