@@ -74,6 +74,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* acima de 1920px o texto cresce junto com a tela: 16px até 1920, 26px a 3440 (tudo em rem acompanha) */
+    font-size: clamp(16px, calc(16px + (100vw - 1920px) * 0.0066), 26px);
   }
 
   @media (prefers-reduced-motion: reduce) {

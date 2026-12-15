@@ -62,8 +62,13 @@
 
 /* Celular: título ocupa a largura toda, mas fica na parte escura embaixo */
 @media (max-width: 767px) {
+  .content {
+    gap: 16px;
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
   .title {
     max-width: none;
-    font-size: clamp(2.25rem, 9.5vw, 2.75rem);
+    font-size: clamp(2rem, 8.2vw, 2.5rem);
   }
 }

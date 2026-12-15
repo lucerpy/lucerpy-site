@@ -45,3 +45,19 @@
     margin-bottom: 0;
   }
 }
+
+/* O link tem 12px de respiro interno: puxa o texto para a margem do site */
+.action {
+  margin-left: -12px;
+}
+
+@media (min-width: 768px) {
+  .action {
+    margin-left: 0;
+    margin-right: -12px;
+  }
+  .stack .action {
+    margin-left: -12px;
+    margin-right: 0;
+  }
+}

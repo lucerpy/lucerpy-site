@@ -134,7 +134,7 @@ export default function Home() {
                 <Link href={`/blog/${post.slug}`} className={styles.post}>
                   <span className={styles.postThumb}>
                     {post.image && (
-                      <Image src={post.image} alt="" width={320} height={200} sizes="(max-width: 768px) 120px, 240px" className={styles.postImg} />
+                      <Image src={post.image} alt="" width={320} height={200} sizes="(max-width: 768px) 120px, 240px" loading="eager" className={styles.postImg} />
                     )}
                   </span>
                   <span className={styles.postText}>

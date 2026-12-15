@@ -12,7 +12,7 @@ export default function SectionHeader({ eyebrow, title, description, action, sta
         {description && <p className={styles.description}>{description}</p>}
       </div>
       {action && (
-        <Button href={action.href} variant="link" aria-label={action.ariaLabel}>
+        <Button href={action.href} variant="link" className={styles.action} aria-label={action.ariaLabel}>
           {action.label}
         </Button>
       )}
