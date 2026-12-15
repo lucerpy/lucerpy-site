@@ -20,6 +20,9 @@ export default function sitemap() {
     '/blog',
     '/contato',
     '/privacidade',
+    '/atendimento/privacidade',
+    '/atendimento/termos',
+    '/atendimento/exclusao-de-dados',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
