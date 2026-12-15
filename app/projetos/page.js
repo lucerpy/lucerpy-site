@@ -55,7 +55,7 @@ export default function Projetos() {
       </PageHero>
 
       <section className={base.section}>
-        <div className={`container ${base.wide}`}>
+        <div className="container">
           <div className={styles.showcase}>
             {SHOWCASE.map((p, i) => (
               <article key={p.slug} className={`${styles.feature} ${styles[LAYOUTS[i]]}`}>

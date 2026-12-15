@@ -23,8 +23,3 @@
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
-
-/* Telas largas (3440): o conteúdo cresce em vez de ficar numa coluna de 1200px */
-.wide.wide {
-  max-width: 1520px;
-}

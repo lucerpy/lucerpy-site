@@ -31,7 +31,7 @@ export default function QuemSomos() {
   return (
     <>
       <section className={styles.opening}>
-        <div className={`container ${base.wide}`}>
+        <div className="container">
           <h1 className={styles.title}>Nascemos para fazer diferente</h1>
           <p className={styles.lead}>Uma agência que une estratégia, design e tecnologia para transformar negócios em experiências memoráveis.</p>
 
@@ -58,7 +58,7 @@ export default function QuemSomos() {
             </article>
             <article className={styles.member}>
               <div className={styles.photo}>
-                <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 992px) 100vw, 50vw" priority className={styles.photoImg} />
+                <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 992px) 100vw, 50vw" priority className={`${styles.photoImg} ${styles.photoRound}`} />
               </div>
               <h2 className={styles.teamName}>Lucas Pereira</h2>
               <p className={styles.teamRole}>Especialista em automação e dados</p>
@@ -95,7 +95,7 @@ export default function QuemSomos() {
       </section>
 
       <section className={base.section}>
-        <div className={`container ${base.wide}`}>
+        <div className="container">
           <div className={styles.screens}>
             {SCREENS.map((s) => (
               <div key={s.src} className={styles.screen}>
@@ -129,23 +129,11 @@ export default function QuemSomos() {
         </div>
       </section>
 
-      <section className={`${base.section} ${base.surface}`}>
-        <div className="container">
-          <SectionHeader
-            title="Fazer o digital trabalhar para você"
-            description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito — estratégico, bonito e que converte. Esse é o nosso propósito."
-          />
-          <div className={styles.missionButtons}>
-            <Button href="/contato" variant="primary">Falar com a equipe</Button>
-            <Button href="/projetos" variant="secondary">Ver projetos</Button>
-          </div>
-        </div>
-      </section>
-
       <CtaBand
-        title="Vamos trabalhar juntos?"
-        description="Agora que você já conhece a equipe, conta pra gente o que você precisa. A primeira conversa é por nossa conta."
-        primary={{ href: '/contato', label: 'Agendar conversa' }}
+        title="Fazer o digital trabalhar para você"
+        description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito: estratégico, bonito e que converte. A primeira conversa é por nossa conta."
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
+        secondary={{ href: '/projetos', label: 'Ver projetos' }}
       />
     </>
   );

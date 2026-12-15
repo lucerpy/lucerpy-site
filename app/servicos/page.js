@@ -9,9 +9,10 @@ import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import ScreenReveal from '../projetos/ScreenReveal';
 
-// Cada serviço mostra uma tela real de um projeto que fez aquilo.
+// Cada serviço mostra uma tela real. Nome do projeto só onde o case comprova o serviço.
 const SERVICES = [
   {
+    size: 'xl',
     title: 'UX/UI Design',
     description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
     image: '/cases/conceito-metais/antes-depois/depois-inicio.jpg',
@@ -19,6 +20,7 @@ const SERVICES = [
     href: '/projetos/conceito-metais',
   },
   {
+    size: 'md',
     title: 'Sites & Landing Pages',
     description: 'Do portfólio institucional à landing de alta conversão. Rápidos, responsivos e otimizados para SEO desde o primeiro deploy.',
     image: '/cases/nk3it/tela1.jpg',
@@ -26,13 +28,13 @@ const SERVICES = [
     href: '/projetos/nk3it',
   },
   {
+    size: 'sm',
     title: 'Integrações',
     description: 'Conectamos seu site a qualquer plataforma: CRM, ERP, APIs de pagamento, e-mail marketing e ferramentas customizadas.',
     image: '/cases/torqx/torqx-check.jpg',
-    project: 'Torqx',
-    href: '/projetos/torqx',
   },
   {
+    size: 'xl',
     title: 'Automações',
     description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que economizam horas da sua equipe todo mês sem aumentar headcount.',
     image: '/cases/eduardo-serpa/automacoes.jpeg',
@@ -40,18 +42,16 @@ const SERVICES = [
     href: '/projetos/eduardo-serpa',
   },
   {
+    size: 'sm',
     title: 'Consultoria Digital',
     description: 'Não sabe por onde começar? Mapeamos o melhor caminho para o seu digital com estratégia clara e orientada a resultado.',
     image: '/cases/loren-metais/antes-depois/depois-inicio.jpg',
-    project: 'Loren Metais',
-    href: '/projetos/loren-metais',
   },
   {
+    size: 'md',
     title: 'Manutenção & Suporte',
     description: 'Planos de suporte contínuo para manter tudo sempre atualizado e funcionando com excelência e segurança.',
     image: '/cases/guialms/guialms-home.jpg',
-    project: 'GuiaLMS',
-    href: '/projetos/guialms',
   },
 ];
 
@@ -80,19 +80,21 @@ export default function Servicos() {
       </PageHero>
 
       <section className={base.section}>
-        <div className={`container ${base.wide}`}>
+        <div className="container">
           {SERVICES.map((svc, i) => (
-            <article key={svc.title} className={`${styles.band} ${i % 2 ? styles.flip : ''}`}>
+            <article key={svc.title} className={`${styles.band} ${styles[svc.size]} ${i % 2 ? styles.flip : ''}`}>
               <div className={styles.bandText}>
                 <h2 className={styles.bandTitle}>{svc.title}</h2>
                 <p className={styles.bandDesc}>{svc.description}</p>
-                <p className={styles.bandCaption}>
-                  <span className={base.meta}>Em projeto</span>
-                  <Link href={svc.href} className={styles.bandLink}>{svc.project}</Link>
-                </p>
+                {svc.project && (
+                  <p className={styles.bandCaption}>
+                    <span className={base.meta}>Em projeto</span>
+                    <Link href={svc.href} className={styles.bandLink}>{svc.project}</Link>
+                  </p>
+                )}
               </div>
               <div className={styles.bandMedia}>
-                <ScreenReveal src={svc.image} alt={`${svc.project}: tela do projeto`} priority={i === 0} />
+                <ScreenReveal src={svc.image} alt={svc.project ? `${svc.project}: tela do projeto` : 'Tela de um projeto da Lucerpy'} priority={i === 0} />
               </div>
             </article>
           ))}

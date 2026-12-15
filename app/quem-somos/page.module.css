@@ -58,6 +58,11 @@
   object-position: center 20%;
 }
 
+.photoRound {
+  /* o arquivo vem em círculo: amplia até o quadrado inscrito para o círculo sumir */
+  transform: scale(1.42);
+}
+
 .teamName {
   margin-top: 8px;
   font-size: var(--text-h2-sm);
@@ -148,11 +153,4 @@
   .cardsGrid {
     grid-template-columns: repeat(3, 1fr);
   }
-}
-
-.missionButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 32px;
 }
