@@ -31,8 +31,6 @@
   --text-h3: 1.5rem;       /* 24px */
   --text-body: 1rem;       /* 16px */
 
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-
   /* Rótulo (selo/eyebrow/legenda): um tamanho só */
   --text-label: 0.75rem;   /* 12px */
 

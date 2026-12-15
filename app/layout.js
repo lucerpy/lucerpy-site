@@ -1,4 +1,4 @@
-import { Outfit, Inter, JetBrains_Mono } from "next/font/google";
+import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/originkit/footer-02";
@@ -93,12 +93,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["500"],
-});
-
 export const metadata = {
   metadataBase: new URL("https://lucerpy.com.br"),
   title: {
@@ -181,7 +175,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="pt-BR"
-      className={`${outfit.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${outfit.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       <head>
