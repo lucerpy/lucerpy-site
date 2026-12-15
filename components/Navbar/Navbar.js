@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Button from '../Button/Button';
 import Logo from '../Logo/Logo';
@@ -19,7 +18,6 @@ const LINKS = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isHome = usePathname() === '/';
 
   // Transparente sobre a cena; ganha fundo só depois de rolar
   useEffect(() => {
@@ -31,7 +29,7 @@ export default function Navbar() {
 
   return (
     <header className={`${styles.header} ${scrolled || isOpen ? styles.solid : ''}`} style={{ viewTransitionName: 'site-header' }}>
-      <div className={`container ${isHome ? 'container-wide' : ''} ${styles.navContainer}`}>
+      <div className={`container ${styles.navContainer}`}>
         <div className={styles.brand}>
           <Logo />
           <span className={styles.tagline}>Tecnologia &amp; Design</span>

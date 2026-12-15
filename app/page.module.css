@@ -12,91 +12,165 @@
   border-block: 1px solid var(--color-border);
 }
 
-.surface {
-  background: var(--color-bg-light);
-  border-block: 1px solid var(--color-border);
+/* Serviços: nomes enormes que acendem com a luz */
+.services {
+  border-top: 1px solid var(--color-border);
 }
 
-/* Cartões sobre superfície: fundo escuro para dar contraste */
-.surface .bento > * {
-  background: var(--color-bg);
+.service {
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* A malha some para baixo */
-.fadeBottom {
+.serviceLink {
   position: relative;
-}
-
-/* Serviços: texto fixo à esquerda, cartões empilhados à direita */
-.servicesLayout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
-}
-
-.servicesStack {
-  display: flex;
-  flex-direction: column;
   gap: 16px;
-  position: relative;
-  padding-left: 24px;
+  align-items: center;
+  padding: 32px 0;
 }
 
-/* Linha vertical de luz que acende ao lado da pilha */
-.servicesStack::before {
+.serviceLink::after {
   content: '';
   position: absolute;
   left: 0;
-  top: 0;
-  width: 1px;
-  height: 0;
-  background: linear-gradient(to bottom, var(--color-primary), transparent);
+  bottom: -1px;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, var(--color-primary), transparent);
   box-shadow: 0 0 12px var(--color-primary);
-  transition: height 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition: width 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-[data-lit='true'].servicesStack::before {
-  height: 100%;
+.serviceName {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-muted);
+  transition: color 0.8s ease, text-shadow 0.8s ease;
 }
 
-/* Projetos e blog: um cartão grande e dois menores (o blog espelha) */
-.bento {
+.serviceDesc {
+  color: var(--color-text-muted);
+  max-width: 460px;
+}
+
+/* Sem mouse (celular): acende quando entra na tela */
+@media (hover: none) {
+  [data-lit='true'] .serviceName {
+    color: var(--color-text);
+  }
+}
+
+@media (hover: hover) {
+  .serviceLink:hover .serviceName {
+    color: var(--color-text);
+    text-shadow: 0 0 48px rgba(204, 236, 123, 0.45);
+  }
+  .serviceLink:hover::after {
+    width: 100%;
+  }
+}
+
+.serviceLink:focus-visible .serviceName {
+  text-shadow: 0 0 48px rgba(204, 236, 123, 0.45);
+}
+
+/* Sobre: título à esquerda, texto à direita, sem painel */
+.about {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-/* Sobre: painel de superfície, texto à esquerda, números à direita */
-.aboutPanel {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  padding: 32px 24px;
-  background: var(--color-bg-light);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-}
-
-.aboutContent {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  gap: 32px;
 }
 
 .aboutText {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 16px;
   color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
-.statsGrid {
+/* Blog: linhas com miniatura real */
+.posts {
+  border-top: 1px solid var(--color-border);
+}
+
+.post {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  align-content: center;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.postThumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.postImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.postText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.postTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.postDesc {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .post:hover .postTitle {
+    color: var(--color-text-muted);
+  }
+}
+
+@media (min-width: 768px) {
+  .logos {
+    padding: 12px 0;
+  }
+  .serviceLink {
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    padding: 40px 0;
+  }
+  .about {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+  .post {
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+  }
+  .postTitle {
+    font-size: 1.5rem;
+  }
+  .postDesc {
+    font-size: 1rem;
+  }
 }
 
 /* FAQ: título à esquerda, lista à direita */
@@ -166,48 +240,7 @@
   color: var(--color-text-muted);
 }
 
-@media (min-width: 768px) {
-  .logos {
-    padding: 12px 0;
-  }
-  .aboutPanel {
-    padding: 64px 48px;
-  }
-  .statsGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 @media (min-width: 1024px) {
-  .servicesLayout {
-    grid-template-columns: 5fr 7fr;
-    gap: 80px;
-  }
-  .servicesIntro {
-    align-self: start;
-    position: sticky;
-    top: 120px;
-  }
-  .bento {
-    grid-template-columns: 7fr 5fr;
-  }
-  .bento > :first-child {
-    grid-row: span 2;
-  }
-  .bentoReverse {
-    grid-template-columns: 5fr 7fr;
-  }
-  .bentoReverse > :first-child {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .bentoReverse > :not(:first-child) {
-    grid-column: 1;
-  }
-  .aboutPanel {
-    grid-template-columns: 5fr 7fr;
-    gap: 64px;
-  }
   .faqLayout {
     grid-template-columns: 5fr 7fr;
     gap: 80px;
@@ -219,13 +252,10 @@
   }
 }
 
-
 @media (prefers-reduced-motion: reduce) {
-  .servicesStack::before {
-    transition: none;
-    height: 100%;
-  }
-  .faqIcon {
+  .faqIcon,
+  .serviceName,
+  .serviceLink::after {
     transition: none;
   }
 }

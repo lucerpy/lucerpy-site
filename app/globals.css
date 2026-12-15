@@ -52,7 +52,9 @@
   --color-primary-line: rgba(204, 236, 123, 0.4);
   --color-error: #F87171;  /* só mensagem de erro de formulário */
 
-  --container-width: 1200px;
+  /* UMA margem lateral para o site todo (cabeçalho, rodapé, hero, seções, faixa final):
+     cresce com a tela, 24px a 390 até 200px a 3440 */
+  --gutter: clamp(24px, 5vw, 200px);
 }
 
 @layer base {
@@ -127,22 +129,11 @@
   }
 }
 
+/* Container único. Nunca criar outro com largura própria. */
 .container {
   width: 100%;
-  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 24px;
-}
-
-.container-wide {
-  /* Home: cabeçalho e texto da abertura acompanham a largura da cena em tela grande */
-}
-
-@media (min-width: 1920px) {
-  .container-wide {
-    max-width: none;
-    padding-inline: clamp(96px, 5vw, 200px);
-  }
+  padding-inline: var(--gutter);
 }
 
 .text-primary {

@@ -1,10 +1,13 @@
 import styles from './page.module.css';
-import { Search, Compass, MessageCircle, Plus } from 'lucide-react';
+import ProjectShowcase from '@/components/ProjectShowcase/ProjectShowcase';
+import { SHOWCASE } from '@/app/projetos/projects-data';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Plus } from 'lucide-react';
+import base from './internas.module.css';
 import Button from '@/components/Button/Button';
-import Card from '@/components/Card/Card';
 import FarolHero from '@/components/FarolHero/FarolHero';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
-import Stat from '@/components/Stat/Stat';
 import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import { LogoMarquee } from '@/components/originkit/ui/hero-22/logo-marquee';
@@ -48,6 +51,21 @@ const faqJsonLd = {
 };
 
 
+const SERVICES = [
+  {
+    title: 'UX/UI Design',
+    description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
+  },
+  {
+    title: 'Desenvolvimento Web',
+    description: 'Sites institucionais, landing pages e aplicações web construídos com performance real e código limpo.',
+  },
+  {
+    title: 'Automações & CRMs',
+    description: 'Chatbots de atendimento no WhatsApp com IA, integrações com CRM e fluxos que conectam suas ferramentas de vendas para você não perder nenhum lead.',
+  },
+];
+
 export default function Home() {
   const latestPosts = getSortedPostsData().slice(0, 3);
 
@@ -59,140 +77,78 @@ export default function Home() {
         <LogoMarquee />
       </section>
 
-      <section className={`section-padding`}>
-        <div className="container">
-          <div className={styles.servicesLayout}>
-            <div className={styles.servicesIntro}>
-              <SectionHeader
-                stack
-                title="Tudo que o seu digital precisa"
-                description="Da primeira linha de código à automação mais avançada, unimos tecnologia de ponta e visão de negócio para transformar complexidade em resultado simples e mensurável."
-                action={{ href: '/servicos', label: 'Ver todos os serviços' }}
-              />
-            </div>
-            <Lit className={styles.servicesStack}>
-              <Card
-                type="service"
-                number="01"
-                icon={<Compass size={24} />}
-                tag="Guiar"
-                title="UX/UI Design"
-                description="Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância."
-              />
-              <Card
-                type="service"
-                number="02"
-                icon={<Search size={24} />}
-                tag="Ser encontrado"
-                title="Desenvolvimento Web"
-                description="Sites institucionais, landing pages e aplicações web construídos com performance real e código limpo."
-              />
-              <Card
-                type="service"
-                number="03"
-                icon={<MessageCircle size={24} />}
-                tag="Converter"
-                title="Automações & CRMs"
-                description="Chatbots de atendimento no WhatsApp com IA, integrações com CRM e fluxos que conectam suas ferramentas de vendas para você não perder nenhum lead."
-              />
-            </Lit>
-          </div>
-        </div>
-      </section>
-
-      <section className={`section-padding ${styles.surface}`}>
+      <section className={base.section}>
         <div className="container">
           <SectionHeader
             title="Projetos em destaque"
             action={{ href: '/projetos', label: 'Ver todos', ariaLabel: 'Ver todos os projetos' }}
           />
-          <div className={styles.bento}>
-            <Card
-              featured
-              type="project"
-              tag="DESTAQUE"
-              title="Cavent Engenharia"
-              description="Redesign completo do site institucional focado em conversão de leads B2B. Resultado: +180% em contatos qualificados."
-              image="/cases/cavent/tela1.jpeg"
-              href="/projetos/cavent-engenharia"
-              metrics={[
-                { value: '+180%', label: 'leads qualificados' },
-                { value: '3x', label: 'mais rápido' }
-              ]}
-            />
-            <Card
-              type="project"
-              tag="DESTAQUE"
-              title="Inventário de TI"
-              description="Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções."
-              image="/cases/inventario-ti.jpg"
-              href="/projetos/inventario-ti"
-              metrics={[
-                { value: '6', label: 'módulos integrados' },
-                { value: '100%', label: 'responsivo' }
-              ]}
-            />
-            <Card
-              type="project"
-              tag="DESTAQUE"
-              title="Conceito Metais"
-              description="Migração de WordPress para Shopify com nova identidade visual, para loja de acessibilidade, torneiras e itens hospitalares com a linha NBR 9050 em destaque."
-              image="/cases/conceito-metais/antes-depois/depois-inicio.jpg"
-              href="/projetos/conceito-metais"
-              metrics={[
-                { value: 'Shopify', label: 'migração completa' },
-                { value: '27', label: 'páginas redesenhadas' }
-              ]}
-            />
+          <ProjectShowcase items={SHOWCASE.slice(0, 3)} />
+        </div>
+      </section>
+
+      <section className={base.section}>
+        <div className="container">
+          <SectionHeader
+            title="Tudo que o seu digital precisa"
+            description="Da primeira linha de código à automação mais avançada, unimos tecnologia de ponta e visão de negócio para transformar complexidade em resultado simples e mensurável."
+            action={{ href: '/servicos', label: 'Ver todos os serviços' }}
+          />
+          <ul className={styles.services}>
+            {SERVICES.map((svc) => (
+              <li key={svc.title}>
+                <Lit as="div" className={styles.service}>
+                  <Link href="/servicos" className={styles.serviceLink}>
+                    <span className={styles.serviceName}>{svc.title}</span>
+                    <span className={styles.serviceDesc}>{svc.description}</span>
+                  </Link>
+                </Lit>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={base.section}>
+        <div className="container">
+          <div className={styles.about}>
+            <h2>Estratégia e execução no mesmo lugar</h2>
+            <div className={styles.aboutText}>
+              <p>Não somos uma agência tradicional que só entrega telas bonitas. Somos parceiros de tecnologia e crescimento.</p>
+              <p>Unimos design focado em conversão, desenvolvimento de alta performance e automações inteligentes para fazer seu negócio crescer de verdade.</p>
+              <Button href="/quem-somos" variant="secondary">Conheça nossa história</Button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section-padding">
-        <div className="container">
-          <Lit className={styles.aboutPanel}>
-            <div className={styles.aboutContent}>
-              <h2>Estratégia e execução no mesmo lugar</h2>
-              <div className={styles.aboutText}>
-                <p>Não somos uma agência tradicional que só entrega telas bonitas. Somos parceiros de tecnologia e crescimento.</p>
-                <p>Unimos design focado em conversão, desenvolvimento de alta performance e automações inteligentes para fazer seu negócio crescer de verdade.</p>
-              </div>
-              <Button href="/quem-somos" variant="primary">Conheça nossa história</Button>
-            </div>
-            <div className={styles.statsGrid}>
-              <Stat value="Rápido" label="Performance otimizada, sem código inchado" />
-              <Stat value="Atual" label="Design moderno, sem templates genéricos" />
-              <Stat value="Limpo" label="Código enxuto, organizado e fácil de evoluir" />
-              <Stat value="SEO" label="Otimizado desde a primeira linha de código" />
-            </div>
-          </Lit>
-        </div>
-      </section>
-
-      <section className={`section-padding ${styles.surface}`}>
+      <section className={base.section}>
         <div className="container">
           <SectionHeader
             title="Últimos artigos"
             action={{ href: '/blog', label: 'Ver todos', ariaLabel: 'Ver todos os artigos do blog' }}
           />
-          <div className={`${styles.bento} ${styles.bentoReverse}`}>
-            {latestPosts.map((post, i) => (
-              <Card
-                key={post.slug}
-                featured={i === 0}
-                type="post"
-                tag={post.tag || "ARTIGO"}
-                title={post.title}
-                description={post.description}
-                href={`/blog/${post.slug}`}
-                image={post.image}
-              />
+          <ul className={styles.posts}>
+            {latestPosts.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className={styles.post}>
+                  <span className={styles.postThumb}>
+                    {post.image && (
+                      <Image src={post.image} alt="" width={320} height={200} sizes="(max-width: 768px) 120px, 240px" className={styles.postImg} />
+                    )}
+                  </span>
+                  <span className={styles.postText}>
+                    <span className={styles.postTitle}>{post.title}</span>
+                    <span className={styles.postDesc}>{post.description}</span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="section-padding">
+      <section className={base.section}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

@@ -52,12 +52,12 @@ export function Footer() {
           alone at the far right edge of a 2560px+ monitor with a canyon of
           empty space in the middle. mx-auto keeps the whole block centered
           once it hits that cap instead of hugging the left edge. */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-6 pt-10 pb-10 ipad:gap-12 ipad:pt-12 ipad:pb-12 desktop-sm:pt-[72px] desktop-sm:pb-12">
+      <div className="relative z-10 flex w-full flex-col gap-8 px-[var(--gutter)] pt-10 pb-10 ipad:gap-12 ipad:pt-12 ipad:pb-12 desktop-sm:pt-[72px] desktop-sm:pb-12">
       {/* 5-column grid on desktop: Brand | Newsletter | Páginas | Contato |
           Legal. Each track has its own min/max rule (grid-template-columns
           below) so the browser computes every width and gap on its own -
           no more manually budgeting fixed pixel widths per breakpoint. */}
-      <div className="flex flex-col gap-8 ipad:gap-12 desktop-sm:grid desktop-sm:grid-cols-[minmax(180px,220px)_minmax(240px,360px)_repeat(3,minmax(120px,170px))] desktop-sm:items-start desktop-sm:justify-between desktop-sm:gap-x-10">
+      <div className="flex flex-col gap-8 ipad:gap-12 desktop-sm:grid desktop-sm:grid-cols-[minmax(180px,1.2fr)_minmax(240px,1.6fr)_repeat(3,minmax(120px,1fr))] desktop-sm:items-start desktop-sm:gap-x-10">
         {/* Brand - centered on mobile/tablet (short blurb, single logo, reads
             fine centered), back to left-aligned once it sits in its own
             narrow column beside the others at desktop-sm. */}

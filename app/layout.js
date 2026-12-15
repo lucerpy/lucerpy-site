@@ -38,7 +38,7 @@ const SILKTIDE_THEME_CSS = `
   left: auto;
   right: 16px;
   bottom: 16px;
-  width: 440px;
+  width: 360px;
   max-height: 60vh;
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 14px;
@@ -63,6 +63,9 @@ const SILKTIDE_THEME_CSS = `
 #stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #A1A1AA; }
 #stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 8px; }
 #stcm-wrapper #stcm-modal { background-color: #16181F; border-radius: 16px; border: 1px solid #2D3039; }
+/* WhatsApp sobe enquanto a faixa de cookies estiver aberta */
+body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 192px !important; }
+
 /* Celular: abre espaço embaixo da abertura para a faixa não cobrir o botão principal */
 @media (max-width: 640px) {
   body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 184px; }

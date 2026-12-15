@@ -9,7 +9,7 @@ export default function FarolHero() {
     <section className={styles.hero}>
       <BeamCanvas />
       <div className={styles.scrim} aria-hidden="true" />
-      <div data-hero-content className={`container container-wide ${styles.content}`}>
+      <div data-hero-content className={`container ${styles.content}`}>
         <h1 className={styles.title}>Sites rápidos que transformam visitantes em clientes.</h1>
         <p className={styles.text}>
           UX/UI, sites, landing pages e automações construídas com estratégia.

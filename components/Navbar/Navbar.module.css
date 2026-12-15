@@ -23,6 +23,8 @@
 }
 
 .brand {
+  /* alinha a letra L (não a caixa da imagem) com a margem do site */
+  margin-left: -16px;
   display: flex;
   align-items: center;
   gap: 12px;
