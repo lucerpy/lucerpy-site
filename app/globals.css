@@ -132,6 +132,8 @@
 /* Container único. Nunca criar outro com largura própria. */
 .container {
   width: 100%;
+  /* zera o max-width que o .container do Tailwind aplica por breakpoint */
+  max-width: none;
   margin: 0 auto;
   padding-inline: var(--gutter);
 }

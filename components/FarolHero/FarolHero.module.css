@@ -33,7 +33,7 @@
 
 /* Único título maior que a escala: é a abertura (documentado em docs/visual.md) */
 .title {
-  max-width: 50%;
+  max-width: min(56%, 1100px);
   font-size: clamp(2.5rem, 4.6vw, 4.5rem);
   line-height: 1;
   letter-spacing: -0.03em;

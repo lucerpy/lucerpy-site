@@ -13,7 +13,7 @@
 Sem selo acima de título. Sem palavra de outra cor no título. Sem seta `→` no texto de botão. Sem malha de pontos no fundo. Sem foto de banco, arte ou ícone desenhado (só Lucide, fotos e telas reais). Sem a mesma grade de 3 cartões em toda seção: alternar composições (texto fixo + pilha, cartão grande + dois menores, painel). Título nunca troca sozinho.
 
 ## Tipos
-Outfit (títulos, botões), Inter (texto), JetBrains Mono 500 só em legendas pequenas. Escala em globals.css: h1 40/64/72, h2 32/40/48, h3 24, corpo 16, rótulo 12, lead 18. Única exceção: o título da abertura (`clamp(2.5rem, 4.6vw, 4.5rem)`, no máximo metade da largura; nunca sobre tela acesa).
+Outfit (títulos, botões), Inter (texto), JetBrains Mono 500 só em legendas pequenas. Escala em globals.css: h1 40/64/72, h2 32/40/48, h3 24, corpo 16, rótulo 12, lead 18. Única exceção: o título da abertura (`clamp(2.5rem, 4.6vw, 4.5rem)`, no máximo 56% da largura; nunca sobre tela acesa).
 
 ## Raios e espaços
 - Raios: xs 4 (chip), **sm 8 = todo botão, campo e filtro (inclusive cookies)**, md 12, lg 16 (cartão, faixa de cookies), xl 24 (faixa final, painel), full (só redondos).
