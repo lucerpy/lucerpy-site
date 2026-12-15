@@ -1,7 +1,9 @@
 .container {
+  padding-block: 104px 80px;
+}
+
+.container > * {
   max-width: 800px;
-  margin: 0 auto;
-  padding: 104px 24px 80px;
 }
 
 @media (min-width: 768px) {

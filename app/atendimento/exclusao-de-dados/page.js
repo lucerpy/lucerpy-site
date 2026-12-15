@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function ExclusaoDeDados() {
   return (
-    <main className={styles.container}>
+    <main className={`container ${styles.container}`}>
       <h1 className={styles.title}>Exclusão de Dados</h1>
       <div className={styles.date}>Última atualização em 15 de dezembro de 2026</div>
 

@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function TermosAtendimento() {
   return (
-    <main className={styles.container}>
+    <main className={`container ${styles.container}`}>
       <h1 className={styles.title}>Termos de Uso</h1>
       <div className={styles.date}>Última atualização em 15 de dezembro de 2026</div>
 

@@ -33,7 +33,7 @@ export default function Privacidade() {
   const lastModified = getLastCommitDate(path.join(process.cwd(), 'app/privacidade/PolicyContent.js'));
 
   return (
-    <main className={styles.container}>
+    <main className={`container ${styles.container}`}>
       <h1 className={styles.title}>Política de Privacidade</h1>
       <div className={styles.date}>
         Última atualização: {lastModified ? formatLongDate(lastModified) : '14 de agosto de 2026'}

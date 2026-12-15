@@ -91,9 +91,8 @@
 }
 
 .galleryHeader {
-  text-align: center;
   max-width: 640px;
-  margin: 0 auto 64px;
+  margin: 0 0 48px;
 }
 
 .galleryHeader h2 {
@@ -192,7 +191,7 @@
   grid-template-columns: 1fr;
   gap: 32px;
   max-width: 360px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 @media (min-width: 768px) {
@@ -222,7 +221,7 @@
 .migrationList {
   list-style: none;
   padding: 0;
-  margin: 0 auto;
+  margin: 0;
   max-width: 900px;
   display: flex;
   flex-direction: column;
