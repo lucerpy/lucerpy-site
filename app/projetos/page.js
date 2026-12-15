@@ -1,6 +1,9 @@
+import styles from './page.module.css';
 import Button from '@/components/Button/Button';
 import PageHero from '@/components/PageHero/PageHero';
 import CtaBand from '@/components/CtaBand/CtaBand';
+import Link from 'next/link';
+import ScreenReveal from './ScreenReveal';
 import ProjectsSection from './ProjectsSection';
 
 export const metadata = {
@@ -26,6 +29,15 @@ export default function Projetos() {
       >
         <Button href="/contato" variant="primary">Quero um projeto assim →</Button>
       </PageHero>
+
+      <section className={styles.featured}>
+        <div className="container">
+          <ScreenReveal src="/cases/cavent/tela1.jpeg" alt="Cavent Engenharia - Página inicial" priority />
+          <Link href="/projetos/cavent-engenharia" className={styles.featuredLink}>
+            Ver o case da Cavent Engenharia →
+          </Link>
+        </div>
+      </section>
 
       <section className="section-padding">
         <div className="container">

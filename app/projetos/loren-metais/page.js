@@ -1,5 +1,6 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
+import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
@@ -99,6 +100,7 @@ export default function LorenMetais() {
               <span>Mesma plataforma, tema novo</span>
             </div>
           </div>
+          <ScreenReveal src="/cases/loren-metais/antes-depois/depois-inicio.jpg" alt="Loren Metais - Página inicial depois do redesign" priority />
         </div>
       </header>
 
@@ -118,7 +120,6 @@ export default function LorenMetais() {
                     before={`${IMG}/antes-${item.slug}.jpg`}
                     after={`${IMG}/depois-${item.slug}.jpg`}
                     alt={`Loren Metais, ${item.label.toLowerCase()}`}
-                    priority={index === 0}
                   />
                 </div>
                 <div className={styles.itemInfo}>

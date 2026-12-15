@@ -1,5 +1,6 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
+import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
@@ -107,6 +108,7 @@ export default function ConceitoMetais() {
               <span>Linha de acessibilidade em destaque</span>
             </div>
           </div>
+          <ScreenReveal src="/cases/conceito-metais/antes-depois/depois-inicio.jpg" alt="Conceito Metais - Página inicial depois do redesign" priority />
         </div>
       </header>
 
@@ -126,7 +128,6 @@ export default function ConceitoMetais() {
                     before={`${IMG}/antes-${item.slug}.jpg`}
                     after={`${IMG}/depois-${item.slug}.jpg`}
                     alt={`Conceito Metais, ${item.label.toLowerCase()}`}
-                    priority={index === 0}
                   />
                 </div>
                 <div className={styles.itemInfo}>

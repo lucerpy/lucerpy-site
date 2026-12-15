@@ -1,3 +1,23 @@
+.featured {
+  padding: 48px 0 0;
+}
+
+.featured > .container > :first-child {
+  margin-top: 0;
+}
+
+.featuredLink {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.featuredLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .cardsGrid {
   display: grid;
   grid-template-columns: 1fr;

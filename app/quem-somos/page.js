@@ -10,14 +10,15 @@ import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import BentoGrid from '@/components/BentoGrid/BentoGrid';
 
+// Telas reais dos projetos (as fotos de banco bento-*.jpg saíram)
 const BENTO_IMAGES = [
-  '/quem-somos/bento-1.jpg',
-  '/quem-somos/bento-2.jpg',
-  '/quem-somos/bento-3.jpg',
-  '/quem-somos/bento-4.jpg',
-  '/quem-somos/bento-5.jpg',
-  '/quem-somos/bento-6.jpg',
-  '/quem-somos/bento-7.jpg',
+  '/cases/cavent/tela1.jpeg',
+  '/cases/nk3it/tela1.jpg',
+  '/cases/torqx/torqx-top.jpg',
+  '/cases/guialms/guialms-home.jpg',
+  '/cases/inventario/tela1.jpg',
+  '/cases/eduardo-serpa/hero.jpeg',
+  '/cases/weaver/tela1.jpg',
 ];
 
 export const metadata = {

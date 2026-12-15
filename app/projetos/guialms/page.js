@@ -1,6 +1,7 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
@@ -41,6 +42,7 @@ export default function GuiaLMS() {
               <span>Estrutura pensada pra leitura e pra conversão</span>
             </div>
           </div>
+          <ScreenReveal src="/cases/guialms/guialms-home.jpg" alt="GuiaLMS - Página inicial" priority />
         </div>
       </header>
 
@@ -54,7 +56,7 @@ export default function GuiaLMS() {
           <div className={styles.presentationGallery}>
             <div className={styles.presentationItem}>
               <div className={styles.imagePlaceholder}>
-                <Image src="/cases/guialms/guialms-home.jpg" alt="GuiaLMS - Página inicial" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" priority className={styles.caseImage} />
+                <Image src="/cases/guialms/guialms-home.jpg" alt="GuiaLMS - Página inicial" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" className={styles.caseImage} />
               </div>
               <div className={styles.itemInfo}>
                 <h3>A home é uma vitrine editorial, não uma lista</h3>

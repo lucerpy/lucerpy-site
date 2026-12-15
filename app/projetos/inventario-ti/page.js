@@ -1,6 +1,7 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
@@ -50,6 +51,7 @@ export default function InventarioTI() {
               <span>Dashboard sincronizado a cada mudança</span>
             </div>
           </div>
+          <ScreenReveal src="/cases/inventario/tela1.jpg" alt="Inventário de TI - Painel" priority />
         </div>
       </header>
 
@@ -70,7 +72,6 @@ export default function InventarioTI() {
                   width={1200}
                   height={750}
                   sizes="(max-width: 768px) 100vw, 1200px"
-                  priority
                   className={styles.caseImage}
                 />
               </div>

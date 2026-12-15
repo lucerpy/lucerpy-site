@@ -1,6 +1,7 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
@@ -50,6 +51,7 @@ export default function CaventEngenharia() {
               <span>Mais rápido</span>
             </div>
           </div>
+          <ScreenReveal src="/cases/cavent/tela1.jpeg" alt="Cavent Engenharia - Página inicial" priority />
         </div>
       </header>
 
@@ -70,7 +72,6 @@ export default function CaventEngenharia() {
                   width={1200}
                   height={800}
                   sizes="(max-width: 768px) 100vw, 1200px"
-                  priority
                   className={styles.caseImage}
                 />
               </div>

@@ -1,6 +1,7 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
@@ -51,6 +52,7 @@ export default function EduardoSerpa() {
               <span>De experiência com Shopify traduzidos em currículo vivo</span>
             </div>
           </div>
+          <ScreenReveal src="/cases/eduardo-serpa/hero.jpeg" alt="Eduardo Serpa - Página inicial" priority />
         </div>
       </header>
 
@@ -70,7 +72,6 @@ export default function EduardoSerpa() {
                   width={1440}
                   height={900}
                   sizes="(max-width: 768px) 100vw, 1200px"
-                  priority
                   className={styles.caseImage}
                 />
               </div>
