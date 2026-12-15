@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, AmbientLight, SpotLight, Object3D,
   BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, MeshLambertMaterial, Mesh, CanvasTexture,
-  SRGBColorSpace, ConeGeometry, ShaderMaterial, AdditiveBlending, DoubleSide,
+  SRGBColorSpace, Texture, ConeGeometry, ShaderMaterial, AdditiveBlending, DoubleSide,
   BufferGeometry, BufferAttribute, Points, DataTexture, Vector3, EdgesGeometry, LineSegments, LineBasicMaterial,
 } from "three";
 
@@ -171,7 +171,33 @@ export default function WallScene() {
     let alive = true;
     const textures = [];
     let needRender = true;
-    const loadShot = (i) =>
+    const apply = (t, i) => {
+      t.colorSpace = SRGBColorSpace;
+      t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      textures.push(t);
+      mats[i].map = t; mats[i].emissiveMap = t;
+      needRender = true;
+    };
+    // decodifica e reduz fora da thread principal; o recorte "cover" (1,6:1) vai em repeat/offset
+    const viaBitmap = async (src) => {
+      const blob = await (await fetch(src)).blob();
+      const bmp = await createImageBitmap(blob, { resizeWidth: texSize, resizeQuality: "medium", imageOrientation: "flipY" });
+      const t = new Texture(bmp);
+      const a = bmp.width / bmp.height;
+      if (a > 1.6) { t.repeat.x = 1.6 / a; t.offset.x = (1 - t.repeat.x) / 2; }
+      else { t.repeat.y = a / 1.6; t.offset.y = (1 - t.repeat.y) / 2; }
+      t.needsUpdate = true;
+      return t;
+    };
+    const loadShot = async (i) => {
+      try {
+        const t = await viaBitmap(shots[i]);
+        if (!alive) return t.dispose();
+        return apply(t, i);
+      } catch {} // sem createImageBitmap com opções: caminho antigo (canvas)
+      return loadShotCanvas(i);
+    };
+    const loadShotCanvas = (i) =>
       new Promise((res) => {
         const img = new Image();
         img.decoding = "async";
