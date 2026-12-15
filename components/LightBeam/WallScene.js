@@ -55,7 +55,7 @@ export default function WallScene() {
     const camera = new PerspectiveCamera(48, 1, 0.1, 60);
 
     // ---- parede curva
-    const R = 8.5, TW = 3.4, TH = 2.1, STEP = 3.7 / R, ROWS = 3;
+    const R = 11, TW = 3.4, TH = 2.1, STEP = 3.7 / R, ROWS = 3;
     const COLS = small ? 5 : 7;
     const featured = { col: Math.floor(COLS / 2) + 1, row: 1 };
     const aF = (featured.col - (COLS - 1) / 2) * STEP;
@@ -84,13 +84,15 @@ export default function WallScene() {
     }
 
     // ---- luz
-    scene.add(new AmbientLight(0xffffff, 0.05));
+    scene.add(new AmbientLight(0xffffff, 0.004));
     const lamp = new Vector3(-3.4, -2.4, -2.5);
-    const spot = new SpotLight(0xf6ffe4, 0, 0, 0.2, 1, 0);
+    const spot = new SpotLight(0xffffff, 0, 0, 0.2, 1, 0);
     spot.position.copy(lamp);
     const aim = new Object3D();
-    scene.add(spot, aim);
-    spot.target = aim;
+    const halo = new SpotLight(0xffffff, 0, 0, 0.4, 1, 0); // halo largo: queda suave
+    halo.position.copy(lamp);
+    scene.add(spot, halo, aim);
+    spot.target = aim; halo.target = aim;
 
     // cone volumétrico: some nas bordas (fresnel) e ao longe, sem faixas duras
     const coneGeo = new ConeGeometry(1, 1, 64, 1, true);
@@ -106,7 +108,7 @@ export default function WallScene() {
         void main(){ float f = abs(dot(normalize(vN), normalize(vV)));
           float core = pow(f, 2.2);
           float fall = pow(1. - clamp(vAlong,0.,1.), 1.4) * smoothstep(0.,0.06,vAlong);
-          gl_FragColor = vec4(uColor, core * fall * 0.17 * uPower); }`,
+          gl_FragColor = vec4(uColor, core * fall * 0.34 * uPower); }`,
     });
     const cone = new Mesh(coneGeo, coneMat);
     cone.frustumCulled = false;
@@ -225,7 +227,7 @@ export default function WallScene() {
 
       aim.position.set(Math.sin(cur.a) * R, cur.y, -Math.cos(cur.a) * R);
       aim.updateMatrixWorld();
-      spot.intensity = 5.5 * power;
+      spot.intensity = 2.2 * power; halo.intensity = 0.5 * power;
       dir.copy(aim.position).sub(lamp);
       const len = dir.length(); dir.divideScalar(len);
       cone.position.copy(lamp); cone.lookAt(aim.position);
