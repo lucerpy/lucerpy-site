@@ -28,20 +28,27 @@ const SILKTIDE_THEME_CSS = `
   --iconBackgroundColor: #000000;
 }
 
-/* Faixa de cookies no padrão do site: compacta, cartão de superfície, mesmos
-   raios (8 botão / 16 cartão) e a mesma borda. Não cobre o título da página. */
+/* Faixa de cookies no padrão do site: compacta, uma linha de botões, mesmo raio
+   de botão (8) e de cartão (16). Sem o logo do Silktide. */
 #stcm-wrapper #stcm-banner {
   background-color: #16181F;
   border: 1px solid #2D3039;
   border-radius: 16px;
   padding: 16px 20px;
-  width: 400px;
+  left: auto;
+  right: 16px;
+  bottom: 16px;
+  width: 440px;
   max-height: 60vh;
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 14px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
-#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.5; margin-bottom: 12px; color: #A1A1AA; }
+#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.5; margin: 0 0 12px; color: #A1A1AA; }
+#stcm-wrapper #stcm-banner .stcm-logo { display: none; }
+#stcm-wrapper #stcm-banner .stcm-actions { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 0; }
+#stcm-wrapper #stcm-banner .stcm-actions-row { flex-grow: 0; }
+#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #FFFFFF; text-decoration: underline; min-height: 44px; align-items: center; }
 #stcm-wrapper .stcm-button {
   min-height: 44px;
   padding: 10px 16px;
@@ -52,17 +59,19 @@ const SILKTIDE_THEME_CSS = `
   border-radius: 8px;
 }
 #stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #0C0D11; }
-#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border-color: #2D3039; color: #FFFFFF; }
-#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #CCEC7B; }
-#stcm-wrapper #stcm-banner .stcm-reject-all { border: 1px solid #2D3039; color: #FFFFFF; }
-#stcm-wrapper #stcm-banner .stcm-actions { gap: 8px; }
-#stcm-wrapper #stcm-banner { left: 16px; right: auto; bottom: 16px; width: 440px; }
+#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border: 1px solid #2D3039; color: #FFFFFF; }
+#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #A1A1AA; }
+#stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 8px; }
+#stcm-wrapper #stcm-modal { background-color: #16181F; border-radius: 16px; border: 1px solid #2D3039; }
+/* Celular: abre espaço embaixo da abertura para a faixa não cobrir o botão principal */
+@media (max-width: 640px) {
+  body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 184px; }
+}
 @media (max-width: 640px) {
   #stcm-wrapper #stcm-banner { width: auto; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; }
   #stcm-wrapper #stcm-banner p { font-size: 13px; margin-bottom: 8px; }
-  #stcm-wrapper .stcm-button { min-height: 40px; padding: 8px 16px; }
+  #stcm-wrapper .stcm-button { padding: 8px 12px; }
 }
-#stcm-wrapper #stcm-modal { background-color: #16181F; border-radius: 16px; border: 1px solid #2D3039; }
 
 #stcm-icon {
   left: 20px !important;
@@ -242,12 +251,13 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
+        <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
         <ConsoleEasterEgg />
         <Preloader />
         <CookieConsent />
         <LogoRevealProvider>
           <Navbar />
-          <main><PageTransition>{children}</PageTransition></main>
+          <main id="conteudo" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
           <Footer />
           <WhatsAppButton />
         </LogoRevealProvider>

@@ -1,0 +1,64 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 100svh;
+  /* sobe por baixo do cabeçalho (80px) transparente */
+  margin-top: -80px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* Protege o texto: escuro embaixo e à esquerda, a cena respira no resto */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(12, 13, 17, 0.94) 0%, rgba(12, 13, 17, 0.7) 32%, rgba(12, 13, 17, 0) 65%),
+    linear-gradient(to right, rgba(12, 13, 17, 0.6) 0%, rgba(12, 13, 17, 0) 60%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 160px;
+  padding-bottom: 64px;
+}
+
+/* Único título maior que a escala: é a abertura (documentado em docs/visual.md) */
+.title {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 6.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 480px;
+  font-size: 1.125rem;
+  color: #D4D4D8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .content {
+    padding-bottom: 80px;
+  }
+  .title {
+    max-width: 20ch;
+  }
+}

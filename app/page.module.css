@@ -18,7 +18,7 @@
 }
 
 /* Cartões sobre superfície: fundo escuro para dar contraste */
-.surface .cardsGrid > * {
+.surface .bento > * {
   background: var(--color-bg);
 }
 
@@ -27,32 +27,43 @@
   position: relative;
 }
 
-.cardsGrid {
+/* Serviços: texto fixo à esquerda, cartões empilhados à direita */
+.servicesLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+.servicesStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  padding-left: 24px;
+}
+
+/* Linha vertical de luz que acende ao lado da pilha */
+.servicesStack::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 0;
+  background: linear-gradient(to bottom, var(--color-primary), transparent);
+  box-shadow: 0 0 12px var(--color-primary);
+  transition: height 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+[data-lit='true'].servicesStack::before {
+  height: 100%;
+}
+
+/* Projetos e blog: um cartão grande e dois menores (o blog espelha) */
+.bento {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-}
-
-/* Feixe horizontal que acende acima dos cartões de serviço */
-.beamRow {
-  position: relative;
-  padding-top: 32px;
-}
-
-.beamRow::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 1px;
-  width: 0;
-  background: linear-gradient(to right, var(--color-primary), transparent);
-  box-shadow: 0 0 12px var(--color-primary);
-  transition: width 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-[data-lit='true'].beamRow::before {
-  width: 100%;
 }
 
 /* Sobre: painel de superfície, texto à esquerda, números à direita */
@@ -136,7 +147,7 @@
 
 .faqIcon {
   flex-shrink: 0;
-  color: var(--color-primary);
+  color: var(--color-text-muted);
   transition: transform 0.2s ease-out;
 }
 
@@ -146,7 +157,7 @@
 
 @media (hover: hover) {
   .faqQuestion:hover h3 {
-    color: var(--color-primary);
+    color: var(--color-text-muted);
   }
 }
 
@@ -168,8 +179,30 @@
 }
 
 @media (min-width: 1024px) {
-  .cardsGrid {
-    grid-template-columns: repeat(3, 1fr);
+  .servicesLayout {
+    grid-template-columns: 5fr 7fr;
+    gap: 80px;
+  }
+  .servicesIntro {
+    align-self: start;
+    position: sticky;
+    top: 120px;
+  }
+  .bento {
+    grid-template-columns: 7fr 5fr;
+  }
+  .bento > :first-child {
+    grid-row: span 2;
+  }
+  .bentoReverse {
+    grid-template-columns: 5fr 7fr;
+  }
+  .bentoReverse > :first-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .bentoReverse > :not(:first-child) {
+    grid-column: 1;
   }
   .aboutPanel {
     grid-template-columns: 5fr 7fr;
@@ -186,16 +219,11 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .cardsGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .beamRow::before {
+  .servicesStack::before {
     transition: none;
-    width: 100%;
+    height: 100%;
   }
   .faqIcon {
     transition: none;

@@ -8,7 +8,7 @@ import Script from 'next/script';
 // as soon as any of the three action buttons is clicked. Matched by the
 // exact button text set in the `text` config below, since Silktide doesn't
 // expose a "decision made" callback of its own to hook into.
-const DECISION_BUTTON_LABELS = ['Aceitar todos', 'Rejeitar não essenciais', 'Salvar e fechar'];
+const DECISION_BUTTON_LABELS = ['Aceitar', 'Rejeitar', 'Salvar e fechar'];
 
 // Silktide's own localStorage flag (stcm.hasConsented) never expires on its
 // own - once set, the banner stays gone forever. We want it to come back
@@ -111,9 +111,9 @@ function initSilktide() {
       prompt: {
         description:
           '<p>Usamos cookies em nosso site para melhorar sua experiência de usuário, oferecer conteúdo personalizado e analisar nosso tráfego.</p>',
-        acceptAllButtonText: 'Aceitar todos',
+        acceptAllButtonText: 'Aceitar',
         acceptAllButtonAccessibleLabel: 'Aceitar todos os cookies',
-        rejectNonEssentialButtonText: 'Rejeitar não essenciais',
+        rejectNonEssentialButtonText: 'Rejeitar',
         rejectNonEssentialButtonAccessibleLabel: 'Rejeitar todos não essenciais',
         preferencesButtonText: 'Preferências',
         preferencesButtonAccessibleLabel: 'Alterar preferências',

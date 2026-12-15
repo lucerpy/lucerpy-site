@@ -85,11 +85,11 @@ export const LogoMarquee = () => {
     className="relative w-full overflow-hidden"
     style={{ maskImage: EDGE_MASK, WebkitMaskImage: EDGE_MASK }}
   >
-    <div className="flex w-max animate-logo-marquee items-center will-change-transform">
+    <div className="flex w-max animate-logo-marquee items-center will-change-transform motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
       {[0, 1].map((copy) => (
         <div
           key={copy}
-          className="flex shrink-0 items-center"
+          className={`flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-center ${copy === 1 ? "motion-reduce:hidden" : ""}`}
           aria-hidden={copy === 1}
         >
           {TECH_STACK.map(({ name, file }) => {
@@ -103,18 +103,18 @@ export const LogoMarquee = () => {
                   <svg
                     aria-hidden="true"
                     viewBox={ICON_VIEWBOX[file] ?? "0 0 24 24"}
-                    className="h-[18px] w-[18px] shrink-0 fill-[#646568] transition-colors duration-300 ease group-hover:fill-[var(--color-primary)] desktop-sm:h-[22px] desktop-sm:w-[22px]"
+                    className="h-[18px] w-[18px] shrink-0 fill-[#A1A1AA] transition-colors duration-300 ease group-hover:fill-[var(--color-primary)] desktop-sm:h-[22px] desktop-sm:w-[22px]"
                   >
                     {inlineIcon}
                   </svg>
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="h-[18px] w-[18px] shrink-0 bg-[#646568] transition-colors duration-300 ease group-hover:bg-[var(--color-primary)] desktop-sm:h-[22px] desktop-sm:w-[22px]"
+                    className="h-[18px] w-[18px] shrink-0 bg-[#A1A1AA] transition-colors duration-300 ease group-hover:bg-[var(--color-primary)] desktop-sm:h-[22px] desktop-sm:w-[22px]"
                     style={maskStyle(file)}
                   />
                 )}
-                <span className="font-outfit text-[14px] font-semibold tracking-[-0.28px] whitespace-nowrap text-[#646568] transition-colors duration-300 ease group-hover:text-[var(--color-primary)] desktop-sm:text-[16px]">
+                <span className="font-outfit text-[14px] font-semibold tracking-[-0.28px] whitespace-nowrap text-[#A1A1AA] transition-colors duration-300 ease group-hover:text-[var(--color-primary)] desktop-sm:text-[16px]">
                   {name}
                 </span>
               </span>

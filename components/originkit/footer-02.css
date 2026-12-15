@@ -16,3 +16,16 @@
 .footer-newsletter input[type="email"]:focus-visible {
   border-color: var(--color-primary);
 }
+
+/* Coluna estreita: campo em cima, botão embaixo, nunca passa da coluna */
+.footer-newsletter {
+  min-width: 0;
+}
+.footer-newsletter form {
+  flex-direction: column;
+  width: 100%;
+}
+.footer-newsletter form > * {
+  width: 100%;
+  min-width: 0;
+}

@@ -4,7 +4,6 @@ import Button from '@/components/Button/Button';
 import Card from '@/components/Card/Card';
 import FarolHero from '@/components/FarolHero/FarolHero';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import Stat from '@/components/Stat/Stat';
 import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
@@ -60,16 +59,18 @@ export default function Home() {
         <LogoMarquee />
       </section>
 
-      <section className={`section-padding bg-mesh ${styles.fadeBottom}`}>
+      <section className={`section-padding`}>
         <div className="container">
-          <SectionHeader
-            eyebrow="O que fazemos"
-            title="Tudo que o seu digital precisa"
-            description="Da primeira linha de código à automação mais avançada, unimos tecnologia de ponta e visão de negócio para transformar complexidade em resultado simples e mensurável."
-            action={{ href: '/servicos', label: 'Ver todos os serviços →' }}
-          />
-          <Lit className={styles.beamRow}>
-            <div className={styles.cardsGrid}>
+          <div className={styles.servicesLayout}>
+            <div className={styles.servicesIntro}>
+              <SectionHeader
+                stack
+                title="Tudo que o seu digital precisa"
+                description="Da primeira linha de código à automação mais avançada, unimos tecnologia de ponta e visão de negócio para transformar complexidade em resultado simples e mensurável."
+                action={{ href: '/servicos', label: 'Ver todos os serviços' }}
+              />
+            </div>
+            <Lit className={styles.servicesStack}>
               <Card
                 type="service"
                 number="01"
@@ -94,20 +95,20 @@ export default function Home() {
                 title="Automações & CRMs"
                 description="Chatbots de atendimento no WhatsApp com IA, integrações com CRM e fluxos que conectam suas ferramentas de vendas para você não perder nenhum lead."
               />
-            </div>
-          </Lit>
+            </Lit>
+          </div>
         </div>
       </section>
 
       <section className={`section-padding ${styles.surface}`}>
         <div className="container">
           <SectionHeader
-            eyebrow="Portfólio"
             title="Projetos em destaque"
-            action={{ href: '/projetos', label: 'Ver todos →', ariaLabel: 'Ver todos os projetos' }}
+            action={{ href: '/projetos', label: 'Ver todos', ariaLabel: 'Ver todos os projetos' }}
           />
-          <div className={styles.cardsGrid}>
+          <div className={styles.bento}>
             <Card
+              featured
               type="project"
               tag="DESTAQUE"
               title="Cavent Engenharia"
@@ -151,13 +152,12 @@ export default function Home() {
         <div className="container">
           <Lit className={styles.aboutPanel}>
             <div className={styles.aboutContent}>
-              <Eyebrow>Sobre a Lucerpy</Eyebrow>
               <h2>Estratégia e execução no mesmo lugar</h2>
               <div className={styles.aboutText}>
                 <p>Não somos uma agência tradicional que só entrega telas bonitas. Somos parceiros de tecnologia e crescimento.</p>
                 <p>Unimos design focado em conversão, desenvolvimento de alta performance e automações inteligentes para fazer seu negócio crescer de verdade.</p>
               </div>
-              <Button href="/quem-somos" variant="primary">Conheça nossa história →</Button>
+              <Button href="/quem-somos" variant="primary">Conheça nossa história</Button>
             </div>
             <div className={styles.statsGrid}>
               <Stat value="Rápido" label="Performance otimizada, sem código inchado" />
@@ -172,14 +172,14 @@ export default function Home() {
       <section className={`section-padding ${styles.surface}`}>
         <div className="container">
           <SectionHeader
-            eyebrow="Blog"
             title="Últimos artigos"
-            action={{ href: '/blog', label: 'Ver todos →', ariaLabel: 'Ver todos os artigos do blog' }}
+            action={{ href: '/blog', label: 'Ver todos', ariaLabel: 'Ver todos os artigos do blog' }}
           />
-          <div className={styles.cardsGrid}>
-            {latestPosts.map((post) => (
+          <div className={`${styles.bento} ${styles.bentoReverse}`}>
+            {latestPosts.map((post, i) => (
               <Card
                 key={post.slug}
+                featured={i === 0}
                 type="post"
                 tag={post.tag || "ARTIGO"}
                 title={post.title}
@@ -200,7 +200,6 @@ export default function Home() {
         <div className="container">
           <div className={styles.faqLayout}>
             <div className={styles.faqIntro}>
-              <Eyebrow>Dúvidas frequentes</Eyebrow>
               <h2>Perguntas Frequentes</h2>
               <p>Tudo o que você precisa saber antes de iniciar seu projeto com a gente.</p>
             </div>
@@ -222,7 +221,7 @@ export default function Home() {
       <CtaBand
         title="Pronto para o próximo nível?"
         description="Vamos conversar sobre o seu projeto. A primeira call é por nossa conta."
-        primary={{ href: '/contato', label: 'Falar com a Lucerpy →' }}
+        primary={{ href: '/contato', label: 'Falar com a Lucerpy' }}
         secondary={{ href: '/projetos', label: 'Ver portfólio' }}
       />
     </>
