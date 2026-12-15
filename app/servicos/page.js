@@ -1,12 +1,11 @@
 import styles from './page.module.css';
-import Button from '@/components/Button/Button';
 import Card from '@/components/Card/Card';
-import Image from 'next/image';
-import HeroSlideshow from '@/components/HeroSlideshow/HeroSlideshow';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
-import { PORTFOLIO_IMAGES_TOP, PORTFOLIO_IMAGES_BOTTOM } from '@/components/CtaMarquee/portfolioImages';
-
-const HERO_IMAGES = ['/servicos/hero.jpg', '/servicos/hero-2.jpg', '/servicos/hero-3.jpg'];
+import Button from '@/components/Button/Button';
+import PageHero from '@/components/PageHero/PageHero';
+import SectionHeader from '@/components/SectionHeader/SectionHeader';
+import Stat from '@/components/Stat/Stat';
+import Lit from '@/components/Lit/Lit';
+import CtaBand from '@/components/CtaBand/CtaBand';
 
 export const metadata = {
   title: 'Serviços',
@@ -24,36 +23,22 @@ export const metadata = {
 export default function Servicos() {
   return (
     <>
-      <section className={`${styles.hero} container`}>
-        <div className={styles.heroGrid}>
-          <div>
-            <div className={`${styles.tagline} fade-in fade-in-1`}>O QUE FAZEMOS</div>
-            <h1 className={`${styles.heroTitle} fade-in fade-in-2`}>
-              Soluções digitais que entregam <span className="text-primary">resultado</span>
-            </h1>
-            <p className={`${styles.heroDescription} fade-in fade-in-3`}>
-              UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio.
-            </p>
-            <div className={`${styles.heroButtons} fade-in fade-in-4`}>
-              <Button href="/contato" variant="primary">Fale conosco</Button>
-              <Button href="/projetos" variant="secondary">Ver projetos</Button>
-            </div>
-          </div>
-          <div className="fade-in fade-in-4">
-            <HeroSlideshow images={HERO_IMAGES} />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="O que fazemos"
+        title={<>Soluções digitais que entregam <span className="text-primary">resultado</span></>}
+        description="UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio."
+      >
+        <Button href="/contato" variant="primary">Fale conosco</Button>
+        <Button href="/projetos" variant="secondary">Ver projetos</Button>
+      </PageHero>
 
       <section className="section-padding">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>O que fazemos</h2>
-            <p className={styles.sectionDescription}>
-              Seis especialidades que cobrem tudo que o seu digital precisa — do design ao lançamento.
-            </p>
-          </div>
-          
+          <SectionHeader
+            eyebrow="Especialidades"
+            title="O que fazemos"
+            description="Seis especialidades que cobrem tudo que o seu digital precisa — do design ao lançamento."
+          />
           <div className={styles.cardsGrid}>
             <Card type="service" number="01" title="UX/UI Design" description="Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância." />
             <Card type="service" number="02" title="Sites & Landing Pages" description="Do portfólio institucional à landing de alta conversão. Rápidos, responsivos e otimizados para SEO desde o primeiro deploy." />
@@ -65,78 +50,58 @@ export default function Servicos() {
         </div>
       </section>
 
-      <section className="section-padding" style={{ backgroundColor: 'var(--color-bg-light)' }}>
+      <section className={`section-padding ${styles.surface}`}>
         <div className="container">
-          <div className={styles.sectionTag}>PROCESSO</div>
-          <h2 className={styles.sectionTitle}>Como trabalhamos</h2>
-          <p className={styles.sectionDescription} style={{ marginBottom: '40px' }}>
-            Um processo claro do briefing à entrega, com você presente em cada etapa decisiva.
-          </p>
-
-          <div className={styles.miniBanner}>
-            <Image src="/servicos/mini-banner.jpg" alt="" fill sizes="100vw" className={styles.miniBannerImage} />
-          </div>
-
-          <div className={styles.processGrid}>
-            <div className={styles.processStep}>
+          <SectionHeader
+            eyebrow="Processo"
+            title="Como trabalhamos"
+            description="Um processo claro do briefing à entrega, com você presente em cada etapa decisiva."
+          />
+          <Lit as="ol" className={styles.processGrid}>
+            <li className={styles.processStep}>
               <span className={styles.processNumber}>01</span>
-              <h4>Briefing</h4>
+              <h3>Briefing</h3>
               <p>Entendemos seus objetivos e público antes de criar qualquer coisa.</p>
-            </div>
-            <div className={styles.processStep}>
+            </li>
+            <li className={styles.processStep}>
               <span className={styles.processNumber}>02</span>
-              <h4>Estratégia</h4>
+              <h3>Estratégia</h3>
               <p>Definimos o melhor caminho com base em dados e boas práticas.</p>
-            </div>
-            <div className={styles.processStep}>
+            </li>
+            <li className={styles.processStep}>
               <span className={styles.processNumber}>03</span>
-              <h4>Design</h4>
+              <h3>Design</h3>
               <p>Protótipos validados com você antes de qualquer linha de código.</p>
-            </div>
-            <div className={styles.processStep}>
+            </li>
+            <li className={styles.processStep}>
               <span className={styles.processNumber}>04</span>
-              <h4>Desenvolvimento</h4>
+              <h3>Desenvolvimento</h3>
               <p>Código moderno, performático e com atenção extrema aos detalhes.</p>
-            </div>
-            <div className={styles.processStep}>
+            </li>
+            <li className={styles.processStep}>
               <span className={styles.processNumber}>05</span>
-              <h4>Entrega</h4>
+              <h3>Entrega</h3>
               <p>Lançamos juntos e continuamos disponíveis para evolução contínua.</p>
-            </div>
-          </div>
+            </li>
+          </Lit>
         </div>
       </section>
 
       <section className="section-padding">
         <div className="container">
-          <div className={styles.statsGrid}>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>Rápido</span>
-              <span className={styles.statLabel}>Performance otimizada, sem código inchado</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>Atual</span>
-              <span className={styles.statLabel}>Design moderno, sem templates genéricos</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>Limpo</span>
-              <span className={styles.statLabel}>Código enxuto, organizado e fácil de evoluir</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>SEO</span>
-              <span className={styles.statLabel}>Otimizado desde a primeira linha de código</span>
-            </div>
-          </div>
+          <Lit className={styles.statsGrid}>
+            <Stat value="Rápido" label="Performance otimizada, sem código inchado" />
+            <Stat value="Atual" label="Design moderno, sem templates genéricos" />
+            <Stat value="Limpo" label="Código enxuto, organizado e fácil de evoluir" />
+            <Stat value="SEO" label="Otimizado desde a primeira linha de código" />
+          </Lit>
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Pronto para escolher o serviço certo?"
         description="Vamos conversar sobre o seu projeto e encontrar, entre as seis frentes acima, a que faz sentido agora."
-        buttonText="Falar com a Lucerpy →"
-        buttonHref="/contato"
-        imagesTop={PORTFOLIO_IMAGES_TOP}
-        imagesBottom={PORTFOLIO_IMAGES_BOTTOM}
+        primary={{ href: '/contato', label: 'Falar com a Lucerpy →' }}
       />
     </>
   );

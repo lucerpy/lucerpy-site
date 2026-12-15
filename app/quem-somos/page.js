@@ -3,12 +3,12 @@ import Button from '@/components/Button/Button';
 import Card from '@/components/Card/Card';
 import Image from 'next/image';
 import Link from 'next/link';
-import HeroSlideshow from '@/components/HeroSlideshow/HeroSlideshow';
+import PageHero from '@/components/PageHero/PageHero';
+import SectionHeader from '@/components/SectionHeader/SectionHeader';
+import Stat from '@/components/Stat/Stat';
+import Lit from '@/components/Lit/Lit';
+import CtaBand from '@/components/CtaBand/CtaBand';
 import BentoGrid from '@/components/BentoGrid/BentoGrid';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
-import { PORTFOLIO_IMAGES_TOP, PORTFOLIO_IMAGES_BOTTOM } from '@/components/CtaMarquee/portfolioImages';
-
-const HERO_IMAGES = ['/quem-somos/hero-1.jpg', '/quem-somos/hero-2.jpg', '/quem-somos/hero-3.jpg'];
 
 const BENTO_IMAGES = [
   '/quem-somos/bento-1.jpg',
@@ -36,28 +36,16 @@ export const metadata = {
 export default function QuemSomos() {
   return (
     <>
-      <section className={`${styles.hero} container`}>
-        <div className={styles.heroGrid}>
-          <div>
-            <div className={`${styles.tagline} fade-in fade-in-1`}>NOSSA HISTÓRIA</div>
-            <h1 className={`${styles.heroTitle} fade-in fade-in-2`}>
-              Nascemos para <span className="text-primary">fazer diferente</span>
-            </h1>
-            <p className={`${styles.heroDescription} fade-in fade-in-3`}>
-              Uma agência que une estratégia, design e tecnologia para transformar negócios em experiências memoráveis.
-            </p>
-          </div>
-          <div className="fade-in fade-in-4">
-            <HeroSlideshow images={HERO_IMAGES} />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Nossa história"
+        title={<>Nascemos para <span className="text-primary">fazer diferente</span></>}
+        description="Uma agência que une estratégia, design e tecnologia para transformar negócios em experiências memoráveis."
+      />
 
       <section className="section-padding">
         <div className="container">
           <div className={styles.aboutSolo}>
-            <div className={styles.sectionTag}>QUEM SOMOS</div>
-            <h2 className={styles.sectionTitle}>Uma equipe movida por resultados reais</h2>
+            <SectionHeader eyebrow="Quem somos" title="Uma equipe movida por resultados reais" />
             <div className={styles.aboutText}>
               <p>A Lucerpy nasceu da convicção de que o digital pode ser mais humano, estratégico e eficaz. Não acreditamos em fórmulas prontas.</p>
               <p>Cada projeto começa com escuta ativa: entendemos o negócio, o público e os objetivos antes de criar qualquer pixel ou linha de código.</p>
@@ -70,18 +58,15 @@ export default function QuemSomos() {
         </div>
       </section>
 
-      <section className="section-padding" style={{ paddingTop: 0 }}>
+      <section className={`section-padding ${styles.flushTop}`}>
         <div className="container">
           <BentoGrid images={BENTO_IMAGES} />
         </div>
       </section>
 
-      <section className="section-padding" style={{ backgroundColor: 'var(--color-bg-light)' }}>
+      <section className={`section-padding ${styles.surface}`}>
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionTag}>NOSSO TIME</div>
-            <h2 className={styles.sectionTitle}>Quem faz acontecer</h2>
-          </div>
+          <SectionHeader eyebrow="Nosso time" title="Quem faz acontecer" />
 
           <div className={styles.teamGrid}>
             <div className={styles.teamCard}>
@@ -140,23 +125,19 @@ export default function QuemSomos() {
 
       <section className="section-padding">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionTag}>O QUE NOS GUIA</div>
-            <h2 className={styles.sectionTitle}>Nossos valores</h2>
-          </div>
-          
+          <SectionHeader eyebrow="O que nos guia" title="Nossos valores" />
           <div className={styles.cardsGrid}>
-            <Card 
+            <Card
               type="service"
               title="Resultado"
               description="Não entregamos apenas design bonito. Entregamos impacto mensurável — mais leads, mais vendas, mais crescimento real para o seu negócio."
             />
-            <Card 
+            <Card
               type="service"
               title="Transparência"
               description="Sem bla-bla-bla. Comunicação direta, prazos claros e relatórios que você realmente entenda e consiga usar para tomar decisões."
             />
-            <Card 
+            <Card
               type="service"
               title="Parceria"
               description="Não somos fornecedores. Somos parceiros. O sucesso do seu projeto é tão importante para nós quanto para você — do início ao fim."
@@ -167,48 +148,33 @@ export default function QuemSomos() {
 
       <section className="section-padding">
         <div className="container">
-          <div className={styles.statsGrid}>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>Rápido</span>
-              <span className={styles.statLabel}>Performance otimizada, sem código inchado</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>Atual</span>
-              <span className={styles.statLabel}>Design moderno, sem templates genéricos</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>Limpo</span>
-              <span className={styles.statLabel}>Código enxuto, organizado e fácil de evoluir</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statNumber}>SEO</span>
-              <span className={styles.statLabel}>Otimizado desde a primeira linha de código</span>
-            </div>
-          </div>
+          <Lit className={styles.statsGrid}>
+            <Stat value="Rápido" label="Performance otimizada, sem código inchado" />
+            <Stat value="Atual" label="Design moderno, sem templates genéricos" />
+            <Stat value="Limpo" label="Código enxuto, organizado e fácil de evoluir" />
+            <Stat value="SEO" label="Otimizado desde a primeira linha de código" />
+          </Lit>
         </div>
       </section>
 
       <section className="section-padding">
-        <div className="container" style={{ textAlign: 'center', maxWidth: '800px' }}>
-          <div className={styles.sectionTag}>MISSÃO</div>
-          <h2 className={styles.sectionTitle} style={{ marginBottom: '24px' }}>Fazer o digital trabalhar para você</h2>
-          <p className={styles.sectionDescription} style={{ marginBottom: '40px' }}>
-            Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito — estratégico, bonito e que converte. Esse é o nosso propósito.
-          </p>
-          <div className={styles.heroButtons} style={{ justifyContent: 'center' }}>
+        <div className="container">
+          <SectionHeader
+            eyebrow="Missão"
+            title="Fazer o digital trabalhar para você"
+            description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito — estratégico, bonito e que converte. Esse é o nosso propósito."
+          />
+          <div className={styles.missionButtons}>
             <Button href="/contato" variant="primary">Falar com a equipe →</Button>
             <Button href="/projetos" variant="secondary">Ver projetos</Button>
           </div>
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Vamos trabalhar juntos?"
         description="Agora que você já conhece a equipe, conta pra gente o que você precisa. A primeira conversa é por nossa conta."
-        buttonText="Agendar conversa →"
-        buttonHref="/contato"
-        imagesTop={PORTFOLIO_IMAGES_TOP}
-        imagesBottom={PORTFOLIO_IMAGES_BOTTOM}
+        primary={{ href: '/contato', label: 'Agendar conversa →' }}
       />
     </>
   );

@@ -1,11 +1,7 @@
-import styles from './page.module.css';
 import Button from '@/components/Button/Button';
+import PageHero from '@/components/PageHero/PageHero';
+import CtaBand from '@/components/CtaBand/CtaBand';
 import ProjectsSection from './ProjectsSection';
-import HeroSlideshow from '@/components/HeroSlideshow/HeroSlideshow';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
-import { PORTFOLIO_IMAGES_TOP, PORTFOLIO_IMAGES_BOTTOM } from '@/components/CtaMarquee/portfolioImages';
-
-const HERO_IMAGES = ['/projetos-hero/1.jpg', '/projetos-hero/2.jpg', '/projetos-hero/3.jpg'];
 
 export const metadata = {
   title: 'Projetos',
@@ -23,25 +19,13 @@ export const metadata = {
 export default function Projetos() {
   return (
     <>
-      <section className={`${styles.hero} container`}>
-        <div className={styles.heroGrid}>
-          <div>
-            <div className={`${styles.tagline} fade-in fade-in-1`}>PORTFÓLIO</div>
-            <h1 className={`${styles.heroTitle} fade-in fade-in-2`}>
-              Nossos <span className="text-primary">projetos</span>
-            </h1>
-            <p className={`${styles.heroDescription} fade-in fade-in-3`}>
-              Cases que mostram o que acontece quando estratégia e design se encontram de verdade.
-            </p>
-            <div className={`${styles.heroButtons} fade-in fade-in-4`}>
-              <Button href="/contato" variant="primary">Quero um projeto assim →</Button>
-            </div>
-          </div>
-          <div className="fade-in fade-in-4">
-            <HeroSlideshow images={HERO_IMAGES} />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Portfólio"
+        title={<>Nossos <span className="text-primary">projetos</span></>}
+        description="Cases que mostram o que acontece quando estratégia e design se encontram de verdade."
+      >
+        <Button href="/contato" variant="primary">Quero um projeto assim →</Button>
+      </PageHero>
 
       <section className="section-padding">
         <div className="container">
@@ -49,13 +33,10 @@ export default function Projetos() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Quer fazer parte desse portfólio?"
         description="Vamos criar algo incrível juntos — o próximo case pode ser o seu."
-        buttonText="Iniciar projeto →"
-        buttonHref="/contato"
-        imagesTop={PORTFOLIO_IMAGES_TOP}
-        imagesBottom={PORTFOLIO_IMAGES_BOTTOM}
+        primary={{ href: '/contato', label: 'Iniciar projeto →' }}
       />
     </>
   );

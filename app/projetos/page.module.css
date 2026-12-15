@@ -1,77 +1,17 @@
-.hero {
-  padding: 168px 24px 80px 24px;
-  text-align: left;
-}
-
-@media (max-width: 767px) {
-  .hero {
-    padding: 100px 20px 40px 20px;
-  }
-}
-
-.heroGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.tagline {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  border: 1px solid rgba(232, 166, 89, 0.3);
-  padding: 8px 12px;
-  border-radius: 4px;
-  margin-bottom: 24px;
-  letter-spacing: 0.05em;
-}
-
-.heroTitle {
-  margin-bottom: 24px;
-  line-height: 1.1;
-}
-
-.heroDescription {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  margin-bottom: 40px;
-}
-
-.heroButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 48px;
-}
-
-.filterBtn {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-full);
-  padding: 8px 16px;
-  transition: all 0.2s ease;
-}
-
-.filterBtn:hover, .filterBtn.active {
-  color: var(--color-text);
-  border-color: var(--color-primary);
-  background: rgba(201, 255, 66, 0.05);
-}
-
 .cardsGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
+  margin-top: 48px;
+}
+
+.featuredCard {
+  display: contents;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 768px) {
@@ -83,63 +23,5 @@
 @media (min-width: 1024px) {
   .cardsGrid {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.featuredCard {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 1024px) {
-  .featuredCard > a {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-  
-  .featuredCard > a > div:first-child {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-
-.ctaSection {
-  position: relative;
-  overflow: hidden;
-  color: #FFFFFF;
-  padding: 80px 0;
-  text-align: center;
-  border-radius: 24px;
-  margin: 0 24px 80px 24px;
-}
-
-.ctaOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse at center, rgba(30, 14, 8, 0.35) 0%, rgba(15, 8, 6, 0.72) 65%, rgba(10, 6, 5, 0.85) 100%);
-}
-
-.ctaTitle {
-  margin-bottom: 16px;
-}
-
-.ctaDescription {
-  font-size: 1.125rem;
-  margin-bottom: 40px;
-}
-
-.ctaButtons {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-}
-
-@media (min-width: 480px) {
-  .ctaButtons {
-    flex-direction: row;
-    gap: 24px;
   }
 }

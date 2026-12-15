@@ -1,77 +1,8 @@
-.hero {
-  padding: 168px 24px 80px 24px;
-  text-align: left;
-}
-
-@media (max-width: 767px) {
-  .hero {
-    padding: 100px 20px 40px 20px;
-  }
-}
-
-.heroGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.tagline {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  border: 1px solid rgba(232, 166, 89, 0.3);
-  padding: 8px 12px;
-  border-radius: 4px;
-  margin-bottom: 24px;
-  letter-spacing: 0.05em;
-}
-
-.heroTitle {
-  margin-bottom: 24px;
-  line-height: 1.1;
-}
-
-.heroDescription {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  margin-bottom: 40px;
-}
-
-.heroButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 48px;
-}
-
-.filterBtn {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-full);
-  padding: 8px 16px;
-  transition: all 0.2s ease;
-}
-
-.filterBtn:hover, .filterBtn.active {
-  color: var(--color-text);
-  border-color: var(--color-primary);
-  background: rgba(201, 255, 66, 0.05);
-}
-
 .cardsGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
+  margin-top: 48px;
 }
 
 @media (min-width: 768px) {
@@ -86,84 +17,60 @@
   }
 }
 
-.ctaSection {
-  position: relative;
-  overflow: hidden;
-  color: #FFFFFF;
-  padding: 80px 0;
-  text-align: center;
-  border-radius: 24px;
-  margin: 0 24px 80px 24px;
+.empty {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
 }
 
-.ctaOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse at center, rgba(30, 14, 8, 0.35) 0%, rgba(15, 8, 6, 0.72) 65%, rgba(10, 6, 5, 0.85) 100%);
+.surface {
+  background: var(--color-bg-light);
+  border-block: 1px solid var(--color-border);
 }
 
-.ctaTitle {
-  margin-bottom: 16px;
+.newsletterBand {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: end;
 }
 
-.ctaDescription {
-  font-size: 1.125rem;
-  margin-bottom: 40px;
+@media (min-width: 992px) {
+  .newsletterBand {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
 }
 
 .newsletterForm {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 400px;
-  margin: 0 auto;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 480px) {
   .newsletterForm {
     flex-direction: row;
-    max-width: 500px;
   }
 }
 
-/* Compact variant (footer): the row-vs-column switch is driven by the
-   column's own real width via a container query, not the viewport - a
-   viewport breakpoint can't tell whether this particular grid column is
-   currently wide enough for input+button side by side, which is exactly
-   what caused it to overflow into the next column before. */
-.newsletterFormCompact {
-  flex-direction: column;
-  max-width: 440px;
-  width: 100%;
-  margin: 0;
-}
-
-@container newsletterCol (min-width: 360px) {
-  .newsletterFormCompact {
-    flex-direction: row;
-  }
-}
-
+/* Mesmo campo escuro do formulário de contato */
 .input {
   flex: 1;
-  /* Without this, flex:1 alone doesn't stop the input's own natural
-     min-content width from forcing the row to overflow the container - a
-     classic flexbox gotcha (an input's UA-default min-width is "auto",
-     which resolves to its intrinsic content size, not 0). */
   min-width: 0;
-  padding: 16px 24px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(12, 13, 17, 0.2);
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--color-bg);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-body);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input:focus {
-  outline: 2px solid var(--color-bg);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .newsletterSuccess {
@@ -174,6 +81,6 @@
 
 .newsletterError {
   flex-basis: 100%;
-  font-size: 0.75rem;
-  color: #F87171;
+  font-size: var(--text-label);
+  color: var(--color-error);
 }

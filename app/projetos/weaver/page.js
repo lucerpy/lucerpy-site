@@ -1,7 +1,8 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Weaver',
@@ -30,7 +31,7 @@ export default function Weaver() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>CLIENTE · E-COMMERCE</div>
+          <Eyebrow>CLIENTE · E-COMMERCE</Eyebrow>
           <h1 className={styles.heroTitle}>Weaver</h1>
           <p className={styles.heroDescription}>
             E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca. O desafio era vender produto sem perder a autenticidade da cena — nada de loja genérica com cara de catálogo.
@@ -154,20 +155,10 @@ export default function Weaver() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Sua marca merece essa autenticidade?"
         description="Vamos conversar sobre como construir um e-commerce que vende identidade, não só produto."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: '/cases/weaver/tela1.jpg', alt: 'Weaver - Página inicial' },
-          { src: '/cases/weaver/tela2.jpg', alt: 'Weaver - A voz das ruas' },
-          { src: '/cases/weaver/tela3.jpg', alt: 'Weaver - Curadoria lifestyle' },
-        ]}
-        imagesBottom={[
-          { src: '/cases/weaver/tela4.jpg', alt: 'Weaver - Catálogo de shapes' },
-          { src: '/cases/weaver/tela5.jpg', alt: 'Weaver - Blog de cultura street' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );

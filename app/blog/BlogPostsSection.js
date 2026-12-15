@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Card from '@/components/Card/Card';
+import FilterBar from '@/components/FilterBar/FilterBar';
 import styles from './page.module.css';
 
 function toTitleCase(tag) {
@@ -18,17 +19,12 @@ export default function BlogPostsSection({ posts }) {
 
   return (
     <>
-      <div className={styles.filters}>
-        {tags.map((tag) => (
-          <button
-            key={tag}
-            className={`${styles.filterBtn} ${activeTag === tag ? styles.active : ''}`}
-            onClick={() => setActiveTag(tag)}
-          >
-            {tag === 'Todos' ? 'Todos' : toTitleCase(tag)}
-          </button>
-        ))}
-      </div>
+      <FilterBar
+        label="Filtrar artigos"
+        options={tags.map((tag) => ({ value: tag, label: tag === 'Todos' ? 'Todos' : toTitleCase(tag) }))}
+        value={activeTag}
+        onChange={setActiveTag}
+      />
 
       <div className={styles.cardsGrid}>
         {filteredPosts.map((post) => (
@@ -40,13 +36,12 @@ export default function BlogPostsSection({ posts }) {
             description={post.description}
             href={`/blog/${post.slug}`}
             image={post.image}
-            imagePlaceholder={post.gradient || "linear-gradient(45deg, #1e293b, #0f172a)"}
             date={post.date}
           />
         ))}
 
         {filteredPosts.length === 0 && (
-          <p>Nenhum artigo encontrado nessa categoria.</p>
+          <p className={styles.empty}>Nenhum artigo encontrado nessa categoria.</p>
         )}
       </div>
     </>

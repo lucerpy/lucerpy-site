@@ -1,6 +1,7 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 
 const IMG = '/cases/conceito-metais/antes-depois';
@@ -87,7 +88,7 @@ export default function ConceitoMetais() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>E-COMMERCE · SHOPIFY · REBRANDING</div>
+          <Eyebrow>E-COMMERCE · SHOPIFY · REBRANDING</Eyebrow>
           <h1 className={styles.heroTitle}>Conceito Metais</h1>
           <p className={styles.heroDescription}>
             A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar. Migramos tudo para a Shopify com uma nova identidade visual, redesenhamos cada página e mapeamos cada URL antiga para o novo endereço, para a loja não perder o que já tinha conquistado no Google.
@@ -157,23 +158,10 @@ export default function ConceitoMetais() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Sua loja também precisa de uma nova plataforma?"
         description="Migramos e-commerces para a Shopify com design sob medida, sem perder o tráfego que você já conquistou."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: `${IMG}/depois-inicio.jpg`, alt: 'Conceito Metais: página inicial' },
-          { src: `${IMG}/depois-categoria.jpg`, alt: 'Conceito Metais: categoria acessibilidade' },
-          { src: `${IMG}/depois-produto.jpg`, alt: 'Conceito Metais: página de produto' },
-          { src: `${IMG}/depois-obras.jpg`, alt: 'Conceito Metais: obras entregues' },
-        ]}
-        imagesBottom={[
-          { src: `${IMG}/depois-quem-somos.jpg`, alt: 'Conceito Metais: quem somos' },
-          { src: `${IMG}/depois-blog-post.jpg`, alt: 'Conceito Metais: artigo do blog' },
-          { src: `${IMG}/depois-blog.jpg`, alt: 'Conceito Metais: blog' },
-          { src: `${IMG}/depois-contato.jpg`, alt: 'Conceito Metais: contato' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );

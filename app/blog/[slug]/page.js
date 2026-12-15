@@ -2,6 +2,7 @@ import { getPostData, getSortedPostsData } from '@/lib/blog';
 import styles from './post.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import ShareButtons from './ShareButtons';
 
 const AUTHOR = {
@@ -56,7 +57,7 @@ export default async function Post({ params }) {
 
   if (!postData) {
     return (
-      <div className="container" style={{ paddingTop: '120px', minHeight: '60vh' }}>
+      <div className={`container ${styles.notFound}`}>
         <h1>Post não encontrado</h1>
         <Link href="/blog" className="text-primary">← Voltar para o blog</Link>
       </div>
@@ -103,7 +104,7 @@ export default async function Post({ params }) {
       <header className={styles.header}>
         <div className="container">
           <Link href="/blog" className={styles.backLink}>← Voltar para o blog</Link>
-          <div className={styles.tag}>{postData.tag || 'ARTIGO'}</div>
+          <Eyebrow>{postData.tag || 'ARTIGO'}</Eyebrow>
           <h1 className={styles.title}>{postData.title}</h1>
           <p className={styles.description}>{postData.description}</p>
           <div className={styles.authorRow}>
@@ -123,15 +124,15 @@ export default async function Post({ params }) {
       </header>
 
       {postData.image && (
-        <div className="container" style={{ marginBottom: '48px' }}>
-          <div style={{ position: 'relative', width: '100%', height: '400px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+        <div className={`container ${styles.coverWrap}`}>
+          <div className={styles.cover}>
             <Image 
               src={postData.image} 
               alt={postData.title} 
               fill 
               priority 
               sizes="(max-width: 1200px) 100vw, 1200px" 
-              style={{ objectFit: 'cover' }} 
+              className={styles.coverImg}
             />
           </div>
         </div>

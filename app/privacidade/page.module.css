@@ -1,28 +1,17 @@
 .container {
   max-width: 800px;
   margin: 0 auto;
-  padding: 140px 24px 80px 24px;
+  padding: 104px 24px 80px;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .container {
-    padding: 100px 20px 40px 20px;
+    padding-top: 160px;
   }
 }
 
-.tagline {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  border: 1px solid rgba(232, 166, 89, 0.3);
-  padding: 8px 12px;
-  border-radius: 4px;
-  margin-bottom: 24px;
-  letter-spacing: 0.05em;
-}
-
 .title {
+  margin-top: 24px;
   margin-bottom: 16px;
   line-height: 1.2;
 }

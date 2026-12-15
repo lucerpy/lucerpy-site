@@ -6,7 +6,7 @@
   padding-top: 140px;
   padding-bottom: 64px;
   background-color: var(--color-bg-light);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--color-border);
   margin-bottom: 64px;
 }
 
@@ -14,6 +14,33 @@
   .header {
     padding-top: 100px;
   }
+}
+
+.notFound {
+  padding-top: 120px;
+  min-height: 60vh;
+}
+
+.coverWrap {
+  margin-bottom: 48px;
+}
+
+.cover {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.coverImg {
+  object-fit: cover;
+}
+
+.header > .container > span {
+  display: inline-block;
+  margin-bottom: 24px;
 }
 
 .backLink {
@@ -26,18 +53,6 @@
 
 .backLink:hover {
   color: var(--color-primary);
-}
-
-.tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  border: 1px solid rgba(201, 255, 66, 0.3);
-  padding: 4px 8px;
-  border-radius: 4px;
-  margin-bottom: 24px;
-  letter-spacing: 0.05em;
 }
 
 .title {
@@ -73,9 +88,9 @@
 .authorAvatar {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
 }
 
 .authorName {
@@ -110,15 +125,15 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background-color: var(--color-bg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .shareButton:hover {
   border-color: var(--color-primary);
-  background-color: rgba(204, 236, 123, 0.08);
+  background-color: var(--color-primary-soft);
 }
 
 .shareIcon {
@@ -172,7 +187,7 @@
   color: var(--color-text);
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sidebarList {

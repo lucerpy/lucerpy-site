@@ -1,7 +1,8 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case GuiaLMS',
@@ -25,7 +26,7 @@ export default function GuiaLMS() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>INSTITUCIONAL</div>
+          <Eyebrow>INSTITUCIONAL</Eyebrow>
           <h1 className={styles.heroTitle}>GuiaLMS</h1>
           <p className={styles.heroDescription}>
             Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico pra quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.
@@ -94,19 +95,10 @@ export default function GuiaLMS() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Seu conteúdo já trabalha por você?"
         description="Um portal editorial bem estruturado educa, gera autoridade e converte — tudo ao mesmo tempo."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: '/cases/guialms/guialms-home.jpg', alt: 'GuiaLMS - Página inicial' },
-          { src: '/cases/guialms/guialms-categories.jpg', alt: 'GuiaLMS - Categorias' },
-        ]}
-        imagesBottom={[
-          { src: '/cases/guialms/guialms-article.jpg', alt: 'GuiaLMS - Página de artigo' },
-          { src: '/cases/guialms/guialms-content.jpg', alt: 'GuiaLMS - Estrutura de conteúdo' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );

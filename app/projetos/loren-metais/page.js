@@ -1,6 +1,7 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 
 const IMG = '/cases/loren-metais/antes-depois';
@@ -79,7 +80,7 @@ export default function LorenMetais() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>E-COMMERCE · LOJA INTEGRADA · REDESIGN</div>
+          <Eyebrow>E-COMMERCE · LOJA INTEGRADA · REDESIGN</Eyebrow>
           <h1 className={styles.heroTitle}>Loren Metais</h1>
           <p className={styles.heroDescription}>
             A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído. Refizemos o tema por completo, do cabeçalho à página de erro, sem trocar de plataforma e sem mexer em nenhuma URL, preservando catálogo, pedidos e o histórico de SEO da loja.
@@ -155,23 +156,10 @@ export default function LorenMetais() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Sua loja na Loja Integrada também merece um tema à altura?"
         description="Redesenhamos lojas virtuais sem trocar de plataforma e sem tirar a operação do ar."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: `${IMG}/depois-inicio.jpg`, alt: 'Loren Metais: página inicial' },
-          { src: `${IMG}/depois-torneiras.jpg`, alt: 'Loren Metais: categoria torneiras' },
-          { src: `${IMG}/depois-produto.jpg`, alt: 'Loren Metais: página de produto' },
-          { src: `${IMG}/depois-buscar.jpg`, alt: 'Loren Metais: busca' },
-        ]}
-        imagesBottom={[
-          { src: `${IMG}/depois-obras.jpg`, alt: 'Loren Metais: obras finalizadas' },
-          { src: `${IMG}/depois-marca.jpg`, alt: 'Loren Metais: página da marca' },
-          { src: `${IMG}/depois-quem-somos.jpg`, alt: 'Loren Metais: quem somos' },
-          { src: `${IMG}/depois-instalacao.jpg`, alt: 'Loren Metais: instalação de barras de apoio' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );

@@ -1,13 +1,11 @@
 import styles from './page.module.css';
 import Button from '@/components/Button/Button';
+import PageHero from '@/components/PageHero/PageHero';
+import SectionHeader from '@/components/SectionHeader/SectionHeader';
+import Lit from '@/components/Lit/Lit';
 import BlogPostsSection from './BlogPostsSection';
-import { getSortedPostsData } from '@/lib/blog';
-import HeroSlideshow from '@/components/HeroSlideshow/HeroSlideshow';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
-import { PORTFOLIO_IMAGES_TOP, PORTFOLIO_IMAGES_BOTTOM } from '@/components/CtaMarquee/portfolioImages';
 import NewsletterForm from './NewsletterForm';
-
-const HERO_IMAGES = ['/blog-hero/1.jpg', '/blog-hero/2.jpg', '/blog-hero/3.jpg'];
+import { getSortedPostsData } from '@/lib/blog';
 
 export const metadata = {
   title: 'Blog',
@@ -27,45 +25,37 @@ export default function Blog() {
 
   return (
     <>
-      <section className={`${styles.hero} container`}>
-        <div className={styles.heroGrid}>
-          <div>
-            <div className={`${styles.tagline} fade-in fade-in-1`}>BLOG LUCERPY</div>
-            <h1 className={`${styles.heroTitle} fade-in fade-in-2`}>
-              Conteúdo que <span className="text-primary">realmente agrega</span>
-            </h1>
-            <p className={`${styles.heroDescription} fade-in fade-in-3`}>
-              Design, tecnologia e estratégia digital para quem quer crescer no ambiente online.
-            </p>
-            <div className={`${styles.heroButtons} fade-in fade-in-4`}>
-              <Button href="#newsletter" variant="primary">Receber novidades</Button>
-              <Button href="#artigos" variant="secondary">Ver todos</Button>
-            </div>
-          </div>
-          <div className="fade-in fade-in-4">
-            <HeroSlideshow images={HERO_IMAGES} />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Blog Lucerpy"
+        title={<>Conteúdo que <span className="text-primary">realmente agrega</span></>}
+        description="Design, tecnologia e estratégia digital para quem quer crescer no ambiente online."
+      >
+        <Button href="#newsletter" variant="primary">Receber novidades</Button>
+        <Button href="#artigos" variant="secondary">Ver todos</Button>
+      </PageHero>
 
       <section className="section-padding" id="artigos">
         <div className="container">
           {posts.length === 0 ? (
-            <p>Nenhum artigo publicado ainda.</p>
+            <p className={styles.empty}>Nenhum artigo publicado ainda.</p>
           ) : (
             <BlogPostsSection posts={posts} />
           )}
         </div>
       </section>
 
-      <CtaMarquee
-        id="newsletter"
-        title="Quer receber conteúdo toda semana?"
-        description="Assine a newsletter e receba insights exclusivos sobre design e digital."
-        action={<NewsletterForm />}
-        imagesTop={PORTFOLIO_IMAGES_TOP}
-        imagesBottom={PORTFOLIO_IMAGES_BOTTOM}
-      />
+      <section className={`section-padding ${styles.surface}`} id="newsletter">
+        <div className="container">
+          <Lit className={styles.newsletterBand}>
+            <SectionHeader
+              eyebrow="Newsletter"
+              title="Quer receber conteúdo toda semana?"
+              description="Assine a newsletter e receba insights exclusivos sobre design e digital."
+            />
+            <NewsletterForm />
+          </Lit>
+        </div>
+      </section>
     </>
   );
 }

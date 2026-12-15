@@ -1,7 +1,8 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Cavent Engenharia',
@@ -30,7 +31,7 @@ export default function CaventEngenharia() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>DESTAQUE</div>
+          <Eyebrow>DESTAQUE</Eyebrow>
           <h1 className={styles.heroTitle}>Cavent Engenharia</h1>
           <p className={styles.heroDescription}>
             Redesign completo do site institucional focado em conversão de leads B2B. A Cavent precisava transmitir a mesma autoridade e precisão que aplicam em seus projetos de engenharia.
@@ -154,20 +155,10 @@ export default function CaventEngenharia() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Quer resultados como este?"
         description="Vamos conversar sobre as metas da sua empresa e como o design pode te ajudar a alcançá-las."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: '/cases/cavent/tela1.jpeg', alt: 'Cavent Engenharia - Página inicial' },
-          { src: '/cases/cavent/tela2.jpeg', alt: 'Cavent Engenharia - Comparativo de mercado' },
-          { src: '/cases/cavent/tela3.jpeg', alt: 'Cavent Engenharia - Serviços' },
-        ]}
-        imagesBottom={[
-          { src: '/cases/cavent/tela4.jpeg', alt: 'Cavent Engenharia - Portfólio de projetos' },
-          { src: '/cases/cavent/tela5.jpeg', alt: 'Cavent Engenharia - Linha do tempo' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );

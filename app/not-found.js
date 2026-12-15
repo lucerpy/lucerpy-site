@@ -1,3 +1,4 @@
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import Button from '@/components/Button/Button';
 
 export const metadata = {
@@ -11,7 +12,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <main className="notFoundContainer">
-      <div className="notFoundTagline">ERRO 404</div>
+      <Eyebrow>Erro 404</Eyebrow>
       <div className="notFoundCode">404</div>
       <h1 className="notFoundTitle">Essa página saiu do ar.</h1>
       <p className="notFoundDescription">

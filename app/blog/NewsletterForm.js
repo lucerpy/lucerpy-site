@@ -5,7 +5,7 @@ import Button from '@/components/Button/Button';
 import { submitHubspotForm, HUBSPOT_FORMS } from '@/lib/hubspot';
 import styles from './page.module.css';
 
-export default function NewsletterForm({ compact = false }) {
+export default function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
@@ -34,7 +34,7 @@ export default function NewsletterForm({ compact = false }) {
 
   return (
     <form
-      className={compact ? `${styles.newsletterForm} ${styles.newsletterFormCompact}` : styles.newsletterForm}
+      className={styles.newsletterForm}
       onSubmit={handleSubmit}
     >
       <input
@@ -57,7 +57,7 @@ export default function NewsletterForm({ compact = false }) {
         style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
       />
 
-      <Button type="submit" variant="secondary" disabled={status === 'sending'}>
+      <Button type="submit" variant="primary" disabled={status === 'sending'}>
         {status === 'sending' ? 'Enviando...' : 'Assinar newsletter →'}
       </Button>
 

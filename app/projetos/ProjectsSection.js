@@ -2,14 +2,15 @@
 
 import { useState } from 'react';
 import Card from '@/components/Card/Card';
+import FilterBar from '@/components/FilterBar/FilterBar';
 import styles from './page.module.css';
 
 const FILTERS = [
-  { label: 'Todos', tag: null },
-  { label: 'Institucional', tag: 'INSTITUCIONAL' },
-  { label: 'E-commerce', tag: 'E-COMMERCE' },
-  { label: 'Landing Page', tag: 'LANDING PAGE' },
-  { label: 'App', tag: 'APP' },
+  { label: 'Todos', value: null },
+  { label: 'Institucional', value: 'INSTITUCIONAL' },
+  { label: 'E-commerce', value: 'E-COMMERCE' },
+  { label: 'Landing Page', value: 'LANDING PAGE' },
+  { label: 'App', value: 'APP' },
 ];
 
 // Every card lives in one filterable list - featured (real cases, with a
@@ -27,7 +28,6 @@ const ALL_PROJECTS = [
     title: 'Conceito Metais',
     description: 'Migração de WordPress para Shopify com nova identidade visual, para loja de acessibilidade, torneiras e itens hospitalares com a linha NBR 9050 em destaque.',
     image: '/cases/conceito-metais/antes-depois/depois-inicio.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #3A2A0A, #0C0D11)',
     href: '/projetos/conceito-metais',
     metrics: [
       { value: 'Shopify', label: 'migração completa' },
@@ -41,7 +41,6 @@ const ALL_PROJECTS = [
     title: 'Loren Metais',
     description: 'Redesign completo da loja na Loja Integrada para fabricante de torneiras, barras de apoio e itens hospitalares, sem trocar de plataforma e sem mudar nenhuma URL.',
     image: '/cases/loren-metais/antes-depois/depois-inicio.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #0b4a4f, #0C0D11)',
     href: '/projetos/loren-metais',
     metrics: [
       { value: 'Loja Integrada', label: 'tema refeito do zero' },
@@ -55,7 +54,6 @@ const ALL_PROJECTS = [
     title: 'Cavent Engenharia',
     description: 'Redesign completo do site institucional focado em conversão de leads B2B. Resultado: +180% em contatos qualificados em apenas 3 meses após o lançamento.',
     image: '/cases/cavent/tela1.jpeg',
-    imagePlaceholder: 'linear-gradient(45deg, #0f172a, #1e293b)',
     href: '/projetos/cavent-engenharia',
     metrics: [
       { value: '+180%', label: 'leads qualificados' },
@@ -69,7 +67,6 @@ const ALL_PROJECTS = [
     title: 'Inventário de TI',
     description: 'Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.',
     image: '/cases/inventario-ti.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #1e3a8a, #0f172a)',
     href: '/projetos/inventario-ti',
     metrics: [
       { value: '6', label: 'módulos integrados' },
@@ -83,7 +80,6 @@ const ALL_PROJECTS = [
     title: 'Torqx',
     description: 'Loja Shopify internacional para a Torqx Testing Equipment, distribuidora exclusiva da AW Dynamometer na América Latina.',
     image: '/cases/torqx/torqx-top.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #7A1230, #0C0D11)',
     href: '/projetos/torqx',
     metrics: [
       { value: '12 anos', label: 'de mercado' },
@@ -97,7 +93,6 @@ const ALL_PROJECTS = [
     title: 'GuiaLMS',
     description: 'Portal de conteúdo sobre plataformas de treinamento corporativo (LMS): editorial estruturado, categorias temáticas e captura de newsletter.',
     image: '/cases/guialms/guialms-home.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #3A2E7A, #0C0D11)',
     href: '/projetos/guialms',
     metrics: [
       { value: '6 seções', label: 'de conteúdo' },
@@ -111,7 +106,6 @@ const ALL_PROJECTS = [
     title: 'NK3IT',
     description: 'Site institucional para empresa de infraestrutura e suporte de TI, com foco em geração de leads corporativos: gestão de cloud, backup, segurança e Microsoft 365.',
     image: '/cases/nk3it/tela1.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #0a1a3a, #050b1a)',
     href: '/projetos/nk3it',
     metrics: [
       { value: '21 anos', label: 'de mercado' },
@@ -125,7 +119,6 @@ const ALL_PROJECTS = [
     title: 'Weaver',
     description: 'E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca e navegação por categoria.',
     image: '/cases/weaver/tela1.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #C2410C, #1c1917)',
     href: '/projetos/weaver',
     metrics: [
       { value: '3', label: 'categorias integradas' },
@@ -139,7 +132,6 @@ const ALL_PROJECTS = [
     title: 'Eduardo Serpa',
     description: 'Portfólio pessoal do fundador da Lucerpy: currículo, stack técnica, experiência, projetos e automações em código aberto, numa única página.',
     image: '/cases/eduardo-serpa/hero.jpeg',
-    imagePlaceholder: 'linear-gradient(45deg, #1A1A0A, #0C0D11)',
     href: '/projetos/eduardo-serpa',
     metrics: [
       { value: '8 repos', label: 'de automação no GitHub' }
@@ -152,7 +144,6 @@ const ALL_PROJECTS = [
     title: 'Prestige Imóveis',
     description: 'Exercício autoral: portal imobiliário de alto padrão com busca por localização, tipo e faixa de preço, e vitrine de imóveis em destaque.',
     image: '/cases/imobiliario.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #1a2e22, #0d1a14)',
   },
   {
     featured: false,
@@ -161,7 +152,6 @@ const ALL_PROJECTS = [
     title: 'Moraes & Associados',
     description: 'Exercício autoral: presença digital sóbria e confiável para escritório de advocacia, com captação de consulta gratuita direto no hero.',
     image: '/cases/advocacia.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #0f1e33, #06101d)',
   },
   {
     featured: false,
@@ -170,7 +160,6 @@ const ALL_PROJECTS = [
     title: 'Sorriso Vivo',
     description: 'Exercício autoral: site para clínica odontológica com agendamento em destaque, prova social e indicadores de confiança logo no hero.',
     image: '/cases/estetica.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #0d3b36, #06201c)',
   },
   {
     featured: false,
@@ -179,7 +168,6 @@ const ALL_PROJECTS = [
     title: 'Prospera',
     description: 'Exercício autoral: produto de consultoria financeira com IA, apresentando o assistente em ação já na dobra inicial.',
     image: '/cases/financeira.jpg',
-    imagePlaceholder: 'linear-gradient(45deg, #241b4d, #140f2e)',
   },
 ];
 
@@ -192,17 +180,12 @@ export default function ProjectsSection() {
 
   return (
     <>
-      <div className={styles.filters}>
-        {FILTERS.map((filter) => (
-          <button
-            key={filter.label}
-            className={`${styles.filterBtn} ${activeTag === filter.tag ? styles.active : ''}`}
-            onClick={() => setActiveTag(filter.tag)}
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
+      <FilterBar
+        label="Filtrar projetos"
+        options={FILTERS}
+        value={activeTag}
+        onChange={setActiveTag}
+      />
 
       <div className={styles.cardsGrid}>
         {filteredProjects.map((project) => {
@@ -213,7 +196,6 @@ export default function ProjectsSection() {
               title={project.title}
               description={project.description}
               image={project.image}
-              imagePlaceholder={project.imagePlaceholder}
               href={project.href}
               metrics={project.metrics}
             />
@@ -229,7 +211,7 @@ export default function ProjectsSection() {
         })}
 
         {filteredProjects.length === 0 && (
-          <p>Nenhum projeto encontrado nessa categoria.</p>
+          <p className={styles.empty}>Nenhum projeto encontrado nessa categoria.</p>
         )}
       </div>
     </>

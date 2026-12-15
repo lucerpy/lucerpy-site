@@ -1,7 +1,8 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Eduardo Serpa',
@@ -30,7 +31,7 @@ export default function EduardoSerpa() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>LANDING PAGE · PORTFÓLIO PESSOAL</div>
+          <Eyebrow>LANDING PAGE · PORTFÓLIO PESSOAL</Eyebrow>
           <h1 className={styles.heroTitle}>Eduardo Serpa</h1>
           <p className={styles.heroDescription}>
             Portfólio pessoal de Eduardo Serpa, fundador da Lucerpy: currículo, stack técnica, experiência profissional, projetos reais e automações publicadas em código aberto, tudo numa única página de rolagem. Veja o site no ar em{' '}
@@ -167,21 +168,10 @@ export default function EduardoSerpa() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Precisa de um portfólio que prove o que você sabe fazer?"
         description="Currículo em página não precisa ser PDF estático — pode ser prova de trabalho de verdade."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: '/cases/eduardo-serpa/hero.jpeg', alt: 'Eduardo Serpa - Seção inicial' },
-          { src: '/cases/eduardo-serpa/stack.jpeg', alt: 'Eduardo Serpa - Stack técnica' },
-          { src: '/cases/eduardo-serpa/experiencia.jpeg', alt: 'Eduardo Serpa - Experiência' },
-        ]}
-        imagesBottom={[
-          { src: '/cases/eduardo-serpa/projetos.jpeg', alt: 'Eduardo Serpa - Projetos' },
-          { src: '/cases/eduardo-serpa/automacoes.jpeg', alt: 'Eduardo Serpa - Automações' },
-          { src: '/cases/eduardo-serpa/contato.jpeg', alt: 'Eduardo Serpa - Contato' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );

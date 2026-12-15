@@ -1,7 +1,8 @@
-import styles from './page.module.css';
+import styles from '../case.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Torqx Testing Equipment',
@@ -30,7 +31,7 @@ export default function Torqx() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <div className={styles.tag}>E-COMMERCE</div>
+          <Eyebrow>E-COMMERCE</Eyebrow>
           <h1 className={styles.heroTitle}>Torqx Testing Equipment</h1>
           <p className={styles.heroDescription}>
             Loja Shopify para a Torqx, distribuidora exclusiva da AW Dynamometer na América Latina — equipamentos de teste para tratores e motores usados por marcas como John Deere, Case IH e New Holland. Um catálogo técnico que precisa vender para engenheiro, não para consumidor final.
@@ -154,20 +155,10 @@ export default function Torqx() {
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Seu catálogo técnico merece uma loja à altura?"
         description="Produto complexo não precisa de site complicado — precisa de estrutura pensada pra quem decide com base em especificação, não em impulso."
-        buttonText="Falar com a equipe →"
-        buttonHref="/contato"
-        imagesTop={[
-          { src: '/cases/torqx/torqx-top.jpg', alt: 'Torqx - Página inicial' },
-          { src: '/cases/torqx/torqx-check.jpg', alt: 'Torqx - Benefícios e características' },
-          { src: '/cases/torqx/torqx-bottom.jpg', alt: 'Torqx - Página de produto' },
-        ]}
-        imagesBottom={[
-          { src: '/cases/torqx/torqx-mid.jpg', alt: 'Torqx - Logos de clientes' },
-          { src: '/cases/torqx/torqx-form.jpg', alt: 'Torqx - Formulário de orçamento' },
-        ]}
+        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
       />
     </article>
   );
