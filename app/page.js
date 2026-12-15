@@ -83,7 +83,7 @@ export default function Home() {
             title="Projetos em destaque"
             action={{ href: '/projetos', label: 'Ver todos', ariaLabel: 'Ver todos os projetos' }}
           />
-          <ProjectShowcase items={SHOWCASE.slice(0, 3)} />
+          <ProjectShowcase items={SHOWCASE.slice(0, 3)} layout="split" />
         </div>
       </section>
 
