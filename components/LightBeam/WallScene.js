@@ -9,9 +9,9 @@
 import { useEffect, useRef } from "react";
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, AmbientLight, SpotLight, Object3D,
-  BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Mesh, CanvasTexture,
+  BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, MeshLambertMaterial, Mesh, CanvasTexture,
   SRGBColorSpace, ConeGeometry, ShaderMaterial, AdditiveBlending, DoubleSide,
-  BufferGeometry, BufferAttribute, Points, Vector3, EdgesGeometry, LineSegments, LineBasicMaterial,
+  BufferGeometry, BufferAttribute, Points, DataTexture, Vector3, EdgesGeometry, LineSegments, LineBasicMaterial,
 } from "three";
 
 // Telas reais do portfólio (as mesmas de portfolioImages.js). A primeira é o caso em destaque.
@@ -60,9 +60,10 @@ export default function WallScene() {
     const portrait = (host.clientWidth || innerWidth) / (host.clientHeight || innerHeight) < 0.8;
     const LAYOUT = portrait
       ? [
-          { a: 0, y: 1.84, w: 2.2, r: 8 }, // 0 destaque (cavent)
-          { a: -0.27, y: 2.1, w: 2.2, r: 9 },
-          { a: 0.27, y: 1.5, w: 2.2, r: 9 },
+          { a: 0, y: 1.83, w: 2.2, r: 8 }, // 0 destaque (cavent)
+          { a: -0.08, y: 1.17, w: 2.0, r: 9.2 }, // 1 atrás e abaixo do destaque (ele cobre o topo desta)
+          { a: -0.36, y: 1.7, w: 2.2, r: 9 }, // 2 vizinha cortada à esquerda
+          { a: 0.35, y: 1.0, w: 2.2, r: 9 }, // 3 vizinha cortada à direita
         ]
       : [
           { a: 0.31, y: 1.45, w: 4.2, r: 8.5 }, // 0 destaque (cavent): metade direita, em cima do título
@@ -77,10 +78,12 @@ export default function WallScene() {
     const shots = SHOTS.slice(0, LAYOUT.length);
     const texSize = 1024; // cobre o tamanho real da tela acesa (≈340 px × dpr 2 no celular)
     const mats = shots.map(() => null);
-    const Mat = small ? MeshStandardMaterial : MeshPhysicalMaterial;
+    const Mat = small ? MeshLambertMaterial : MeshPhysicalMaterial; // celular: sem brilho especular (luz uniforme, mais barato)
     const side = new MeshStandardMaterial({ color: 0x0c0d11, roughness: 0.9 });
     const rimMat = new LineBasicMaterial({ color: 0x2d3039, transparent: true, opacity: 1 });
     const geos = [];
+    const ph = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); // textura vazia: mesmo shader antes e depois da imagem
+    ph.colorSpace = SRGBColorSpace; ph.needsUpdate = true;
     const wall = new Object3D();
     scene.add(wall);
     const featuredPos = new Vector3();
@@ -88,7 +91,7 @@ export default function WallScene() {
     LAYOUT.forEach((L, i) => {
       const h = L.w / 1.6;
       const g = new BoxGeometry(L.w, h, 0.1);
-      const mat = (mats[i] = new Mat({ color: 0x15171d, roughness: small ? 0.7 : 0.32, metalness: 0, ...(small ? {} : { clearcoat: 1, clearcoatRoughness: 0.1 }) }));
+      const mat = (mats[i] = new Mat({ color: 0xffffff, map: ph, emissive: 0xffffff, emissiveMap: ph, emissiveIntensity: 0.075, ...(small ? {} : { roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1 }) }));
       const m = new Mesh(g, [side, side, side, side, mat, side]);
       m.position.set(Math.sin(L.a) * L.r, L.y, -Math.cos(L.a) * L.r);
       m.rotation.y = -L.a;
@@ -107,8 +110,10 @@ export default function WallScene() {
     const spot = new SpotLight(0xffffff, 0, 0, 0.3, 1, 0);
     spot.position.copy(lamp);
     const aim = new Object3D();
-    scene.add(spot, aim);
-    spot.target = aim;
+    const halo = new SpotLight(0xffffff, 0, 0, 0.6, 1, 0); // halo largo: borda sem corte reto
+    halo.position.copy(lamp);
+    scene.add(spot, halo, aim);
+    spot.target = aim; halo.target = aim;
 
     // cone volumétrico: só um fio lima na borda, some antes de chegar na parede
     const coneGeo = new ConeGeometry(1, 1, 64, 1, true);
@@ -122,9 +127,9 @@ export default function WallScene() {
           vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `uniform vec3 uColor; uniform float uPower; varying vec3 vN; varying vec3 vV; varying float vAlong;
         void main(){ float f = abs(dot(normalize(vN), normalize(vV)));
-          float rim = pow(1. - f, 4.);
+          float rim = pow(1. - f, 2.5);
           float fall = pow(1. - clamp(vAlong,0.,1.), 1.2) * smoothstep(0.,0.1,vAlong) * (1. - smoothstep(.7,.97,vAlong));
-          gl_FragColor = vec4(uColor, (rim * .45 + .03) * fall * uPower); }`,
+          gl_FragColor = vec4(uColor, (rim * .3 + .03) * fall * uPower); }`,
     });
     const cone = new Mesh(coneGeo, coneMat);
     cone.frustumCulled = false;
@@ -170,7 +175,8 @@ export default function WallScene() {
       new Promise((res) => {
         const img = new Image();
         img.decoding = "async";
-        img.onload = () => {
+        img.onload = async () => {
+          try { await img.decode(); } catch {}
           if (!alive) return res();
           const c = document.createElement("canvas");
           c.width = texSize; c.height = Math.round(texSize / 1.6);
@@ -182,16 +188,28 @@ export default function WallScene() {
           t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
           textures.push(t);
           const m = mats[i];
-          m.map = t; m.color.set(0xffffff); m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = 0.075; m.needsUpdate = true;
+          m.map = t; m.emissiveMap = t;
           needRender = true;
           res();
         };
         img.onerror = () => res();
         img.src = shots[i];
       });
-    const startLoad = async () => { for (let i = 0; i < shots.length && alive; i++) { await loadShot(i); await new Promise((r) => setTimeout(r, 30)); } };
-    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
-    idle(startLoad);
+    let compiling = null;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    // 1) só o destaque  2) compila os shaders ainda no breu  3) acende  4) o resto, uma textura por vez
+    const boot = async () => {
+      await loadShot(0);
+      if (!alive) return;
+      if (!still) {
+        compiling = renderer.compileAsync(scene, camera).catch(() => {});
+        await compiling;
+        if (!alive) return;
+        ready = true; t0 = performance.now(); start();
+        await sleep(2600);
+      }
+      for (let i = 1; i < shots.length && alive; i++) { await loadShot(i); if (!still) await sleep(200); }
+    };
 
     // ---- estado de movimento
     const ptr = { x: 0, y: 0, at: -1e9, touched: false };
@@ -199,10 +217,10 @@ export default function WallScene() {
     const sweepFrom = cur.clone();
     const tgt = new Vector3(), tA = new Vector3(), tB = new Vector3();
     // passeio sozinho: destaque -> 2 outros projetos -> volta; para na hora em que a pessoa mexe
-    const TOUR = portrait ? [0, 2, 1, 0] : [0, 1, 5, 0];
+    const TOUR = portrait ? [0, 1, 0] : [0, 1, 5, 0];
     const HOLD = 2.6, MOVE = 2.0;
     let t0 = performance.now(), lastT = t0, raf = 0, visible = true, lastDraw = 0, scrollP = 0;
-    const R0 = portrait ? 8.2 : 9, LIT = portrait ? 3.3 : 3.9;
+    const R0 = portrait ? 8.2 : 9, LIT = portrait ? 2.1 : 3.9;
     const camPos = new Vector3(), camLook = new Vector3(), tmp = new Vector3();
 
     const resize = () => {
@@ -210,6 +228,7 @@ export default function WallScene() {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.fov = portrait ? 44 : 48;
+      if (!portrait) camera.setViewOffset(w, h, 0, -56, w, h); // parede 56 px mais baixa (topo do destaque a ~120 px): topo livre do botão do cabeçalho
       camera.updateProjectionMatrix();
       needRender = true;
     };
@@ -248,7 +267,7 @@ export default function WallScene() {
       dir.copy(aim.position).sub(lamp);
       const len = dir.length(); dir.divideScalar(len);
       const ang = Math.atan(LIT / len); // raio iluminado ~constante na parede
-      spot.angle = ang; spot.intensity = (portrait ? 3.4 : 8) * power;
+      spot.angle = ang; halo.angle = Math.min(1.1, ang * 2.1); spot.intensity = (portrait ? 5.5 : 8) * power; halo.intensity = (portrait ? 0.9 : 1.6) * power;
       cone.position.copy(lamp); cone.lookAt(aim.position);
       cone.scale.set(len * Math.tan(ang * 0.9), len * Math.tan(ang * 0.9), len * 1.05);
       coneMat.uniforms.uPower.value = power;
@@ -273,7 +292,8 @@ export default function WallScene() {
       if (now - lastDraw >= (small ? 33 : 0)) { lastDraw = now; frame(now); }
       raf = requestAnimationFrame(loop);
     };
-    const start = () => { lastT = performance.now(); if (!raf && !still) raf = requestAnimationFrame(loop); };
+    let ready = still; // só anima depois de compilar os shaders (a introdução de 2 s começa limpa)
+    const start = () => { lastT = performance.now(); if (ready && !raf && !still) raf = requestAnimationFrame(loop); };
 
     const onPtr = (e) => {
       if (still) return;
@@ -294,7 +314,9 @@ export default function WallScene() {
     if (still) {
       const tick = () => { if (!alive) return; if (needRender) { needRender = false; frame(performance.now()); } setTimeout(tick, 120); };
       tick();
-    } else start();
+    }
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+    idle(boot);
 
     return () => {
       alive = false;
@@ -302,10 +324,14 @@ export default function WallScene() {
       io.disconnect(); ro.disconnect();
       removeEventListener("pointermove", onPtr); removeEventListener("pointerdown", onPtr);
       document.removeEventListener("visibilitychange", start);
-      textures.forEach((x) => x.dispose());
-      [...geos, coneGeo, dg, side, rimMat, coneMat, dustMat, ...mats].forEach((x) => x && x.dispose());
-      renderer.dispose();
       el.remove();
+      // só descarta depois do compile terminar: descartar antes quebra o compileAsync ("isReady" of undefined)
+      const fin = () => {
+        textures.forEach((x) => x.dispose());
+        [...geos, coneGeo, dg, side, rimMat, coneMat, dustMat, ...mats].forEach((x) => x && x.dispose());
+        renderer.dispose();
+      };
+      compiling ? compiling.then(fin, fin) : fin(); // dispose só depois do compile terminar
     };
   }, []);
 
