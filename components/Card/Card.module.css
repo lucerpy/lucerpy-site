@@ -10,9 +10,24 @@
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: var(--color-primary-line);
-  box-shadow: 0 0 0 1px var(--color-primary-soft), 0 16px 40px rgba(0, 0, 0, 0.5);
+  border-color: var(--color-text-muted);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   background-color: var(--color-bg-lighter);
+}
+
+.featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured .image {
+  object-position: top;
+}
+
+.featured .imageWrapper {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 280px;
 }
 
 .imageWrapper {
@@ -79,15 +94,14 @@
   width: 48px;
   height: 48px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--color-bg);
-  color: var(--color-primary);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  color: var(--color-text);
+  transition: border-color 0.3s ease;
 }
 
 .card:hover .icon {
-  border-color: var(--color-primary-line);
-  box-shadow: 0 0 16px var(--color-primary-soft);
+  border-color: var(--color-text-muted);
 }
 
 .tag {
@@ -98,10 +112,10 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 4px 8px;
-  color: var(--color-primary);
+  color: var(--color-text-muted);
   border-radius: var(--radius-xs);
   margin-bottom: 16px;
-  border: 1px solid var(--color-primary-line);
+  border: 1px solid var(--color-border);
 }
 
 .title {
@@ -142,7 +156,7 @@
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .metricLabel {

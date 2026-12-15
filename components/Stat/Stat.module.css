@@ -4,24 +4,6 @@
   gap: 8px;
   padding-top: 24px;
   border-top: 1px solid var(--color-border);
-  position: relative;
-}
-
-/* Trecho lima que acende quando a seção entra na tela (Lit) */
-.stat::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--color-primary);
-  box-shadow: 0 0 8px var(--color-primary);
-  transition: width 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-[data-lit='true'] .stat::before {
-  width: 48px;
 }
 
 .value {
@@ -38,8 +20,3 @@
   font-size: 0.875rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stat::before {
-    transition: none;
-  }
-}

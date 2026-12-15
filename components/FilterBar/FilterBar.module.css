@@ -19,7 +19,7 @@
 @media (hover: hover) {
   .btn:hover {
     color: var(--color-text);
-    border-color: var(--color-primary-line);
+    border-color: var(--color-text-muted);
   }
 }
 

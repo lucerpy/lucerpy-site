@@ -16,7 +16,8 @@ export default function Card({
   imagePlaceholder,
   href,
   metrics,
-  date
+  date,
+  featured = false
 }) {
   const isService = type === 'service';
   // Cards without a real destination (service cards, concept projects with
@@ -27,7 +28,7 @@ export default function Card({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <Wrapper {...wrapperProps} className={`${styles.card} ${styles[type]}`}>
+    <Wrapper {...wrapperProps} className={`${styles.card} ${styles[type]} ${featured ? styles.featured : ''}`}>
       {!isService && (
         <div className={styles.imageWrapper}>
            {image ? (
@@ -35,7 +36,7 @@ export default function Card({
                src={image}
                alt={title}
                fill
-               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+               sizes={featured ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, 40vw"}
                // scale, not opacity: an opacity:0 start makes Chrome skip
                // the element as an LCP candidate on first paint (bit us on
                // the hero h1 already) - transform doesn't touch layout size,

@@ -2,16 +2,6 @@
   position: relative;
   padding: 104px 0 48px;
   border-bottom: 1px solid var(--color-border);
-  /* a malha some para baixo, como a luz do farol */
-  -webkit-mask-image: none;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent 30%, var(--color-bg) 100%);
 }
 
 .inner {
@@ -43,5 +33,26 @@
 @media (min-width: 768px) {
   .hero {
     padding: 160px 0 80px;
+  }
+}
+
+.withMedia {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 1024px) {
+  .withMedia {
+    grid-template-columns: 7fr 5fr;
+    gap: 64px;
   }
 }

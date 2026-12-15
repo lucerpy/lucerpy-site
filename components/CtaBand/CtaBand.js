@@ -1,14 +1,13 @@
 import Button from '../Button/Button';
-import Lit from '../Lit/Lit';
 import styles from './CtaBand.module.css';
 
-// Faixa final única: substitui as 13 cópias de .ctaSection (cada uma com um véu de cor).
+// Faixa final única, com a mesma luz da abertura (suave). Sem foto, sem véu de cor.
 export default function CtaBand({ title, description, primary, secondary }) {
   return (
     <section className={styles.wrap}>
       <div className="container">
-        <Lit className={`${styles.band} bg-mesh`}>
-          <span className={styles.beam} aria-hidden="true" />
+        <div className={styles.band}>
+          <span className={styles.light} aria-hidden="true" />
           <div className={styles.content}>
             <h2 className={styles.title}>{title}</h2>
             {description && <p className={styles.description}>{description}</p>}
@@ -17,7 +16,7 @@ export default function CtaBand({ title, description, primary, secondary }) {
               {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
             </div>
           </div>
-        </Lit>
+        </div>
       </div>
     </section>
   );

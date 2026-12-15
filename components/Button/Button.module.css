@@ -61,14 +61,14 @@
 /* 3. Link: Somente o link (texto sem fundo nem borda) */
 .link {
   background-color: transparent;
-  color: var(--color-primary);
+  color: var(--color-text);
   border: none;
   padding: 10px 12px;
 }
 
 @media (hover: hover) {
   .link:hover {
-    color: var(--color-primary-hover);
+    color: var(--color-text-muted);
     transform: translateX(2px);
   }
 }
