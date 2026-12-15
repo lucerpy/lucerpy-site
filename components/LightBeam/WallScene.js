@@ -60,23 +60,19 @@ export default function WallScene() {
     const portrait = (host.clientWidth || innerWidth) / (host.clientHeight || innerHeight) < 0.8;
     const LAYOUT = portrait
       ? [
-          { a: 0, y: 1.55, w: 2.5, r: 8 }, // 0 destaque (cavent)
-          { a: -0.29, y: 1.9, w: 2.4, r: 9 },
-          { a: 0.29, y: 1.2, w: 2.4, r: 9 },
-          { a: -0.27, y: -0.45, w: 2.4, r: 9 },
-          { a: 0.28, y: -0.8, w: 2.4, r: 9.5 },
-          { a: 0.0, y: -1.1, w: 2.2, r: 8.5 },
+          { a: 0, y: 1.84, w: 2.2, r: 8 }, // 0 destaque (cavent)
+          { a: -0.27, y: 2.1, w: 2.2, r: 9 },
+          { a: 0.27, y: 1.5, w: 2.2, r: 9 },
         ]
       : [
-          { a: 0.36, y: 0.15, w: 5.2, r: 7.4 }, // 0 destaque (cavent)
+          { a: 0.31, y: 1.3, w: 3.5, r: 8.5 }, // 0 destaque (cavent): metade direita, em cima do título
           { a: -0.16, y: 2.0, w: 3.4, r: 11 },
-          { a: -0.56, y: 0.6, w: 3.8, r: 12 },
+          { a: -0.6, y: 2.0, w: 3.4, r: 12 },
           { a: -0.98, y: 1.9, w: 3.0, r: 13 },
-          { a: -0.88, y: -1.7, w: 3.4, r: 12 },
-          { a: -0.26, y: -1.1, w: 3.0, r: 10.5 },
-          { a: 0.98, y: 1.3, w: 3.6, r: 11 },
-          { a: 0.96, y: -1.3, w: 3.2, r: 11.5 },
-          { a: 0.62, y: 3.0, w: 3.0, r: 12 },
+          { a: 0.36, y: -1.5, w: 3.0, r: 11 },
+          { a: 0.95, y: 1.6, w: 3.6, r: 11 },
+          { a: 1.0, y: -0.9, w: 3.2, r: 11.5 },
+          { a: 0.64, y: -1.9, w: 3.0, r: 12 },
         ];
     const shots = SHOTS.slice(0, LAYOUT.length);
     const texSize = small ? 512 : 1024;
@@ -105,8 +101,8 @@ export default function WallScene() {
 
     // ---- luz: lâmpada fora do quadro (em cima, à direita); branco quente nas telas
     scene.add(new AmbientLight(0xffffff, 0.012));
-    const lamp = portrait ? new Vector3(1.6, 5.5, -1) : new Vector3(3.6, 6.8, -1.5);
-    const spot = new SpotLight(0xfff7ec, 0, 0, 0.3, 1, 0);
+    const lamp = portrait ? new Vector3(1.6, 5.5, -1) : new Vector3(4.6, 8, -3);
+    const spot = new SpotLight(0xffffff, 0, 0, 0.3, 1, 0);
     spot.position.copy(lamp);
     const aim = new Object3D();
     scene.add(spot, aim);
@@ -124,9 +120,9 @@ export default function WallScene() {
           vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `uniform vec3 uColor; uniform float uPower; varying vec3 vN; varying vec3 vV; varying float vAlong;
         void main(){ float f = abs(dot(normalize(vN), normalize(vV)));
-          float rim = pow(1. - f, 3.);
-          float fall = pow(1. - clamp(vAlong,0.,1.), 1.2) * smoothstep(0.,0.1,vAlong) * (1. - smoothstep(.55,.85,vAlong));
-          gl_FragColor = vec4(uColor, (rim * .22 + .012) * fall * uPower); }`,
+          float rim = pow(1. - f, 4.);
+          float fall = pow(1. - clamp(vAlong,0.,1.), 1.2) * smoothstep(0.,0.1,vAlong) * (1. - smoothstep(.7,.97,vAlong));
+          gl_FragColor = vec4(uColor, (rim * .45 + .03) * fall * uPower); }`,
     });
     const cone = new Mesh(coneGeo, coneMat);
     cone.frustumCulled = false;
@@ -136,7 +132,7 @@ export default function WallScene() {
     const N = small ? 220 : 650;
     const pos = new Float32Array(N * 3), seed = new Float32Array(N);
     for (let i = 0; i < N; i++) {
-      pos[i * 3] = -3 + Math.random() * 12;
+      pos[i * 3] = -1 + Math.random() * 9;
       pos[i * 3 + 1] = -3 + Math.random() * 11;
       pos[i * 3 + 2] = -Math.random() * 10 + 0.5;
       seed[i] = Math.random() * 100;
@@ -155,10 +151,10 @@ export default function WallScene() {
         void main(){ vec3 p = position; p.x += sin(uTime*.15+seed)*.6; p.y += sin(uTime*.12+seed*1.7)*.5; p.z += cos(uTime*.1+seed*.7)*.5;
           vec3 d = p - uLamp; float L = length(d); float c = dot(d/L, uDir);
           vLit = smoothstep(uCosOut, uCosIn, c) * (1. - smoothstep(7., 15., L));
-          vec4 mv = modelViewMatrix * vec4(p,1.); gl_PointSize = (1.5 + fract(seed)*1.8) * uPx * 7. / -mv.z; gl_Position = projectionMatrix * mv; }`,
+          vec4 mv = modelViewMatrix * vec4(p,1.); gl_PointSize = (1.8 + fract(seed)*2.2) * uPx * 7. / -mv.z; gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `uniform float uPower; varying float vLit;
         void main(){ vec2 q = gl_PointCoord - .5; float a = smoothstep(.5, 0., length(q));
-          gl_FragColor = vec4(.86, .95, .6, a * vLit * .85 * uPower); }`,
+          gl_FragColor = vec4(.86, .95, .6, a * (vLit * 1.1 + .02) * uPower); }`,
     });
     const dust = new Points(dg, dustMat);
     dust.frustumCulled = false;
@@ -184,7 +180,7 @@ export default function WallScene() {
           t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
           textures.push(t);
           const m = mats[i];
-          m.map = t; m.color.set(0xffffff); m.needsUpdate = true;
+          m.map = t; m.color.set(0xffffff); m.emissiveMap = t; m.emissive.set(0xffffff); m.emissiveIntensity = 0.075; m.needsUpdate = true;
           needRender = true;
           res();
         };
@@ -200,7 +196,7 @@ export default function WallScene() {
     const cur = { a: aF + 1.1, y: yF + 1.2 }; // direção do feixe na parede
     const sweepFrom = { a: aF + 1.1, y: yF + 1.2 };
     let t0 = performance.now(), lastT = t0, raf = 0, visible = true, lastDraw = 0, scrollP = 0;
-    const R0 = portrait ? 8.2 : 9, LIT = portrait ? 1.5 : 3.9;
+    const R0 = portrait ? 8.2 : 9, LIT = portrait ? 2.3 : 3.9;
     const camPos = new Vector3(), camLook = new Vector3(), tmp = new Vector3();
 
     const resize = () => {
@@ -238,7 +234,7 @@ export default function WallScene() {
       dir.copy(aim.position).sub(lamp);
       const len = dir.length(); dir.divideScalar(len);
       const ang = Math.atan(LIT / len); // raio iluminado ~constante na parede
-      spot.angle = ang; spot.intensity = 3.2 * power;
+      spot.angle = ang; spot.intensity = (portrait ? 5 : 8) * power;
       cone.position.copy(lamp); cone.lookAt(aim.position);
       cone.scale.set(len * Math.tan(ang * 0.9), len * Math.tan(ang * 0.9), len * 1.05);
       coneMat.uniforms.uPower.value = power;
