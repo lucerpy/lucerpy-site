@@ -105,7 +105,7 @@ export default function ContactForm() {
       />
 
       <Button type="submit" variant="primary" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Enviando...' : 'Enviar mensagem →'}
+        {status === 'sending' ? 'Enviando...' : 'Enviar mensagem'}
       </Button>
 
       {status === 'error' && (

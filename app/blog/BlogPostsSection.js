@@ -6,7 +6,9 @@ import FilterBar from '@/components/FilterBar/FilterBar';
 import styles from './page.module.css';
 
 function toTitleCase(tag) {
-  return tag.charAt(0) + tag.slice(1).toLowerCase();
+  // siglas (SEO, IA) ficam em maiúsculas
+  if (tag.length <= 3) return tag.toUpperCase();
+  return tag.charAt(0).toUpperCase() + tag.slice(1).toLowerCase();
 }
 
 export default function BlogPostsSection({ posts }) {

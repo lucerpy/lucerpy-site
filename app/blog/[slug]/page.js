@@ -2,7 +2,6 @@ import { getPostData, getSortedPostsData } from '@/lib/blog';
 import styles from './post.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import ShareButtons from './ShareButtons';
 
 const AUTHOR = {
@@ -104,7 +103,7 @@ export default async function Post({ params }) {
       <header className={styles.header}>
         <div className="container">
           <Link href="/blog" className={styles.backLink}>← Voltar para o blog</Link>
-          <Eyebrow>{postData.tag || 'ARTIGO'}</Eyebrow>
+          <p className={styles.meta}>{postData.tag || 'ARTIGO'}</p>
           <h1 className={styles.title}>{postData.title}</h1>
           <p className={styles.description}>{postData.description}</p>
           <div className={styles.authorRow}>

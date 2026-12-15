@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import styles from '../../privacidade/page.module.css';
 
 export const metadata = {
@@ -16,7 +15,6 @@ export const metadata = {
 export default function TermosAtendimento() {
   return (
     <main className={styles.container}>
-      <Eyebrow>Atendimento Lucerpy</Eyebrow>
       <h1 className={styles.title}>Termos de Uso</h1>
       <div className={styles.date}>Última atualização em 15 de dezembro de 2026</div>
 

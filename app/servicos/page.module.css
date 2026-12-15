@@ -1,12 +1,63 @@
-.surface {
-  background: var(--color-bg-light);
-  border-block: 1px solid var(--color-border);
-}
-
-.cardsGrid {
+.band {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
+  align-items: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.band:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.bandMedia > div {
+  margin-top: 0;
+}
+
+.bandText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bandTitle {
+  font-size: var(--text-h2-sm);
+}
+
+.bandDesc {
+  color: var(--color-text-muted);
+  max-width: 480px;
+}
+
+.bandCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bandLink {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.bandLink:hover {
+  color: var(--color-primary);
+}
+
+@media (min-width: 992px) {
+  .band {
+    grid-template-columns: 4fr 8fr;
+    gap: 64px;
+    padding: 48px 0;
+  }
+  .flip {
+    grid-template-columns: 8fr 4fr;
+  }
+  .flip .bandMedia {
+    order: -1;
+  }
 }
 
 .processGrid {
@@ -65,7 +116,6 @@
 }
 
 @media (min-width: 640px) {
-  .cardsGrid,
   .statsGrid,
   .processGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -73,9 +123,6 @@
 }
 
 @media (min-width: 1024px) {
-  .cardsGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
   .processGrid {
     grid-template-columns: repeat(5, 1fr);
   }

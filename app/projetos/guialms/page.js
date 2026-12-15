@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case GuiaLMS',
@@ -27,7 +26,7 @@ export default function GuiaLMS() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>INSTITUCIONAL</Eyebrow>
+          <p className={styles.meta}>INSTITUCIONAL</p>
           <h1 className={styles.heroTitle}>GuiaLMS</h1>
           <p className={styles.heroDescription}>
             Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico pra quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.
@@ -100,7 +99,7 @@ export default function GuiaLMS() {
       <CtaBand
         title="Seu conteúdo já trabalha por você?"
         description="Um portal editorial bem estruturado educa, gera autoridade e converte — tudo ao mesmo tempo."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

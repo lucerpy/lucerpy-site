@@ -1,4 +1,5 @@
 import styles from './page.module.css';
+import base from '../internas.module.css';
 import ContactForm from './ContactForm';
 import { Mail, MessageCircle, AtSign, MapPin, Clock } from 'lucide-react';
 import PageHero from '@/components/PageHero/PageHero';
@@ -31,16 +32,15 @@ export default function Contato() {
   return (
     <>
       <PageHero
-        eyebrow="Fale com a gente"
-        title={<>Vamos tirar seu <span className="text-primary">projeto</span> do papel.</>}
+        title="Vamos tirar seu projeto do papel."
         description="Conta pra gente o que você precisa. A primeira conversa é por nossa conta, sem compromisso."
       />
 
-      <section className="section-padding">
+      <section className={base.section}>
         <div className="container">
           <Lit className={styles.contactGrid}>
             <div className={styles.formPanel}>
-              <SectionHeader eyebrow="Mensagem" title="Escreva para nós" />
+              <SectionHeader title="Escreva para nós" />
               <ContactForm />
             </div>
 

@@ -1,6 +1,5 @@
 import path from 'path';
 import styles from './page.module.css';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import PolicyContent from './PolicyContent';
 import { getLastCommitDate } from '@/lib/lastModified';
 
@@ -35,7 +34,6 @@ export default function Privacidade() {
 
   return (
     <main className={styles.container}>
-      <Eyebrow>Legal</Eyebrow>
       <h1 className={styles.title}>Política de Privacidade</h1>
       <div className={styles.date}>
         Última atualização: {lastModified ? formatLongDate(lastModified) : '14 de agosto de 2026'}

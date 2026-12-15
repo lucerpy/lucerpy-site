@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Eduardo Serpa',
@@ -32,7 +31,7 @@ export default function EduardoSerpa() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>LANDING PAGE · PORTFÓLIO PESSOAL</Eyebrow>
+          <p className={styles.meta}>LANDING PAGE · PORTFÓLIO PESSOAL</p>
           <h1 className={styles.heroTitle}>Eduardo Serpa</h1>
           <p className={styles.heroDescription}>
             Portfólio pessoal de Eduardo Serpa, fundador da Lucerpy: currículo, stack técnica, experiência profissional, projetos reais e automações publicadas em código aberto, tudo numa única página de rolagem. Veja o site no ar em{' '}
@@ -172,7 +171,7 @@ export default function EduardoSerpa() {
       <CtaBand
         title="Precisa de um portfólio que prove o que você sabe fazer?"
         description="Currículo em página não precisa ser PDF estático — pode ser prova de trabalho de verdade."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

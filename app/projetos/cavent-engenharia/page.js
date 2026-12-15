@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Cavent Engenharia',
@@ -32,7 +31,7 @@ export default function CaventEngenharia() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>DESTAQUE</Eyebrow>
+          <p className={styles.meta}>DESTAQUE</p>
           <h1 className={styles.heroTitle}>Cavent Engenharia</h1>
           <p className={styles.heroDescription}>
             Redesign completo do site institucional focado em conversão de leads B2B. A Cavent precisava transmitir a mesma autoridade e precisão que aplicam em seus projetos de engenharia.
@@ -159,7 +158,7 @@ export default function CaventEngenharia() {
       <CtaBand
         title="Quer resultados como este?"
         description="Vamos conversar sobre as metas da sua empresa e como o design pode te ajudar a alcançá-las."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

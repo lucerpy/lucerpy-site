@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Torqx Testing Equipment',
@@ -32,7 +31,7 @@ export default function Torqx() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>E-COMMERCE</Eyebrow>
+          <p className={styles.meta}>E-COMMERCE</p>
           <h1 className={styles.heroTitle}>Torqx Testing Equipment</h1>
           <p className={styles.heroDescription}>
             Loja Shopify para a Torqx, distribuidora exclusiva da AW Dynamometer na América Latina — equipamentos de teste para tratores e motores usados por marcas como John Deere, Case IH e New Holland. Um catálogo técnico que precisa vender para engenheiro, não para consumidor final.
@@ -159,7 +158,7 @@ export default function Torqx() {
       <CtaBand
         title="Seu catálogo técnico merece uma loja à altura?"
         description="Produto complexo não precisa de site complicado — precisa de estrutura pensada pra quem decide com base em especificação, não em impulso."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

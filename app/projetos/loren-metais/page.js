@@ -2,7 +2,6 @@ import styles from '../case.module.css';
 import Link from 'next/link';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 
 const IMG = '/cases/loren-metais/antes-depois';
@@ -81,7 +80,7 @@ export default function LorenMetais() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>E-COMMERCE · LOJA INTEGRADA · REDESIGN</Eyebrow>
+          <p className={styles.meta}>E-COMMERCE · LOJA INTEGRADA · REDESIGN</p>
           <h1 className={styles.heroTitle}>Loren Metais</h1>
           <p className={styles.heroDescription}>
             A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído. Refizemos o tema por completo, do cabeçalho à página de erro, sem trocar de plataforma e sem mexer em nenhuma URL, preservando catálogo, pedidos e o histórico de SEO da loja.
@@ -160,7 +159,7 @@ export default function LorenMetais() {
       <CtaBand
         title="Sua loja na Loja Integrada também merece um tema à altura?"
         description="Redesenhamos lojas virtuais sem trocar de plataforma e sem tirar a operação do ar."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

@@ -1,4 +1,5 @@
 import styles from './page.module.css';
+import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
 import PageHero from '@/components/PageHero/PageHero';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
@@ -26,15 +27,14 @@ export default function Blog() {
   return (
     <>
       <PageHero
-        eyebrow="Blog Lucerpy"
-        title={<>Conteúdo que <span className="text-primary">realmente agrega</span></>}
+        title="Conteúdo que realmente agrega"
         description="Design, tecnologia e estratégia digital para quem quer crescer no ambiente online."
       >
         <Button href="#newsletter" variant="primary">Receber novidades</Button>
         <Button href="#artigos" variant="secondary">Ver todos</Button>
       </PageHero>
 
-      <section className="section-padding" id="artigos">
+      <section className={base.section} id="artigos">
         <div className="container">
           {posts.length === 0 ? (
             <p className={styles.empty}>Nenhum artigo publicado ainda.</p>
@@ -44,11 +44,10 @@ export default function Blog() {
         </div>
       </section>
 
-      <section className={`section-padding ${styles.surface}`} id="newsletter">
+      <section className={`${base.section} ${base.surface}`} id="newsletter">
         <div className="container">
           <Lit className={styles.newsletterBand}>
             <SectionHeader
-              eyebrow="Newsletter"
               title="Quer receber conteúdo toda semana?"
               description="Assine a newsletter e receba insights exclusivos sobre design e digital."
             />

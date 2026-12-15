@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case NK3IT',
@@ -32,7 +31,7 @@ export default function NK3IT() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>CLIENTE · INSTITUCIONAL</Eyebrow>
+          <p className={styles.meta}>CLIENTE · INSTITUCIONAL</p>
           <h1 className={styles.heroTitle}>NK3IT</h1>
           <p className={styles.heroDescription}>
             Site institucional para a NK3IT, empresa de infraestrutura e suporte de TI: gestão de cloud, backup, segurança e Microsoft 365 para empresas que não podem parar. O desafio era transmitir a mesma confiabilidade que a NK3IT entrega há 21 anos no mercado.
@@ -159,7 +158,7 @@ export default function NK3IT() {
       <CtaBand
         title="Sua empresa precisa transmitir essa confiança?"
         description="Vamos conversar sobre como construir um site institucional que vende autoridade técnica."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

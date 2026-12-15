@@ -58,7 +58,7 @@ export default function NewsletterForm() {
       />
 
       <Button type="submit" variant="primary" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Enviando...' : 'Assinar newsletter →'}
+        {status === 'sending' ? 'Enviando...' : 'Assinar newsletter'}
       </Button>
 
       {status === 'error' && (

@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Inventário de TI',
@@ -32,7 +31,7 @@ export default function InventarioTI() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>CONCEITO · SAAS</Eyebrow>
+          <p className={styles.meta}>CONCEITO · SAAS</p>
           <h1 className={styles.heroTitle}>Inventário de TI</h1>
           <p className={styles.heroDescription}>
             Exercício autoral: um dashboard completo para times de TI controlarem cada equipamento da empresa — notebooks, monitores, celulares, servidores — do cadastro até a devolução, com visão em tempo real de onde está tudo e com quem.
@@ -159,7 +158,7 @@ export default function InventarioTI() {
       <CtaBand
         title="Sua empresa também perde tempo com planilha?"
         description="Sistemas internos como este resolvem dores específicas do seu negócio — vamos conversar sobre o que faria sentido pra você."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

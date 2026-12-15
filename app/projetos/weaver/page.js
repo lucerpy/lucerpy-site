@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScreenReveal from '../ScreenReveal';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import Eyebrow from '@/components/Eyebrow/Eyebrow';
 
 export const metadata = {
   title: 'Case Weaver',
@@ -32,7 +31,7 @@ export default function Weaver() {
       <header className={styles.hero}>
         <div className="container">
           <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <Eyebrow>CLIENTE · E-COMMERCE</Eyebrow>
+          <p className={styles.meta}>CLIENTE · E-COMMERCE</p>
           <h1 className={styles.heroTitle}>Weaver</h1>
           <p className={styles.heroDescription}>
             E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca. O desafio era vender produto sem perder a autenticidade da cena — nada de loja genérica com cara de catálogo.
@@ -159,7 +158,7 @@ export default function Weaver() {
       <CtaBand
         title="Sua marca merece essa autenticidade?"
         description="Vamos conversar sobre como construir um e-commerce que vende identidade, não só produto."
-        primary={{ href: '/contato', label: 'Falar com a equipe →' }}
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
   );

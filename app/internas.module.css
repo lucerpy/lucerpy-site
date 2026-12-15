@@ -1,0 +1,30 @@
+/* Ritmo vertical das páginas internas: mais curto que o .section-padding da Home (80/120). */
+.section {
+  padding: 48px 0;
+}
+
+.surface {
+  background: var(--color-bg-light);
+  border-block: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 72px 0;
+  }
+}
+
+/* Linha de contexto em mono, sem moldura (substitui o selo em cima do título) */
+.meta {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Telas largas (3440): o conteúdo cresce em vez de ficar numa coluna de 1200px */
+.wide.wide {
+  max-width: 1520px;
+}
