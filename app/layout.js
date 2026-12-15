@@ -28,6 +28,34 @@ const SILKTIDE_THEME_CSS = `
   --iconBackgroundColor: #000000;
 }
 
+/* Faixa de cookies no padrão do site: compacta, cartão de superfície, mesmos
+   raios (8 botão / 16 cartão) e a mesma borda. Não cobre o título da página. */
+#stcm-wrapper #stcm-banner {
+  background-color: #16181F;
+  border: 1px solid #2D3039;
+  border-radius: 16px;
+  padding: 16px 20px;
+  width: 400px;
+  max-height: 60vh;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.5; margin-bottom: 12px; color: #A1A1AA; }
+#stcm-wrapper .stcm-button {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  border: 1px solid #CCEC7B;
+  border-radius: 8px;
+}
+#stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #0C0D11; }
+#stcm-wrapper .stcm-button-secondary { background-color: transparent; border-color: #2D3039; color: #FFFFFF; }
+#stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #CCEC7B; }
+#stcm-wrapper #stcm-modal { background-color: #16181F; border-radius: 16px; border: 1px solid #2D3039; }
+
 #stcm-icon {
   left: 20px !important;
   bottom: 20px !important;

@@ -113,7 +113,6 @@ export default function Home() {
               title="Cavent Engenharia"
               description="Redesign completo do site institucional focado em conversão de leads B2B. Resultado: +180% em contatos qualificados."
               image="/cases/cavent/tela1.jpeg"
-              imagePlaceholder="linear-gradient(45deg, #0f172a, #1e293b)"
               href="/projetos/cavent-engenharia"
               metrics={[
                 { value: '+180%', label: 'leads qualificados' },
@@ -126,7 +125,6 @@ export default function Home() {
               title="Inventário de TI"
               description="Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções."
               image="/cases/inventario-ti.jpg"
-              imagePlaceholder="linear-gradient(45deg, #1e3a8a, #0f172a)"
               href="/projetos/inventario-ti"
               metrics={[
                 { value: '6', label: 'módulos integrados' },
@@ -139,7 +137,6 @@ export default function Home() {
               title="Conceito Metais"
               description="Migração de WordPress para Shopify com nova identidade visual, para loja de acessibilidade, torneiras e itens hospitalares com a linha NBR 9050 em destaque."
               image="/cases/conceito-metais/antes-depois/depois-inicio.jpg"
-              imagePlaceholder="linear-gradient(45deg, #3A2A0A, #0C0D11)"
               href="/projetos/conceito-metais"
               metrics={[
                 { value: 'Shopify', label: 'migração completa' },
@@ -189,7 +186,6 @@ export default function Home() {
                 description={post.description}
                 href={`/blog/${post.slug}`}
                 image={post.image}
-                imagePlaceholder={post.gradient || "linear-gradient(45deg, #16181F, #0C0D11)"}
               />
             ))}
           </div>
