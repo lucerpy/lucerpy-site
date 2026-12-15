@@ -12,12 +12,12 @@ function toTitleCase(tag) {
 }
 
 export default function BlogPostsSection({ posts }) {
-  const tags = ['Todos', ...Array.from(new Set(posts.map((post) => post.tag).filter(Boolean)))];
+  const tags = ['Todos', ...Array.from(new Set(posts.map((post) => post.tag?.toUpperCase()).filter(Boolean)))];
   const [activeTag, setActiveTag] = useState('Todos');
 
   const filteredPosts = activeTag === 'Todos'
     ? posts
-    : posts.filter((post) => post.tag === activeTag);
+    : posts.filter((post) => post.tag?.toUpperCase() === activeTag);
 
   return (
     <>

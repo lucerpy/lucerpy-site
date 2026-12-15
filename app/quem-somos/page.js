@@ -81,7 +81,10 @@ export default function QuemSomos() {
       <section className={`${base.section} ${base.surface}`}>
         <div className="container">
           <div className={styles.aboutSolo}>
-            <SectionHeader title="Uma equipe movida por resultados reais" />
+            <div className={styles.aboutHead}>
+              <SectionHeader title="Uma equipe movida por resultados reais" />
+              <Button href="/projetos" variant="primary">Ver nosso portfólio</Button>
+            </div>
             <div className={styles.aboutText}>
               <p>A Lucerpy nasceu da convicção de que o digital pode ser mais humano, estratégico e eficaz. Não acreditamos em fórmulas prontas.</p>
               <p>Cada projeto começa com escuta ativa: entendemos o negócio, o público e os objetivos antes de criar qualquer pixel ou linha de código.</p>
@@ -89,7 +92,7 @@ export default function QuemSomos() {
               <p>No e-commerce, somos especialistas em implementação de lojas virtuais: criamos lojas do zero, migramos de plataforma sem perder SEO e redesenhamos lojas que já vendem, em <Link href="/projetos/conceito-metais">Shopify</Link> e <Link href="/projetos/loren-metais">Loja Integrada</Link>.</p>
               <p>Somos sediados em Indaiatuba (SP) e atendemos empresas de Campinas e região — 100% remoto, o que significa reunião por chamada de vídeo e nenhum tempo perdido em deslocamento, mas com a mesma proximidade de quem entende o negócio de perto.</p>
             </div>
-            <Button href="/projetos" variant="primary">Ver nosso portfólio</Button>
+
           </div>
         </div>
       </section>

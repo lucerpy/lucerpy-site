@@ -98,14 +98,30 @@
 }
 
 .aboutSolo {
-  max-width: 720px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.aboutHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+@media (min-width: 992px) {
+  .aboutSolo {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
 }
 
 .aboutText {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  margin: 32px 0 40px;
+  max-width: 720px;
   color: var(--color-text-muted);
 }
 
