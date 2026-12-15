@@ -62,6 +62,10 @@
 
 /* Celular: título ocupa a largura toda, mas fica na parte escura embaixo */
 @media (max-width: 767px) {
+  /* celular: só o degradê vertical (o horizontal fazia uma faixa clara na tela acesa) */
+  .scrim {
+    background: linear-gradient(to top, rgba(12, 13, 17, 0.96) 0%, rgba(12, 13, 17, 0.9) 40%, rgba(12, 13, 17, 0) 72%);
+  }
   .content {
     gap: 16px;
     padding-top: 96px;
