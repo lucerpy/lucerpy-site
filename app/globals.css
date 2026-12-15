@@ -31,10 +31,26 @@
   --text-h3: 1.5rem;       /* 24px */
   --text-body: 1rem;       /* 16px */
 
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Rótulo (selo/eyebrow/legenda): um tamanho só */
+  --text-label: 0.75rem;   /* 12px */
+
+  --radius-xs: 4px;        /* selo, chip */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-xl: 24px;       /* faixa de CTA e painéis grandes */
   --radius-full: 9999px;
+
+  /* Espaço de seção (grade de 8) */
+  --space-section: 80px;
+  --space-section-md: 120px;
+
+  /* Lima com transparência: só derivados do #CCEC7B */
+  --color-primary-soft: rgba(204, 236, 123, 0.12);
+  --color-primary-line: rgba(204, 236, 123, 0.4);
+  --color-error: #F87171;  /* só mensagem de erro de formulário */
 
   --container-width: 1200px;
 }
@@ -121,13 +137,25 @@
 }
 
 .section-padding {
-  padding: 80px 0;
+  padding: var(--space-section) 0;
 }
 
 @media (min-width: 768px) {
   .section-padding {
-    padding: 120px 0;
+    padding: var(--space-section-md) 0;
   }
+}
+
+/* Malha de pontos: a textura do conceito "Farol". 24px = grade de 8. */
+.bg-mesh {
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Foco visível em tudo que se clica, na cor da luz */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 @keyframes fade-rise-in {

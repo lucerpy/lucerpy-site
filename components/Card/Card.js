@@ -8,6 +8,7 @@ import Image from 'next/image';
 export default function Card({
   type = 'service', // 'service' | 'project' | 'post'
   number,
+  icon,
   tag,
   title,
   description,
@@ -75,8 +76,13 @@ export default function Card({
       )}
       
       <div className={styles.content}>
-        {isService && number && <span className={styles.number}>{number}</span>}
-        {!isService && tag && <span className={styles.tag}>{tag}</span>}
+        {isService && (icon || number) && (
+          <div className={styles.serviceHead}>
+            {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
+            {number && <span className={styles.number}>{number}</span>}
+          </div>
+        )}
+        {tag && <span className={styles.tag}>{tag}</span>}
         
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.description}>{description}</p>

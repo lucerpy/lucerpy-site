@@ -3,8 +3,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 8px 20px;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 1rem;
   font-family: var(--font-outfit, var(--font-body, sans-serif));
@@ -19,48 +20,42 @@
   cursor: not-allowed;
 }
 
-/* 1. Primary: Fundo verde (#CCEC7B), texto escuro (#0C0D11) */
+/* 1. Primary: lima cheio, texto escuro. Hover acende (brilho), sem sombra dura. */
 .primary {
-  background-color: var(--color-primary, #CCEC7B);
-  color: #0C0D11;
-  border: none;
-  box-shadow: 2px 2px 0px 0px #0C0D11, 3px 3px 0px 0px #B8DE5A;
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border: 1px solid var(--color-primary);
 }
 
 @media (hover: hover) {
   .primary:hover {
-    background-color: var(--color-primary-hover, #B8DE5A);
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0px 0px #0C0D11, 5px 5px 0px 0px #B8DE5A;
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 0 0 4px var(--color-primary-soft), 0 8px 32px rgba(204, 236, 123, 0.25);
+    transform: translateY(-1px);
   }
 }
 
 .primary:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px 0px #0C0D11, 2px 2px 0px 0px #B8DE5A;
+  transform: translateY(0);
 }
 
-/* 2. Secondary: Fundo transparente / escuro com borda */
+/* 2. Secondary: contorno na borda do sistema */
 .secondary {
-  background-color: #16181F;
-  color: #FFFFFF;
-  border: 1px solid #2D3039;
-  box-shadow: 2px 2px 0px 0px #0C0D11, 3px 3px 0px 0px #20232D;
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 @media (hover: hover) {
   .secondary:hover {
-    background-color: #20232D;
-    border-color: #3f4350;
-    color: #FFFFFF;
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0px 0px #0C0D11, 5px 5px 0px 0px #20232D;
+    background-color: var(--color-bg-light);
+    border-color: var(--color-primary-line);
+    transform: translateY(-1px);
   }
 }
 
 .secondary:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px 0px #0C0D11, 2px 2px 0px 0px #20232D;
+  transform: translateY(0);
 }
 
 /* 3. Link: Somente o link (texto sem fundo nem borda) */
@@ -68,8 +63,7 @@
   background-color: transparent;
   color: #A1A1AA;
   border: none;
-  padding: 8px 12px;
-  box-shadow: none;
+  padding: 10px 12px;
 }
 
 @media (hover: hover) {
@@ -88,4 +82,12 @@
 
 .btn:hover .icon {
   transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover {
+    transition: none;
+    transform: none;
+  }
 }

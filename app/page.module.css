@@ -1,125 +1,30 @@
-.heroDescription {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  margin-bottom: 40px;
-  max-width: 480px;
-}
+/* Home. Só tokens de globals.css. Componentes compartilhados cuidam de selo, cabeçalho e CTA. */
 
-.aboutGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-@media (min-width: 992px) {
-  .aboutGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-  }
-}
-
-.aboutText {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  color: var(--color-text-muted);
-  font-size: var(--text-body);
-  margin: 24px 0 32px;
-}
-
-.heroStats {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 0.875rem;
-}
-
-.heroStats strong {
-  display: block;
-  color: var(--color-text);
-}
-
-.heroStats span {
-  color: var(--color-text-muted);
-}
-
-.avatars {
-  display: flex;
-}
-
-.avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 2px solid var(--color-bg);
-  margin-left: -12px;
-}
-.avatar:first-child {
-  margin-left: 0;
-}
-
-.heroVisual {
+.logos {
   position: relative;
-  height: 500px;
-  display: none;
-}
-
-@media (min-width: 992px) {
-  .heroVisual {
-    display: block;
-  }
-}
-
-/* Simplified floating cards for demonstration */
-.floatingCard1, .floatingCard2 {
-  position: absolute;
-  background-color: var(--color-bg-light);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
-}
-
-.floatingCard1 {
-  width: 280px;
-  top: 40px;
-  right: 100px;
   z-index: 1;
-}
-
-.floatingCard2 {
-  width: 320px;
-  bottom: 40px;
-  right: 0px;
-  z-index: 2;
-}
-
-.sectionHeader {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-bottom: 64px;
+  align-items: center;
+  overflow: hidden;
+  padding: 8px 0;
+  background: var(--color-bg-light);
+  border-block: 1px solid var(--color-border);
 }
 
-@media (min-width: 768px) {
-  .sectionHeader {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
+.surface {
+  background: var(--color-bg-light);
+  border-block: 1px solid var(--color-border);
 }
 
-.sectionTag {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  border: 1px solid rgba(232, 166, 89, 0.3);
-  padding: 4px 8px;
-  border-radius: 4px;
-  display: inline-block;
-  margin-bottom: 16px;
-  letter-spacing: 0.05em;
+/* Cartões sobre superfície: fundo escuro para dar contraste */
+.surface .cardsGrid > * {
+  background: var(--color-bg);
+}
+
+/* A malha some para baixo */
+.fadeBottom {
+  position: relative;
 }
 
 .cardsGrid {
@@ -128,9 +33,137 @@
   gap: 24px;
 }
 
+/* Feixe horizontal que acende acima dos cartões de serviço */
+.beamRow {
+  position: relative;
+  padding-top: 32px;
+}
+
+.beamRow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, var(--color-primary), transparent);
+  box-shadow: 0 0 12px var(--color-primary);
+  transition: width 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+[data-lit='true'].beamRow::before {
+  width: 100%;
+}
+
+/* Sobre: painel de superfície, texto à esquerda, números à direita */
+.aboutPanel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  padding: 32px 24px;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.aboutContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-content: center;
+}
+
+/* FAQ: título à esquerda, lista à direita */
+.faqLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+.faqIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.faqIntro p {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+.faqList {
+  border-top: 1px solid var(--color-border);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+.faqQuestion h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.faqIcon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+  transition: transform 0.2s ease-out;
+}
+
+.faqItem[open] .faqIcon {
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+  .faqQuestion:hover h3 {
+    color: var(--color-primary);
+  }
+}
+
+.faqAnswer {
+  padding: 0 40px 24px 0;
+  color: var(--color-text-muted);
+}
+
 @media (min-width: 768px) {
-  .cardsGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .logos {
+    padding: 12px 0;
+  }
+  .aboutPanel {
+    padding: 64px 48px;
+  }
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -138,193 +171,33 @@
   .cardsGrid {
     grid-template-columns: repeat(3, 1fr);
   }
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  padding-top: 64px;
-}
-
-@media (min-width: 768px) {
-  .statsGrid {
-    grid-template-columns: repeat(4, 1fr);
+  .aboutPanel {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
   }
-}
-
-.statItem {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.statNumber {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.statNumber small {
-  font-size: 1.5rem;
-  color: var(--color-text);
-  margin-left: 4px;
-}
-
-.statLabel {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.ctaSection {
-  position: relative;
-  overflow: hidden;
-  color: #FFFFFF;
-  padding: 80px 0;
-  text-align: center;
-  border-radius: 24px;
-  margin: 0 24px 80px 24px;
-}
-
-.ctaOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse at center, rgba(30, 14, 8, 0.35) 0%, rgba(15, 8, 6, 0.72) 65%, rgba(10, 6, 5, 0.85) 100%);
-}
-
-.ctaTitle {
-  font-size: 1.75rem;
-  margin-bottom: 16px;
-}
-
-@media (min-width: 480px) {
-  .ctaTitle {
-    font-size: 2rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .ctaTitle {
-    font-size: 2.25rem;
-  }
-}
-
-.ctaDescription {
-  font-size: 1.125rem;
-  margin-bottom: 40px;
-}
-
-.ctaButtons {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-}
-
-@media (min-width: 480px) {
-  .ctaButtons {
-    flex-direction: row;
-    gap: 24px;
-  }
-}
-
-.ctaLink {
-  font-weight: 600;
-  color: var(--color-bg);
-}
-
-.ctaLink:hover {
-  text-decoration: underline;
-}
-
-.faqContainer {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.faqGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 48px;
-}
-
-.faqItem {
-  background-color: var(--color-bg-light);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: var(--radius-md);
-  padding: 24px 28px;
-  transition: border-color 0.3s ease;
-}
-
-.faqItem:hover {
-  border-color: rgba(201, 255, 66, 0.2);
-}
-
-.faqQuestion {
-  font-size: var(--text-body);
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: 12px;
-}
-
-.faqAnswer {
-  font-size: var(--text-body);
-  color: var(--color-text-muted);
-  line-height: 1.6;
-}
-
-.orbGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-@media (min-width: 992px) {
-  .orbGrid {
-    grid-template-columns: 1fr 1fr;
+  .faqLayout {
+    grid-template-columns: 5fr 7fr;
     gap: 80px;
   }
-}
-
-.orbContent {
-  position: relative;
-  z-index: 1;
-}
-
-.orbText {
-  font-size: var(--text-body);
-  color: var(--color-text-muted);
-  line-height: 1.7;
-  margin: 24px 0 32px;
-  max-width: 480px;
-}
-
-.orbVisual {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  max-width: 340px;
-  margin: 0 auto;
-}
-
-@media (min-width: 768px) {
-  .orbVisual {
-    max-width: 420px;
+  .faqIntro {
+    position: sticky;
+    top: 120px;
+    align-self: start;
   }
 }
 
-@media (min-width: 992px) {
-  .orbVisual {
-    max-width: 480px;
-    margin: 0;
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cardsGrid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .beamRow::before {
+    transition: none;
+    width: 100%;
+  }
+  .faqIcon {
+    transition: none;
+  }
+}

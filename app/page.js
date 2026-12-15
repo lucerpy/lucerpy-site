@@ -1,14 +1,17 @@
 import styles from './page.module.css';
+import { Search, Compass, MessageCircle, Plus } from 'lucide-react';
 import Button from '@/components/Button/Button';
 import Card from '@/components/Card/Card';
-import Link from 'next/link';
-import LiquidMetalHero from '@/components/originkit/liquid-metal-hero';
+import FarolHero from '@/components/FarolHero/FarolHero';
+import SectionHeader from '@/components/SectionHeader/SectionHeader';
+import Eyebrow from '@/components/Eyebrow/Eyebrow';
+import Stat from '@/components/Stat/Stat';
+import Lit from '@/components/Lit/Lit';
+import CtaBand from '@/components/CtaBand/CtaBand';
 import { LogoMarquee } from '@/components/originkit/ui/hero-22/logo-marquee';
 import '@/components/originkit/hero-22.css';
-import CtaMarquee from '@/components/CtaMarquee/CtaMarquee';
-import { PORTFOLIO_IMAGES_TOP, PORTFOLIO_IMAGES_BOTTOM } from '@/components/CtaMarquee/portfolioImages';
-import ParticleSphere from '@/components/originkit/ui/particlesphere-lazy';
 import { getSortedPostsData } from '@/lib/blog';
+
 const faqs = [
   {
     question: "Quanto tempo leva para desenvolver um site ou landing page?",
@@ -45,47 +48,64 @@ const faqJsonLd = {
   }))
 };
 
+
 export default function Home() {
   const latestPosts = getSortedPostsData().slice(0, 3);
 
   return (
     <>
-      <LiquidMetalHero />
+      <FarolHero />
 
-      <section className="z-20 flex w-full flex-col items-center overflow-hidden border-t border-[#2D3039] bg-[#16181F] py-2 ipad:py-3">
+      <section className={styles.logos} aria-label="Tecnologias que usamos">
         <LogoMarquee />
       </section>
 
-      <section className="section-padding">
+      <section className={`section-padding bg-mesh ${styles.fadeBottom}`}>
         <div className="container">
-          <div className={styles.orbGrid}>
-            <div className={styles.orbContent}>
-              <div className={styles.sectionTag}>INTELIGÊNCIA APLICADA</div>
-              <h2 className={styles.sectionTitle}>
-                Cada decisão, guiada por <span className="text-primary">dados e estratégia</span>.
-              </h2>
-              <p className={styles.orbText}>
-                Da primeira linha de código à automação mais avançada, unimos tecnologia de ponta e visão de negócio para transformar complexidade em resultado simples e mensurável.
-              </p>
-              <Button href="/contato" variant="primary">Vamos conversar →</Button>
+          <SectionHeader
+            eyebrow="O que fazemos"
+            title="Tudo que o seu digital precisa"
+            description="Da primeira linha de código à automação mais avançada, unimos tecnologia de ponta e visão de negócio para transformar complexidade em resultado simples e mensurável."
+            action={{ href: '/servicos', label: 'Ver todos os serviços →' }}
+          />
+          <Lit className={styles.beamRow}>
+            <div className={styles.cardsGrid}>
+              <Card
+                type="service"
+                number="01"
+                icon={<Compass size={24} />}
+                tag="Guiar"
+                title="UX/UI Design"
+                description="Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância."
+              />
+              <Card
+                type="service"
+                number="02"
+                icon={<Search size={24} />}
+                tag="Ser encontrado"
+                title="Desenvolvimento Web"
+                description="Sites institucionais, landing pages e aplicações web construídos com performance real e código limpo."
+              />
+              <Card
+                type="service"
+                number="03"
+                icon={<MessageCircle size={24} />}
+                tag="Converter"
+                title="Automações & CRMs"
+                description="Chatbots de atendimento no WhatsApp com IA, integrações com CRM e fluxos que conectam suas ferramentas de vendas para você não perder nenhum lead."
+              />
             </div>
-            <div className={styles.orbVisual}>
-              <ParticleSphere />
-            </div>
-          </div>
+          </Lit>
         </div>
       </section>
 
-      <section className="section-padding" style={{ background: 'linear-gradient(to bottom, transparent 0px, var(--color-bg-light) 280px)', position: 'relative', zIndex: 1 }}>
+      <section className={`section-padding ${styles.surface}`}>
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <div className={styles.sectionTag}>PORTFÓLIO</div>
-              <h2 className={styles.sectionTitle}>Projetos em destaque</h2>
-            </div>
-            <Button href="/projetos" variant="link" aria-label="Ver todos os projetos">Ver todos →</Button>
-          </div>
-
+          <SectionHeader
+            eyebrow="Portfólio"
+            title="Projetos em destaque"
+            action={{ href: '/projetos', label: 'Ver todos →', ariaLabel: 'Ver todos os projetos' }}
+          />
           <div className={styles.cardsGrid}>
             <Card
               type="project"
@@ -132,43 +152,10 @@ export default function Home() {
 
       <section className="section-padding">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <div className={styles.sectionTag}>O QUE FAZEMOS</div>
-              <h2 className={styles.sectionTitle}>Tudo que o seu digital precisa</h2>
-            </div>
-            <Button href="/servicos" variant="link">Ver todos os serviços →</Button>
-          </div>
-
-          <div className={styles.cardsGrid}>
-            <Card
-              type="service"
-              number="01"
-              title="UX/UI Design"
-              description="Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância."
-            />
-            <Card
-              type="service"
-              number="02"
-              title="Desenvolvimento Web"
-              description="Sites institucionais, landing pages e aplicações web construídos com performance real e código limpo."
-            />
-            <Card
-              type="service"
-              number="03"
-              title="Automações & CRMs"
-              description="Chatbots de atendimento no WhatsApp com IA, integrações com CRM e fluxos que conectam suas ferramentas de vendas para você não perder nenhum lead."
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding">
-        <div className="container">
-          <div className={styles.aboutGrid}>
+          <Lit className={styles.aboutPanel}>
             <div className={styles.aboutContent}>
-              <div className={styles.sectionTag}>SOBRE A LUCERPY</div>
-              <h2 className={styles.sectionTitle}>Estratégia e execução no mesmo lugar</h2>
+              <Eyebrow>Sobre a Lucerpy</Eyebrow>
+              <h2>Estratégia e execução no mesmo lugar</h2>
               <div className={styles.aboutText}>
                 <p>Não somos uma agência tradicional que só entrega telas bonitas. Somos parceiros de tecnologia e crescimento.</p>
                 <p>Unimos design focado em conversão, desenvolvimento de alta performance e automações inteligentes para fazer seu negócio crescer de verdade.</p>
@@ -176,37 +163,22 @@ export default function Home() {
               <Button href="/quem-somos" variant="primary">Conheça nossa história →</Button>
             </div>
             <div className={styles.statsGrid}>
-              <div className={styles.statItem}>
-                <span className={styles.statNumber}>Rápido</span>
-                <span className={styles.statLabel}>Performance otimizada, sem código inchado</span>
-              </div>
-              <div className={styles.statItem}>
-                <span className={styles.statNumber}>Atual</span>
-                <span className={styles.statLabel}>Design moderno, sem templates genéricos</span>
-              </div>
-              <div className={styles.statItem}>
-                <span className={styles.statNumber}>Limpo</span>
-                <span className={styles.statLabel}>Código enxuto, organizado e fácil de evoluir</span>
-              </div>
-              <div className={styles.statItem}>
-                <span className={styles.statNumber}>SEO</span>
-                <span className={styles.statLabel}>Otimizado desde a primeira linha de código</span>
-              </div>
+              <Stat value="Rápido" label="Performance otimizada, sem código inchado" />
+              <Stat value="Atual" label="Design moderno, sem templates genéricos" />
+              <Stat value="Limpo" label="Código enxuto, organizado e fácil de evoluir" />
+              <Stat value="SEO" label="Otimizado desde a primeira linha de código" />
             </div>
-          </div>
+          </Lit>
         </div>
       </section>
 
-      <section className="section-padding" style={{ backgroundColor: 'var(--color-bg-light)' }}>
+      <section className={`section-padding ${styles.surface}`}>
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <div className={styles.sectionTag}>BLOG</div>
-              <h2 className={styles.sectionTitle}>Últimos artigos</h2>
-            </div>
-            <Button href="/blog" variant="link" aria-label="Ver todos os artigos do blog">Ver todos →</Button>
-          </div>
-          
+          <SectionHeader
+            eyebrow="Blog"
+            title="Últimos artigos"
+            action={{ href: '/blog', label: 'Ver todos →', ariaLabel: 'Ver todos os artigos do blog' }}
+          />
           <div className={styles.cardsGrid}>
             {latestPosts.map((post) => (
               <Card
@@ -217,7 +189,7 @@ export default function Home() {
                 description={post.description}
                 href={`/blog/${post.slug}`}
                 image={post.image}
-                imagePlaceholder={post.gradient || "linear-gradient(45deg, #1e293b, #0f172a)"}
+                imagePlaceholder={post.gradient || "linear-gradient(45deg, #16181F, #0C0D11)"}
               />
             ))}
           </div>
@@ -230,36 +202,32 @@ export default function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         <div className="container">
-          <div className={styles.faqContainer}>
-            <div className="text-center" style={{ textAlign: 'center' }}>
-              <div className={styles.sectionTag} style={{ display: 'inline-block' }}>DÚVIDAS FREQUENTES</div>
-              <h2 className={styles.sectionTitle}>Perguntas Frequentes</h2>
-              <p className={styles.heroDescription} style={{ margin: '0 auto' }}>
-                Tudo o que você precisa saber antes de iniciar seu projeto com a gente.
-              </p>
+          <div className={styles.faqLayout}>
+            <div className={styles.faqIntro}>
+              <Eyebrow>Dúvidas frequentes</Eyebrow>
+              <h2>Perguntas Frequentes</h2>
+              <p>Tudo o que você precisa saber antes de iniciar seu projeto com a gente.</p>
             </div>
-
-            <div className={styles.faqGrid}>
+            <div className={styles.faqList}>
               {faqs.map((faq, index) => (
-                <div key={index} className={styles.faqItem}>
-                  <h3 className={styles.faqQuestion}>{faq.question}</h3>
+                <details key={index} className={styles.faqItem}>
+                  <summary className={styles.faqQuestion}>
+                    <h3>{faq.question}</h3>
+                    <Plus size={20} className={styles.faqIcon} aria-hidden="true" />
+                  </summary>
                   <p className={styles.faqAnswer}>{faq.answer}</p>
-                </div>
+                </details>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      <CtaMarquee
+      <CtaBand
         title="Pronto para o próximo nível?"
         description="Vamos conversar sobre o seu projeto. A primeira call é por nossa conta."
-        buttonText="Falar com a Lucerpy →"
-        buttonHref="/contato"
-        secondaryText="Ver portfólio"
-        secondaryHref="/projetos"
-        imagesTop={PORTFOLIO_IMAGES_TOP}
-        imagesBottom={PORTFOLIO_IMAGES_BOTTOM}
+        primary={{ href: '/contato', label: 'Falar com a Lucerpy →' }}
+        secondary={{ href: '/projetos', label: 'Ver portfólio' }}
       />
     </>
   );
