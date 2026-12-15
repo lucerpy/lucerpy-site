@@ -8,12 +8,13 @@ const LAYOUTS = ['overlay', 'split', 'stacked', 'wide'];
 
 // Vitrine: projetos em tela grande, cada um com composição diferente (repete a cada 4).
 // items: [{ href, title, meta, description, image }]
+// layout: 'mixed' (padrão: 4 composições alternadas) ou 'split' (um jeito só: texto à esquerda, tela à direita).
 // priorityFirst: carrega a primeira tela com prioridade (use só no topo da página).
-function ProjectShowcase({ items, priorityFirst = false, ctaLabel = 'Ver o case' }) {
+function ProjectShowcase({ items, layout = 'mixed', priorityFirst = false, ctaLabel = 'Ver o case' }) {
   return (
     <div className={styles.showcase}>
       {items.map((p, i) => (
-        <article key={p.href} className={`${styles.feature} ${styles[LAYOUTS[i % LAYOUTS.length]]}`}>
+        <article key={p.href} className={`${styles.feature} ${styles[layout === 'split' ? 'split' : LAYOUTS[i % LAYOUTS.length]]}`}>
           <div className={styles.featureMedia}>
             <ScreenReveal src={p.image} alt={`${p.title}: página inicial`} priority={priorityFirst && i === 0} />
           </div>
