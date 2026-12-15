@@ -45,7 +45,7 @@ export default function WallScene() {
     } catch {
       return; // sem WebGL: o pai mostra a imagem parada
     }
-    renderer.setPixelRatio(grab ? (small ? 2 : 1) : Math.min(devicePixelRatio || 1, small ? 1 : 1.75));
+    renderer.setPixelRatio(grab ? (small ? 2 : 1) : Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
     const el = renderer.domElement;
     Object.assign(el.style, { opacity: 0, transition: "opacity .7s ease", position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", pointerEvents: "none" });
     el.setAttribute("aria-hidden", "true");
@@ -65,7 +65,7 @@ export default function WallScene() {
           { a: 0.27, y: 1.5, w: 2.2, r: 9 },
         ]
       : [
-          { a: 0.31, y: 1.3, w: 3.5, r: 8.5 }, // 0 destaque (cavent): metade direita, em cima do título
+          { a: 0.31, y: 1.45, w: 4.2, r: 8.5 }, // 0 destaque (cavent): metade direita, em cima do título
           { a: -0.16, y: 2.0, w: 3.4, r: 11 },
           { a: -0.6, y: 2.0, w: 3.4, r: 12 },
           { a: -0.98, y: 1.9, w: 3.0, r: 13 },
@@ -75,7 +75,7 @@ export default function WallScene() {
           { a: 0.64, y: -1.9, w: 3.0, r: 12 },
         ];
     const shots = SHOTS.slice(0, LAYOUT.length);
-    const texSize = small ? 512 : 1024;
+    const texSize = 1024; // cobre o tamanho real da tela acesa (≈340 px × dpr 2 no celular)
     const mats = shots.map(() => null);
     const Mat = small ? MeshStandardMaterial : MeshPhysicalMaterial;
     const side = new MeshStandardMaterial({ color: 0x0c0d11, roughness: 0.9 });
@@ -84,10 +84,11 @@ export default function WallScene() {
     const wall = new Object3D();
     scene.add(wall);
     const featuredPos = new Vector3();
+    const tilePos = [];
     LAYOUT.forEach((L, i) => {
       const h = L.w / 1.6;
       const g = new BoxGeometry(L.w, h, 0.1);
-      const mat = (mats[i] = new Mat({ color: 0x15171d, roughness: 0.32, metalness: 0, ...(small ? {} : { clearcoat: 1, clearcoatRoughness: 0.1 }) }));
+      const mat = (mats[i] = new Mat({ color: 0x15171d, roughness: small ? 0.7 : 0.32, metalness: 0, ...(small ? {} : { clearcoat: 1, clearcoatRoughness: 0.1 }) }));
       const m = new Mesh(g, [side, side, side, side, mat, side]);
       m.position.set(Math.sin(L.a) * L.r, L.y, -Math.cos(L.a) * L.r);
       m.rotation.y = -L.a;
@@ -95,13 +96,14 @@ export default function WallScene() {
       m.add(new LineSegments(e, rimMat));
       geos.push(g, e);
       wall.add(m);
+      tilePos.push(m.position.clone());
       if (i === 0) featuredPos.copy(m.position);
     });
     const aF = LAYOUT[0].a, yF = LAYOUT[0].y;
 
     // ---- luz: lâmpada fora do quadro (em cima, à direita); branco quente nas telas
     scene.add(new AmbientLight(0xffffff, 0.012));
-    const lamp = portrait ? new Vector3(1.6, 5.5, -1) : new Vector3(4.6, 8, -3);
+    const lamp = portrait ? new Vector3(0.3, 5.5, -1) : new Vector3(4.6, 8, -3);
     const spot = new SpotLight(0xffffff, 0, 0, 0.3, 1, 0);
     spot.position.copy(lamp);
     const aim = new Object3D();
@@ -192,11 +194,15 @@ export default function WallScene() {
     idle(startLoad);
 
     // ---- estado de movimento
-    const ptr = { x: 0, y: 0, at: -1e9, on: false };
-    const cur = { a: aF + 1.1, y: yF + 1.2 }; // direção do feixe na parede
-    const sweepFrom = { a: aF + 1.1, y: yF + 1.2 };
+    const ptr = { x: 0, y: 0, at: -1e9, touched: false };
+    const cur = new Vector3(featuredPos.x + 6, featuredPos.y + 1.2, featuredPos.z); // ponto da parede iluminado
+    const sweepFrom = cur.clone();
+    const tgt = new Vector3(), tA = new Vector3(), tB = new Vector3();
+    // passeio sozinho: destaque -> 2 outros projetos -> volta; para na hora em que a pessoa mexe
+    const TOUR = portrait ? [0, 2, 1, 0] : [0, 1, 5, 0];
+    const HOLD = 2.6, MOVE = 2.0;
     let t0 = performance.now(), lastT = t0, raf = 0, visible = true, lastDraw = 0, scrollP = 0;
-    const R0 = portrait ? 8.2 : 9, LIT = portrait ? 2.3 : 3.9;
+    const R0 = portrait ? 8.2 : 9, LIT = portrait ? 3.3 : 3.9;
     const camPos = new Vector3(), camLook = new Vector3(), tmp = new Vector3();
 
     const resize = () => {
@@ -217,24 +223,32 @@ export default function WallScene() {
       if (t > 0.35 && t < 1.0) power *= 0.8 + 0.2 * Math.sin(t * 70);
 
       // alvo do feixe
-      let ta, ty;
-      if (still) { ta = aF; ty = yF; }
+      if (still) tgt.copy(featuredPos);
       else if (t < 2.0) {
         const k = ease((t - 0.5) / 1.4);
-        ta = sweepFrom.a + (aF - sweepFrom.a) * k;
-        ty = sweepFrom.y + (yF - sweepFrom.y) * k + Math.sin(k * Math.PI) * 0.6;
-      } else if (now - ptr.at < 3500) {
-        ta = aF + ptr.x * 0.6; ty = yF + ptr.y * 2.2;
-      } else { ta = aF + Math.sin(t * 0.4) * 0.03; ty = yF + Math.cos(t * 0.33) * 0.1; }
+        tgt.lerpVectors(sweepFrom, featuredPos, k); tgt.y += Math.sin(k * Math.PI) * 0.6;
+      } else if (ptr.touched) {
+        if (now - ptr.at < 3500) tgt.set(Math.sin(aF + ptr.x * 0.6) * R0, yF + ptr.y * 2.2, -Math.cos(aF + ptr.x * 0.6) * R0);
+        else tgt.copy(featuredPos);
+      } else {
+        const v = t - 2.0 - HOLD, seg = HOLD + MOVE, n = TOUR.length - 1;
+        if (v <= 0) tgt.copy(tilePos[TOUR[0]]);
+        else if (v >= seg * n) tgt.copy(tilePos[TOUR[n]]);
+        else {
+          const i = Math.floor(v / seg);
+          tA.copy(tilePos[TOUR[i]]); tB.copy(tilePos[TOUR[i + 1]]);
+          tgt.lerpVectors(tA, tB, ease((v - i * seg) / MOVE));
+        }
+      }
       const k2 = still || t < 2.0 ? 1 : 1 - Math.exp(-dt * 4);
-      cur.a += (ta - cur.a) * k2; cur.y += (ty - cur.y) * k2;
+      cur.lerp(tgt, k2);
 
-      aim.position.set(Math.sin(cur.a) * R0, cur.y, -Math.cos(cur.a) * R0);
+      aim.position.copy(cur);
       aim.updateMatrixWorld();
       dir.copy(aim.position).sub(lamp);
       const len = dir.length(); dir.divideScalar(len);
       const ang = Math.atan(LIT / len); // raio iluminado ~constante na parede
-      spot.angle = ang; spot.intensity = (portrait ? 5 : 8) * power;
+      spot.angle = ang; spot.intensity = (portrait ? 3.4 : 8) * power;
       cone.position.copy(lamp); cone.lookAt(aim.position);
       cone.scale.set(len * Math.tan(ang * 0.9), len * Math.tan(ang * 0.9), len * 1.05);
       coneMat.uniforms.uPower.value = power;
@@ -246,7 +260,7 @@ export default function WallScene() {
       const s = ease(scrollP);
       camPos.set(ptr.x * -0.25, ptr.y * 0.12, 0);
       tmp.copy(featuredPos).multiplyScalar(0.72); camPos.lerp(tmp, s);
-      camLook.set(Math.sin(cur.a * 0.25) * 2, 0, -9).lerp(featuredPos, s);
+      camLook.set(0, 0, -9).lerp(featuredPos, s);
       camera.position.copy(camPos);
       camera.lookAt(camLook);
       renderer.render(scene, camera);
@@ -266,7 +280,7 @@ export default function WallScene() {
       const r = host.getBoundingClientRect();
       ptr.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       ptr.y = Math.max(-1, Math.min(1, -(((e.clientY - r.top) / r.height) * 2 - 1)));
-      ptr.at = performance.now();
+      ptr.at = performance.now(); ptr.touched = true;
     };
 
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); });
