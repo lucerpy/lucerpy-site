@@ -30,19 +30,26 @@ const SILKTIDE_THEME_CSS = `
 /* Faixa de cookies no padrão do site (claro): compacta, uma linha de botões em pílula. Sem o logo do Silktide. */
 #stcm-wrapper #stcm-banner {
   background-color: #FFFFFF;
-  border: 1px solid #E2E2E6;
-  border-radius: 24px;
-  padding: 16px 20px;
-  left: auto;
-  right: 16px;
-  bottom: 16px;
-  width: 360px;
-  max-height: 60vh;
+  border: 0;
+  border-top: 1px solid #E2E2E6;
+  border-radius: 0;
+  padding: 12px var(--gutter);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 14px;
-  box-shadow: 0 16px 40px rgba(22, 24, 31, 0.16);
+  box-shadow: 0 -8px 24px rgba(22, 24, 31, 0.08);
 }
-#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.5; margin: 0 0 12px; color: #5B5F69; }
+#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.4; margin: 0; color: #5B5F69; flex: 1 1 auto; }
 #stcm-wrapper #stcm-banner .stcm-logo { display: none; }
 #stcm-wrapper #stcm-banner .stcm-actions { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 0; }
 #stcm-wrapper #stcm-banner .stcm-actions-row { flex-grow: 0; }
@@ -63,16 +70,18 @@ const SILKTIDE_THEME_CSS = `
 #stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 9999px; }
 #stcm-wrapper #stcm-modal { background-color: #FFFFFF; color: #16181F; border-radius: 24px; border: 1px solid #E2E2E6; }
 /* WhatsApp sobe enquanto a faixa de cookies estiver aberta */
-body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 192px !important; }
+body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 96px !important; }
 
 /* Celular: abre espaço embaixo da abertura para a faixa não cobrir o botão principal */
 @media (max-width: 640px) {
-  body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 184px; }
+  body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 110px; }
   body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { display: none; }
 }
 @media (max-width: 640px) {
-  #stcm-wrapper #stcm-banner { width: auto; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; }
-  #stcm-wrapper #stcm-banner p { font-size: 13px; margin-bottom: 8px; }
+  #stcm-wrapper #stcm-banner { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 16px 10px; }
+  #stcm-wrapper #stcm-banner p { font-size: 13px; line-height: 1.3; }
+  #stcm-wrapper .stcm-button { min-height: 40px; padding: 0 16px; }
+  #stcm-wrapper #stcm-banner .stcm-preferences-button { min-height: 40px; }
   #stcm-wrapper .stcm-button { padding: 0 16px; }
 }
 

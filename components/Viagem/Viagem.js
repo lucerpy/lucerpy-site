@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { isSlowConnection } from '@/lib/connection';
 import styles from './Viagem.module.css';
 
@@ -9,6 +10,18 @@ import styles from './Viagem.module.css';
 //   --cena      decimal, 0 = cena 1, 1 = cena 2 ... (até 4 quando as 5 cenas existirem)
 //   data-cena   inteiro mais próximo
 // A rolagem é a do navegador; só lemos a posição. Texto é HTML real.
+// Cena 3D (Faísca): só carrega depois do primeiro quadro; o HTML e o pôster aparecem antes
+const LogoScene = dynamic(() => import('@/components/LightBeam/LogoScene'), { ssr: false });
+
+function temWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
 const CENAS = [
   { id: 'inicio', nome: 'Início' },
   { id: 'mergulho', nome: 'Mergulho' },
@@ -20,6 +33,15 @@ export default function Viagem({ children }) {
   const raiz = useRef(null);
   const [modo, setModo] = useState('faixas'); // 'faixas' = sem 3D e sem rolagem guiada (padrão do servidor)
   const [ativa, setAtiva] = useState(0);
+  const [tresD, setTresD] = useState(false);
+
+  // 3D só no modo viagem, com WebGL, depois que o título pintou
+  useEffect(() => {
+    if (modo !== 'viagem' || !temWebGL()) { setTresD(false); return; }
+    const ligar = () => setTresD(true);
+    const id = window.requestIdleCallback ? requestIdleCallback(ligar, { timeout: 800 }) : setTimeout(ligar, 300);
+    return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id));
+  }, [modo]);
 
   // Escolhe o modo: movimento reduzido, conexão lenta ou escolha da pessoa => faixas
   useEffect(() => {
@@ -82,11 +104,31 @@ export default function Viagem({ children }) {
     window.scrollTo({ top: alvo, behavior: suave });
   }, [modo]);
 
-  const alternar = () => {
-    const proximo = modo === 'viagem' ? 'faixas' : 'viagem';
-    try { localStorage.setItem(CHAVE, proximo === 'faixas' ? '1' : '0'); } catch {}
-    setModo(proximo);
-  };
+  // "Ver sem animação" mora no Menu (Navbar): ele guarda a escolha e avisa por evento
+  useEffect(() => {
+    const aoMudar = () => {
+      let pref = false;
+      try { pref = localStorage.getItem(CHAVE) === '1'; } catch {}
+      setModo(pref || matchMedia('(prefers-reduced-motion: reduce)').matches || isSlowConnection() ? 'faixas' : 'viagem');
+    };
+    window.addEventListener('lucerpy:animacao', aoMudar);
+    return () => window.removeEventListener('lucerpy:animacao', aoMudar);
+  }, []);
+
+  // Na abertura o cabeçalho não mostra a logo pequena: ela surge quando a grande sai
+  useEffect(() => {
+    const root = document.documentElement;
+    const marcar = () => {
+      if (window.scrollY < window.innerHeight * 0.35) root.dataset.abertura = 'true';
+      else delete root.dataset.abertura;
+    };
+    marcar();
+    window.addEventListener('scroll', marcar, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', marcar);
+      delete root.dataset.abertura;
+    };
+  }, []);
 
   const onTecla = (e) => {
     if (e.target.closest('input, textarea, select, [contenteditable]') || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -104,19 +146,16 @@ export default function Viagem({ children }) {
       ref={raiz}
       className={styles.viagem}
       data-modo={modo}
+      data-3d={tresD ? 'true' : undefined}
       data-cena="0"
       style={{ '--cena': 0, '--n': CENAS.length }}
       aria-label="Lucerpy"
     >
       <div className={styles.palco}>
+        {tresD && <LogoScene />}
         {children}
 
-        <div className={`container ${styles.atalhos}`}>
-          <Link href="/contato" className={styles.atalho}>Ir para o contato</Link>
-          <button type="button" className={styles.atalho} onClick={alternar} aria-pressed={modo === 'faixas'}>
-            {modo === 'faixas' ? 'Ver com animação' : 'Ver sem animação'}
-          </button>
-        </div>
+        <Link href="/contato" className={styles.pular}>Ir para o contato</Link>
 
         <nav className={styles.marcadores} aria-label="Cenas da página">
           {CENAS.map((c, i) => (

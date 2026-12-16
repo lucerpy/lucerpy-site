@@ -64,7 +64,7 @@ export function Footer() {
         <div className="flex w-full flex-col items-center gap-8 text-center ipad:gap-10 desktop-sm:items-start desktop-sm:text-left">
           <div className="flex flex-col items-center gap-2 text-center ipad:gap-4 desktop-sm:items-start desktop-sm:text-left">
             <div className="desktop-sm:-ml-4"><Logo /></div>
-            <p className="font-sans text-[14px] leading-[1.4] text-[#c2c2c2]">
+            <p className="font-sans text-[14px] leading-[1.4] text-[var(--color-text-muted)]">
               Agência digital em Indaiatuba, atendendo empresas de Campinas e região com UX/UI, desenvolvimento web e automações.
             </p>
           </div>
@@ -79,10 +79,10 @@ export function Footer() {
             viewport - see the @container rule in app/blog/page.module.css. */}
         <div className="footer-newsletter flex w-full flex-col items-center gap-3 text-center desktop-sm:items-start desktop-sm:text-left desktop-sm:[container-type:inline-size] desktop-sm:[container-name:newsletterCol]">
           <div className="flex flex-col items-center gap-2 text-center desktop-sm:items-start desktop-sm:text-left">
-            <p className="font-outfit text-[20px] leading-normal text-white">
+            <p className="font-outfit text-[20px] leading-normal text-[var(--color-ink)]">
               Receba novidades
             </p>
-            <p className="font-sans text-[14px] leading-[1.4] text-[#c2c2c2]">
+            <p className="font-sans text-[14px] leading-[1.4] text-[var(--color-text-muted)]">
               Dicas de UX, performance e conversão direto no seu e-mail. Sem spam.
             </p>
           </div>
@@ -103,7 +103,7 @@ export function Footer() {
               key={column.title}
               className="flex min-w-0 flex-col gap-4"
             >
-              <p className="font-outfit text-[20px] leading-normal text-white">
+              <p className="font-outfit text-[20px] leading-normal text-[var(--color-ink)]">
                 {column.title}
               </p>
               <ul className="flex flex-col gap-4">
@@ -111,13 +111,13 @@ export function Footer() {
                   const isExternal = "external" in link && link.external;
                   const icon = "icon" in link ? link.icon : undefined;
                   const linkClassName =
-                    "relative inline-flex max-w-full items-start gap-2 break-words font-sans text-[16px] leading-normal text-[#D4D4D8] touch-manipulation transition-opacity duration-200 ease min-h-6 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white desktop-sm:text-[14px] [-webkit-tap-highlight-color:transparent] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white";
+                    "relative inline-flex max-w-full items-start gap-2 break-words font-sans text-[16px] leading-normal text-[var(--color-ink)] touch-manipulation transition-opacity duration-200 ease min-h-6 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)] desktop-sm:text-[14px] [-webkit-tap-highlight-color:transparent] [@media(hover:hover)_and_(pointer:fine)]:hover:underline";
 
                   const content = (
                     <>
                       {icon && (() => {
                         const Icon = icon === "mail" ? Mail : icon === "whatsapp" ? MessageCircle : AtSign;
-                        return <Icon size={20} aria-hidden="true" className="mt-[1px] shrink-0 text-[#A1A1AA]" />;
+                        return <Icon size={20} aria-hidden="true" className="mt-[1px] shrink-0 text-[var(--color-text-muted)]" />;
                       })()}
                       <span className="break-words">{link.label}</span>
                     </>
@@ -156,7 +156,7 @@ export function Footer() {
         </nav>
       </div>
 
-      <p className="text-center font-sans text-[12px] text-[#A1A1AA] desktop-sm:text-left">
+      <p className="text-center font-sans text-[12px] text-[var(--color-text-muted)] desktop-sm:text-left">
         © {new Date().getFullYear()} Lucerpy Digital. Todos os direitos reservados.
       </p>
       </div>

@@ -350,3 +350,7 @@
 main:focus {
   outline: none;
 }
+
+/* Na abertura da Home o botão de WhatsApp não cobre a palavra nem a bola: some e aparece depois */
+a[aria-label="Falar no WhatsApp"] { transition: opacity 0.3s ease; }
+html[data-abertura='true'] a[aria-label="Falar no WhatsApp"] { opacity: 0; pointer-events: none; }

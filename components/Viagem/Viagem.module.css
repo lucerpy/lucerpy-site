@@ -97,36 +97,25 @@
   .logoGigante { width: 150vw; top: 16%; max-height: 40%; }
 }
 
-/* ---------- atalhos e marcadores ---------- */
-.atalhos {
+/* ---------- atalho de teclado e marcadores ---------- */
+/* "Ir para o contato": só aparece no teclado */
+.pular {
   position: absolute;
-  top: 80px;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  pointer-events: none;
-}
-
-.atalho {
-  pointer-events: auto;
+  top: 96px;
+  left: var(--gutter);
+  z-index: 5;
+  padding: 0 var(--btn-pad);
+  min-height: var(--btn-h);
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  font: inherit;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: rgba(22, 24, 31, 0.3);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  transform: translateY(-300%);
 }
-.atalho:hover { color: var(--color-text); }
+.pular:focus { transform: none; }
 
 .marcadores {
   position: absolute;
@@ -163,8 +152,7 @@
 }
 
 .marcador:hover .marcadorNome,
-.marcador:focus-visible .marcadorNome,
-.marcador[aria-current='true'] .marcadorNome {
+.marcador:focus-visible .marcadorNome {
   opacity: 1;
   transform: none;
   color: var(--color-text);
@@ -186,10 +174,7 @@
 }
 
 @media (max-width: 767px) {
-  .marcadorNome { display: none; }
-  .marcadores { right: 0; }
-  .marcador { min-width: 32px; min-height: 44px; justify-content: center; }
-  .marcadorPonto { margin-right: 0; }
+  .marcadores { display: none; }
 }
 
 /* ---------- viagem (rolagem guiada, com 3D por trás) ---------- */
@@ -247,3 +232,101 @@
 @media (max-width: 767px) {
   .objeto { top: 14%; left: var(--gutter); right: var(--gutter); width: auto; }
 }
+
+/* ---------- cena 1: a palavra é o espetáculo ---------- */
+/* Computador: faixa de texto em cima (título à esquerda, um botão à direita);
+   a palavra Lucerpy. de margem a margem, de pé no chão, embaixo. */
+.abertura .protecao { display: none; }
+
+.abertura .arte {
+  background: linear-gradient(to bottom, var(--color-bg) 0%, var(--color-bg) 70%, var(--color-bg-light) 100%);
+}
+
+.palavra {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 6svh;
+}
+
+.palavra img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 16px rgba(22, 24, 31, 0.22));
+}
+
+.palavraLinhas { display: none; }
+
+.abertura .texto {
+  position: absolute;
+  inset: 0 0 auto 0;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 112px;
+  padding-bottom: 0;
+}
+
+.faixaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 680px;
+}
+
+.tituloMedio {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.apoioMedio {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.botaoFaixa { flex: none; }
+
+/* Celular: Lu / cer / py. em três linhas gigantes; título e botão embaixo */
+@media (max-width: 767px) {
+  .palavra .palavraInteira { display: none; }
+  .palavraLinhas {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5%;
+    width: min(100%, calc((100svh - 340px) * 0.607));
+  }
+  .palavra {
+    top: 96px;
+    bottom: auto;
+  }
+  .palavra .palavraLinhas img { filter: none; }
+  /* com a faixa de cookies aberta, a palavra encolhe para o título e o botão continuarem livres */
+  :global(body:has(#stcm-banner.stcm-loaded)) .palavraLinhas { width: min(100%, calc((100svh - 440px) * 0.607)); }
+  .abertura .texto {
+    inset: auto 0 0 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 16px;
+    padding-top: 0;
+    padding-bottom: 32px;
+  }
+  .tituloMedio { font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+  /* o apoio fica no HTML (SEO e leitor de tela), só não ocupa a tela pequena */
+  .apoioMedio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Com a cena 3D ligada, ela é o fundo: some o pôster e o fundo das cenas */
+.viagem[data-3d='true'] .cena { background: transparent; }
+.viagem[data-3d='true'] .arte { display: none; }
