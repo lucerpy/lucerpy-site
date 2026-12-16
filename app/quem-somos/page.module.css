@@ -9,7 +9,7 @@
 }
 
 .title {
-  font-size: clamp(3rem, 9vw, 11rem);
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -20,7 +20,7 @@
 .lead {
   max-width: 40ch;
   margin-top: 24px;
-  font-size: 1.125rem;
+  font-size: var(--text-lead);
   color: var(--color-text-muted);
 }
 
@@ -34,7 +34,7 @@
 .bigName {
   grid-area: name;
   padding: 48px var(--gutter) 24px;
-  font-size: clamp(3.5rem, 17vw, 7rem);
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -82,7 +82,7 @@
   }
   .bigName {
     padding-top: 128px;
-    font-size: clamp(4rem, 10vw, 13rem);
+    font-size: var(--text-title);
   }
   .photo {
     aspect-ratio: auto;

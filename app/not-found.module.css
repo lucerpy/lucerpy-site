@@ -16,7 +16,7 @@
 .title {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(3.5rem, 11vw, 18rem);
+  font-size: var(--text-title);
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--color-ink);
@@ -37,7 +37,7 @@
 
 .description {
   max-width: 50ch;
-  font-size: 1.25rem;
+  font-size: var(--text-lead);
   color: var(--color-text-muted);
 }
 

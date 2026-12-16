@@ -3,7 +3,7 @@
 }
 
 .title {
-  font-size: 19vw;
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -16,7 +16,7 @@
 
 @media (min-width: 768px) {
   .title {
-    font-size: 13.2vw;
+    font-size: var(--text-title);
     white-space: nowrap;
   }
   .title span {
@@ -27,7 +27,7 @@
 .lead {
   margin-top: 24px;
   max-width: 48ch;
-  font-size: 1.25rem;
+  font-size: var(--text-lead);
   color: var(--color-text-muted);
 }
 
