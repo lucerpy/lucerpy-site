@@ -41,7 +41,7 @@ function cenaDe(cenas, pos) {
 }
 const CHAVE = 'lucerpy-sem-animacao';
 
-export default function Viagem({ children, cenas }) {
+export default function Viagem({ children, cenas, recolher = false }) {
   const CENAS = cenas;
   const raiz = useRef(null);
   const [modo, setModo] = useState('faixas'); // 'faixas' = sem 3D e sem rolagem guiada (padrão do servidor)
@@ -164,6 +164,7 @@ export default function Viagem({ children, cenas }) {
       className={styles.viagem}
       data-modo={modo}
       data-3d={tresD ? 'true' : undefined}
+      data-recolher={recolher ? 'true' : undefined}
       data-cena="0"
       style={{ '--cena': 0, '--rolagem': CENAS.slice(0, -1).reduce((t, x) => t + x.peso, 0) }}
       aria-label="Lucerpy"

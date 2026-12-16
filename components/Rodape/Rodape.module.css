@@ -1,5 +1,6 @@
 .rodape {
   position: relative;
+  z-index: 2;
   overflow: hidden;
   background: var(--color-bg);
   padding-top: 72px;

@@ -473,3 +473,7 @@
 .viagem[data-modo='viagem'] .abertura {
   opacity: clamp(0, calc(1 - var(--cena) * 6), 1);
 }
+
+/* Sem as cenas 3 a 5 a frase é a última cena: o rodapé sobe sobre a parte vazia da janela
+   (o rodapé fica por cima: tem fundo e z-index). */
+.viagem[data-recolher='true'] { margin-bottom: -16svh; }

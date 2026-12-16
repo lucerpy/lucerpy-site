@@ -34,7 +34,7 @@ const SERVICOS = [
 // Perguntas frequentes e Blog saíram da Home (app/faq-data.js alimenta /servicos).
 export default function Home() {
   return (
-    <Viagem cenas={MOSTRAR_CENAS_3_A_5 ? CENAS_1_A_5 : CENAS_1_E_2}>
+    <Viagem cenas={MOSTRAR_CENAS_3_A_5 ? CENAS_1_A_5 : CENAS_1_E_2} recolher={!MOSTRAR_CENAS_3_A_5}>
       <Cena
         indice={0}
         className={styles.abertura}
