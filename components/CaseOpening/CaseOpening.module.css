@@ -3,7 +3,7 @@
   --start: 0.9;
   position: relative;
   height: 280svh;
-  background: var(--color-bg);
+  background: var(--topo, var(--color-bg));
 }
 
 .stage {
@@ -11,6 +11,7 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
+  background: var(--topo, var(--color-bg));
 }
 
 /* Título: sozinho, grafite sobre branco, de margem a margem; sai para cima quando a tela cresce */
@@ -36,11 +37,11 @@
   align-items: center;
   min-height: 44px;
   font-size: 0.875rem;
-  color: var(--color-text-muted);
+  color: var(--topo-texto, var(--color-text-muted));
 }
 
 .back:hover {
-  color: var(--color-text);
+  color: var(--topo-texto, var(--color-text));
   text-decoration: underline;
 }
 
@@ -53,7 +54,7 @@
   font-size: 22vw;
   line-height: 0.92;
   letter-spacing: -0.04em;
-  color: var(--color-ink);
+  color: var(--topo-texto, var(--color-ink));
   white-space: nowrap;
   margin-left: -0.04em;
   animation: word-in 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;

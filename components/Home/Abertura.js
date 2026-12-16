@@ -1,5 +1,6 @@
-import Image from 'next/image';
+import { ViewTransition } from 'react';
 import Link from 'next/link';
+import CartaoTela from '@/components/CartaoTela/CartaoTela';
 import Button from '@/components/Button/Button';
 import LogoBola from '@/components/Bola/LogoBola';
 import { SHOWCASE } from '@/app/projetos/projects-data';
@@ -22,12 +23,14 @@ export default function Abertura() {
         <ul className={styles.faixa}>
           {SHOWCASE.map((p, i) => (
             <li key={p.href}>
+              <ViewTransition name={`case-${p.href.split('/').pop()}`} share="case" default="none">
               <Link href={p.href} className={styles.quadro} style={{ '--cliente': COR_CLIENTE[p.href] }}>
                 <span className={styles.quadroNome}>{p.title}</span>
                 <span className={styles.quadroTela}>
-                  <Image src={p.image} alt="" fill sizes="(max-width: 767px) 50vw, 25vw" priority={i < 2} />
+                  <CartaoTela href={p.href} src={p.image} alt="" sizes="(max-width: 767px) 50vw, 25vw" priority={i < 2} />
                 </span>
               </Link>
+              </ViewTransition>
             </li>
           ))}
         </ul>

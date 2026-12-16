@@ -62,18 +62,6 @@
   border-radius: 16px 0 0 0;
   overflow: hidden;
   box-shadow: 0 16px 48px rgba(22, 24, 31, 0.35);
-  transition: transform 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-.screen img {
-  object-fit: cover;
-  object-position: left top;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .block:hover .screen {
-    transform: translateY(-12px);
-  }
 }
 
 @media (min-width: 768px) {

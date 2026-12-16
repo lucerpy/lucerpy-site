@@ -1,5 +1,6 @@
-import Image from 'next/image';
+import { ViewTransition } from 'react';
 import Link from 'next/link';
+import CartaoTela from '@/components/CartaoTela/CartaoTela';
 import Button from '@/components/Button/Button';
 import { MOSAICO } from './mosaico-data';
 import styles from './Projetos.module.css';
@@ -16,13 +17,15 @@ export default function Projetos() {
         <ul className={styles.grid}>
           {MOSAICO.map((c) => (
             <li key={c.href} className={styles.cell}>
+              <ViewTransition name={`case-${c.href.split('/').pop()}`} share="case" default="none">
               <Link href={c.href} className={styles.block} style={{ background: c.cor, color: c.texto }}>
                 <span className={styles.name}>{c.nome}</span>
                 <span className={styles.kind}>{c.tipo}</span>
                 <span className={styles.screen}>
-                  <Image src={c.tela} alt={`${c.nome}: tela do site`} fill sizes="(max-width: 767px) 100vw, (max-width: 1199px) 60vw, 55vw" />
+                  <CartaoTela href={c.href} src={c.tela} alt={`${c.nome}: tela do site`} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 60vw, 55vw" />
                 </span>
               </Link>
+              </ViewTransition>
             </li>
           ))}
         </ul>

@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, ViewTransition } from 'react';
+import { usePathname } from 'next/navigation';
+import { CLIENTES, MOSAICO } from '@/components/Home/mosaico-data';
 import Shot from './Shot';
 import Link from 'next/link';
 import styles from './CaseOpening.module.css';
@@ -28,6 +30,9 @@ function Shots({ shot, className }) {
 export default function CaseOpening({ title, desktop, mobile, backHref = '/projetos', backLabel = 'Voltar para projetos' }) {
   const root = useRef(null);
   const titleRef = useRef(null);
+  // o topo do case tem a cor do cartão que o abriu
+  const rota = usePathname();
+  const cliente = [...CLIENTES, ...MOSAICO].find((c) => c.href === rota);
 
   useEffect(() => {
     const el = root.current;
@@ -77,7 +82,8 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
   }, []);
 
   return (
-    <section ref={root} className={mobile ? styles.opening : `${styles.opening} ${styles.noMobile}`}>
+    <section ref={root} className={mobile ? styles.opening : `${styles.opening} ${styles.noMobile}`} style={cliente && { '--topo': cliente.cor, '--topo-texto': cliente.texto }}>
+      <ViewTransition name={`case-${rota.split('/').pop()}`} share="case" default="none">
       <div className={styles.stage}>
         <div className={`container ${styles.head}`}>
           <Link href={backHref} className={styles.back}>{backLabel}</Link>
@@ -92,6 +98,7 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
           </div>
         </div>
       </div>
+      </ViewTransition>
     </section>
   );
 }

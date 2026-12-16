@@ -49,7 +49,6 @@
   overflow: hidden;
   box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
 }
-.quadroTela img { object-fit: cover; object-position: top left; }
 
 @media (min-width: 900px) {
   .faixa { grid-template-columns: repeat(4, 1fr); gap: 16px; }

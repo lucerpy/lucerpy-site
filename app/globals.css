@@ -365,3 +365,14 @@ main:focus {
   outline: none;
 }
 
+
+/* abrir um case pelo cartão: a cor do cartão cresce até virar o topo da página (View Transitions) */
+::view-transition-group(.case) { animation-duration: 0.45s; z-index: 1; }
+::view-transition-old(.case),
+::view-transition-new(.case) { height: 100%; object-fit: cover; object-position: left top; }
+::view-transition-old(.case) { animation-duration: 0.15s; } /* o texto do cartão sai logo: fica só a cor crescendo */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
