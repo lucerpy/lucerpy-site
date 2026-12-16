@@ -21,7 +21,7 @@
 }
 
 .intro {
-  padding: 48px 0;
+  padding: 32px 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -93,7 +93,7 @@
 
 .gallerySection {
   background-color: var(--color-bg-light);
-  padding: 48px 0;
+  padding: 32px 0;
 }
 
 @media (min-width: 768px) {
@@ -161,7 +161,7 @@
 }
 
 .mobileSection {
-  padding: 48px 0;
+  padding: 32px 0;
   border-top: 1px solid var(--color-border);
 }
 
@@ -188,7 +188,7 @@
 }
 
 .migrationSection {
-  padding: 48px 0;
+  padding: 32px 0;
 }
 
 @media (min-width: 768px) {
@@ -292,7 +292,7 @@
 }
 
 .presentationGallery {
-  gap: 120px;
+  gap: clamp(64px, 6vw, 96px);
 }
 
 .galleryHeader p {
