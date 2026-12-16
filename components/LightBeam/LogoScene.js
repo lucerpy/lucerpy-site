@@ -19,7 +19,7 @@ import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.j
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 
 const BG = 0xffffff; // igual ao fundo da página
-const LIME = 0xccec7b, GRAFITE = 0x16181f;
+const LIME = 0xccec7b, GRAFITE = 0x0e1015;
 const A_ = new Vector3(), B_ = new Vector3(), C_ = new Vector3();
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeIO = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -45,6 +45,7 @@ export default function LogoScene() {
     const host = hostRef.current;
     if (!host) return;
     const root = host.closest("#viagem"); // o Farol atualiza --cena (0 = cena 1, 1 = cena 2) a cada rolagem
+    const rawCena = () => { const v = parseFloat(root ? getComputedStyle(root).getPropertyValue("--cena") : "0"); return Number.isFinite(v) ? v : 0; };
     const readCena = () => { const v = parseFloat(root ? getComputedStyle(root).getPropertyValue("--cena") : "0"); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0; };
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("still");
     const portrait = host.clientWidth / host.clientHeight < 0.8;
@@ -64,8 +65,8 @@ export default function LogoScene() {
     scene.background = new Color(BG);
     const baseFov = portrait ? 34 : 26; // lente longa: a bola não estica nas bordas
     const camera = new PerspectiveCamera(baseFov, 1, 0.1, 300);
-    { const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.18; pm.dispose(); } // reflexo de estúdio
-    scene.add(new HemisphereLight(0xffffff, 0xdfe2e8, 0.4));
+    { const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.16; pm.dispose(); } // reflexo de estúdio
+    scene.add(new HemisphereLight(0xffffff, 0xdfe2e8, 0.22));
     const sun = new DirectionalLight(0xffffff, 1.9); // sombra macia, cai para a frente (chão visível)
     sun.position.set(-9, 17, -3); sun.target.position.set(0, 0, 4);
     sun.castShadow = true;
@@ -73,7 +74,7 @@ export default function LogoScene() {
     sun.shadow.radius = small ? 5 : 9; sun.shadow.blurSamples = small ? 8 : 16; sun.shadow.bias = -0.0004;
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 22, bottom: -22, near: 2, far: 60 });
     scene.add(sun, sun.target);
-    const fill = new DirectionalLight(0xffffff, 0.3); fill.position.set(4, 6, 20); scene.add(fill);
+    const fill = new DirectionalLight(0xffffff, 0.12); fill.position.set(4, 6, 20); scene.add(fill);
 
     let alive = true, raf = 0, visible = true, ready = false;
     const world = {};
@@ -82,7 +83,7 @@ export default function LogoScene() {
     let t0 = performance.now(), last = t0, scroll = 0, lastDraw = 0, lastKick = 0;
     const letters = []; // { mesh, bx, hw, a:{x,z}, w:{x,z} }
 
-    const ballMesh = new Mesh(new SphereGeometry(1, 56, 40), new MeshStandardMaterial({ color: LIME, roughness: 0.34, metalness: 0, emissive: LIME, emissiveIntensity: 0.2 }));
+    const ballMesh = new Mesh(new SphereGeometry(1, 56, 40), new MeshStandardMaterial({ color: 0xccec7b, roughness: 0.45, metalness: 0, emissive: 0xccec7b, emissiveIntensity: 0.3 }));
     ballMesh.castShadow = true; ballMesh.receiveShadow = true;
     scene.add(ballMesh);
 
@@ -103,11 +104,11 @@ export default function LogoScene() {
       const depth = 1.5;
       const mat = small
         ? new MeshStandardMaterial({ color: GRAFITE, roughness: 0.5, metalness: 0.1, envMapIntensity: 0.04 })
-        : new MeshPhysicalMaterial({ color: GRAFITE, roughness: 0.5, metalness: 0.1, clearcoat: 0.25, clearcoatRoughness: 0.25, envMapIntensity: 0.05 }); // grafite acetinado
+        : new MeshPhysicalMaterial({ color: GRAFITE, roughness: 0.55, metalness: 0.1, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 1 }); // grafite acetinado
       const geos = shapes.map((sh) => {
-        const g = new ExtrudeGeometry(sh, { depth: depth / s, bevelEnabled: true, bevelThickness: 9, bevelSize: 7, bevelSegments: 7, curveSegments: 14 });
+        const g = new ExtrudeGeometry(sh, { depth: depth / s, bevelEnabled: true, bevelThickness: 6, bevelSize: 4, bevelSegments: 8, curveSegments: 28 });
         g.translate(-x0, -y0, 0); g.scale(s, -s, s); flipWinding(g);
-        const g2 = toCreasedNormals(g, 0.5); g.dispose();
+        const g2 = toCreasedNormals(g, 0.75); g.dispose();
         { // as tampas (frente e trás) ficam planas: sem isso a normal do bisel borra a tampa
           const P = g2.attributes.position, N = g2.attributes.normal;
           for (let i = 0; i + 2 < P.count; i += 3) {
@@ -296,7 +297,7 @@ export default function LogoScene() {
         camPos.lerp(B.set(h.c.x, portrait ? 1.6 : 2.6, -2.5), c3);
         camLook.lerp(A.set(h.c.x, sc.sh * 0.55, sc.sz), c3);
         fov = baseFov + (portrait ? 21 : 18) * c3;
-        sc.mesh.visible = sc.ok && scroll > 0.6;
+        sc.mesh.visible = sc.ok && rawCena() > 1.35; // só entra depois que a frase da cena 2 sai
       } else if (world.scr) world.scr.mesh.visible = false;
       if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
       if (!still) { camPos.x += ptr.x * -0.4; camPos.y += ptr.y * 0.25; }
