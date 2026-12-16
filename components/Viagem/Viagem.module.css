@@ -294,20 +294,30 @@
 /* Celular: Lu / cer / py. em três linhas gigantes; título e botão embaixo */
 @media (max-width: 767px) {
   .palavra .palavraInteira { display: none; }
+  /* ÁREA DA PALAVRA no celular (variáveis do #viagem, a cena 3D lê o elemento [data-area-palavra]):
+       --texto-h = altura reservada embaixo para título + botão (maior com o aviso de cookies)
+       --area-h  = o que sobra entre o cabeçalho (80px) e o texto: é aqui, e só aqui, que a palavra mora. */
+  .viagem {
+    --texto-h: 200px;
+    --area-h: calc(100svh - 80px - var(--texto-h) - 16px);
+  }
+  :global(body:has(#stcm-banner.stcm-loaded)) .viagem { --texto-h: 320px; }
+
+  .palavra {
+    top: 80px;
+    bottom: auto;
+    height: var(--area-h);
+  }
+  /* Lu / cer / py. justificadas à largura; a altura total = 1,72 x a largura */
   .palavraLinhas {
     display: flex;
     flex-direction: column;
     gap: 3.5%;
-    width: min(100%, calc((100svh - 340px) * 0.607));
-  }
-  .palavra {
-    top: 96px;
-    bottom: auto;
+    width: min(100%, calc(var(--area-h) / 1.72));
   }
   .palavra .palavraLinhas img { filter: none; }
-  /* com a faixa de cookies aberta, a palavra encolhe para o título e o botão continuarem livres */
-  :global(body:has(#stcm-banner.stcm-loaded)) .palavraLinhas { width: min(100%, calc((100svh - 440px) * 0.607)); }
   .abertura .texto {
+    min-height: var(--texto-h);
     inset: auto 0 0 0;
     flex-direction: column;
     align-items: flex-start;
@@ -451,3 +461,8 @@
 }
 .viagem[data-modo='viagem'] .cenaFinal .item { opacity: 1; }
 .viagem[data-3d='true'] .cenaFinal { background: var(--color-primary); }
+
+/* O título da abertura some logo no começo do mergulho (sem fantasma atrás das letras) */
+.viagem[data-modo='viagem'] .abertura {
+  opacity: clamp(0, calc(1 - var(--cena) * 6), 1);
+}

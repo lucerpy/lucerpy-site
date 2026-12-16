@@ -39,7 +39,7 @@ export default function Home() {
         indice={0}
         className={styles.abertura}
         arte={
-          <div className={styles.palavra}>
+          <div className={styles.palavra} data-area-palavra>
             {/* Real logo da marca (recortes do arquivo oficial). A cena 3D da Faísca ocupa exatamente este lugar. */}
             <Image src="/logo/palavra-palavra.webp" alt="" width={2096} height={485} priority sizes="100vw" className={styles.palavraInteira} />
             <div className={styles.palavraLinhas}>

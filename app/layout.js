@@ -77,7 +77,7 @@ body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 9
 
 /* Celular: abre espaço embaixo da abertura para a faixa não cobrir o botão principal */
 @media (max-width: 640px) {
-  body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 110px; }
+  body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 140px; }
   body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { display: none; }
 }
 @media (max-width: 640px) {
