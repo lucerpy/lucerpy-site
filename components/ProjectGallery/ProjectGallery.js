@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Button from '../Button/Button';
 import { ProjectList } from '../ProjectShowcase/ProjectShowcase';
 import styles from './ProjectGallery.module.css';
@@ -67,22 +68,7 @@ export default function ProjectGallery({ items }) {
   };
 
   return (
-    <div>
-      <div className={`container ${styles.bar}`}>
-        <p className={styles.count} aria-live="polite">{list ? `${items.length} projetos` : `${index + 1} de ${items.length}`}</p>
-        <div className={styles.controls}>
-          {!list && (
-            <>
-              <Button type="button" variant="secondary" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Projeto anterior">Anterior</Button>
-              <Button type="button" variant="secondary" onClick={() => goTo(index + 1)} disabled={index === items.length - 1} aria-label="Próximo projeto">Próximo</Button>
-            </>
-          )}
-          <Button type="button" variant="secondary" onClick={() => setList((v) => !v)} aria-pressed={list}>
-            {list ? 'Ver em galeria' : 'Ver em lista'}
-          </Button>
-        </div>
-      </div>
-
+    <div className={styles.wrap}>
       <div hidden={list}>
         <div
           ref={track}
@@ -100,7 +86,7 @@ export default function ProjectGallery({ items }) {
           onPointerCancel={endDrag}
         >
           {items.map((item, i) => (
-            <article key={item.title} className={styles.slide} aria-label={`${i + 1} de ${items.length}: ${item.title}`}>
+            <article key={item.title} className={styles.slide} data-active={i === index} aria-label={`${i + 1} de ${items.length}: ${item.title}`}>
               <div className={styles.screen}>
                 <Image
                   src={item.image}
@@ -130,6 +116,21 @@ export default function ProjectGallery({ items }) {
 
       <div hidden={!list} className="container">
         <ProjectList items={items} />
+      </div>
+
+      <div className={`container ${styles.bar}`}>
+        <p className={styles.count} aria-live="polite">{list ? `${items.length} projetos` : `${index + 1} de ${items.length}`}</p>
+        <div className={styles.controls}>
+          {!list && (
+            <>
+              <Button type="button" variant="secondary" className={styles.round} onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Projeto anterior"><ArrowLeft size={20} aria-hidden="true" /></Button>
+              <Button type="button" variant="secondary" className={styles.round} onClick={() => goTo(index + 1)} disabled={index === items.length - 1} aria-label="Próximo projeto"><ArrowRight size={20} aria-hidden="true" /></Button>
+            </>
+          )}
+          <Button type="button" variant="link" onClick={() => setList((v) => !v)} aria-pressed={list}>
+            {list ? 'Ver em galeria' : 'Ver em lista'}
+          </Button>
+        </div>
       </div>
     </div>
   );

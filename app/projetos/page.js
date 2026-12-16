@@ -16,15 +16,15 @@ export const metadata = {
   },
 };
 
-const ALL = [...SHOWCASE, ...MORE, ...CONCEPTS.map((c) => ({ ...c, meta: `${c.meta}, exercício autoral, sem cliente` }))].map((p) => ({ ...p, meta: p.meta.replaceAll(' · ', ', ') }));
+const ALL = [...SHOWCASE, ...MORE, ...CONCEPTS.map((c) => ({ ...c, meta: `${c.meta}, estudo, sem cliente` }))].map((p) => ({ ...p, meta: p.meta.replaceAll(' · ', ', ') }));
 
 export default function Projetos() {
   return (
     <>
       <section className={styles.opening}>
         <div className="container">
-          <h1 className={styles.title}>Nossos projetos</h1>
-          <p className={styles.lead}>Cases que mostram o que acontece quando estratégia e design se encontram de verdade. Arraste de lado, use as setas ou veja em lista.</p>
+          <h1 className={styles.title}><span>Nossos</span> <span>projetos</span></h1>
+          <p className={styles.lead}>Cases que mostram o que acontece quando estratégia e design se encontram de verdade.</p>
         </div>
       </section>
 

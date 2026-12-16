@@ -1,10 +1,21 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+}
+
 .bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 992px) {
+  .bar {
+    order: -1;
+    margin: 0 0 16px;
+  }
 }
 
 .count {
@@ -14,8 +25,14 @@
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+}
+
+.round {
+  width: var(--btn-h);
+  padding: 0;
+  border-radius: 50%;
 }
 
 /* Trilho: uma tela por vez, a próxima aparece de lado para convidar */
@@ -26,7 +43,7 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding-inline: var(--gutter);
+  padding: 10px var(--gutter);
   scroll-padding-inline: var(--gutter);
   cursor: grab;
   outline: none;
@@ -36,9 +53,9 @@
   display: none;
 }
 
-.track:focus-visible {
-  box-shadow: inset 0 0 0 3px var(--color-ink);
-  border-radius: var(--radius-xl);
+.track:focus-visible .slide[data-active='true'] .screen {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
 }
 
 .track[data-dragging='true'] {
@@ -73,7 +90,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  max-height: 68svh;
+  max-height: 56svh;
   object-fit: cover;
   object-position: top center;
   user-select: none;
@@ -90,7 +107,7 @@
   .caption {
     grid-template-columns: 1fr 1fr;
     gap: 48px;
-    align-items: end;
+    align-items: start;
   }
 }
 
@@ -101,7 +118,7 @@
 }
 
 .title {
-  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-size: clamp(2.5rem, 5vw, 5rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;

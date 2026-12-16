@@ -3,12 +3,25 @@
 }
 
 .title {
-  font-size: clamp(3rem, 13.2vw, 14rem);
+  font-size: 19vw;
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--color-ink);
-  white-space: nowrap;
+}
+
+.title span {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 13.2vw;
+    white-space: nowrap;
+  }
+  .title span {
+    display: inline;
+  }
 }
 
 .lead {
