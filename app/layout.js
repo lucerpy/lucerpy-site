@@ -73,12 +73,12 @@ const SILKTIDE_THEME_CSS = `
 #stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 9999px; }
 #stcm-wrapper #stcm-modal { background-color: #FFFFFF; color: #16181F; border-radius: 24px; border: 1px solid #E2E2E6; }
 /* WhatsApp sobe enquanto a faixa de cookies estiver aberta */
-body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 96px !important; }
+body:has(#stcm-banner) a[aria-label="Falar no WhatsApp"] { bottom: 96px !important; }
 
 /* Celular: abre espaço embaixo da abertura para a faixa não cobrir o botão principal */
 @media (max-width: 640px) {
-  body:has(#stcm-banner.stcm-loaded) [data-hero-content] { padding-bottom: 140px; }
-  body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { display: none; }
+  body:has(#stcm-banner) [data-hero-content] { padding-bottom: 140px; }
+  body:has(#stcm-banner) a[aria-label="Falar no WhatsApp"] { display: none; }
 }
 @media (max-width: 640px) {
   #stcm-wrapper #stcm-banner { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 16px 10px; }

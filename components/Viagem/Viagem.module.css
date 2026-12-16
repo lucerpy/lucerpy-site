@@ -301,7 +301,7 @@
     --texto-h: 200px;
     --area-h: calc(100svh - 80px - var(--texto-h) - 16px);
   }
-  :global(body:has(#stcm-banner.stcm-loaded)) .viagem { --texto-h: 320px; }
+  :global(body:has(#stcm-banner)) .viagem { --texto-h: 320px; }
 
   .palavra {
     top: 80px;
