@@ -31,7 +31,8 @@ export default function PageTransition({ children }) {
   }, [pathname]);
 
   useEffect(() => {
-    if (typeof document.startViewTransition !== 'function') return undefined;
+    // WebKit (Safari e iPhone): a aba caía ao sair do fim da Home com esta animação; lá o link navega normal.
+    if (typeof document.startViewTransition !== 'function' || navigator.vendor.startsWith('Apple')) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const dot = document.createElement('div');
@@ -81,6 +82,8 @@ export default function PageTransition({ children }) {
           place(48, 32, 8);
         }
       });
+      // no clique num cartão de cliente, a transição do cartão (React) toma o lugar desta: não é erro
+      vt.ready.catch(() => {});
       vt.finished.finally(() => {
         dot.style.display = 'none';
         dot.style.viewTransitionName = '';
