@@ -1,5 +1,5 @@
 .section {
-  padding-top: var(--section-y);
+  padding-top: max(24px, calc(var(--section-y) - 40px));
 }
 
 .head {
@@ -111,4 +111,15 @@
   .block:hover .shot {
     transform: translateY(-12px);
   }
+}
+
+.item {
+  font-size: 1.25rem;
+}
+
+.case {
+  display: inline-block;
+  min-height: 24px;
+  font-weight: 600;
+  text-decoration: underline;
 }

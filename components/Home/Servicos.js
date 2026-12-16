@@ -11,25 +11,38 @@ const INCLUI = {
 };
 
 // Três blocos encostados, de borda a borda: lima, grafite e cinza claro, com a captura saindo pela direita.
-export default function Servicos() {
+// completo: lista de { bloco, title, description, project, href } da página /servicos.
+export default function Servicos({ completo }) {
+  const Bloco = completo ? 'article' : Link;
+  const Nome = completo ? 'h2' : 'h3';
   return (
-    <section className={styles.section} aria-labelledby="home-servicos">
-      <div className={`container ${styles.head}`}>
-        <h2 id="home-servicos" className={styles.title}>Serviços</h2>
-      </div>
+    <section className={completo ? undefined : styles.section} aria-label={completo ? 'Serviços' : undefined} aria-labelledby={completo ? undefined : 'home-servicos'}>
+      {!completo && (
+        <div className={`container ${styles.head}`}>
+          <h2 id="home-servicos" className={styles.title}>Serviços</h2>
+        </div>
+      )}
       {SERVICOS.map((s) => (
-        <Link key={s.nome} href="/servicos" className={styles.block}>
+        <Bloco key={s.nome} href={completo ? undefined : '/servicos'} className={styles.block}>
           <span className={styles.text}>
-            <h3 className={styles.name}>{s.nome}</h3>
+            <Nome className={styles.name}>{s.nome}</Nome>
             <span className={styles.line}>{s.linha}</span>
             <ul className={styles.list}>
-              {INCLUI[s.nome]?.map((item) => <li key={item}>{item}</li>)}
+              {completo
+                ? completo.filter((c) => c.bloco === s.nome).map((c) => (
+                    <li key={c.title}>
+                      <h3 className={styles.item}>{c.title}</h3>
+                      <p>{c.description}</p>
+                      {c.project && <Link href={c.href} className={styles.case}>Ver {c.project}</Link>}
+                    </li>
+                  ))
+                : INCLUI[s.nome]?.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </span>
           <span className={styles.shot}>
             <Image src={s.imagem} alt={`Exemplo de ${s.nome}: tela de um projeto`} fill sizes="(max-width: 991px) 100vw, 55vw" />
           </span>
-        </Link>
+        </Bloco>
       ))}
     </section>
   );

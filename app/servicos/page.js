@@ -7,45 +7,46 @@ import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import { Plus } from 'lucide-react';
 import { faqs, faqJsonLd } from '../faq-data';
-import ServiceBands from '@/components/ServiceBands/ServiceBands';
+import Image from 'next/image';
+import Servicos3 from '@/components/Home/Servicos';
 
-// Cada serviço mostra uma tela real. Nome do projeto só onde o case comprova o serviço.
+// Os seis textos, agrupados nos três blocos. Nome do projeto só onde o case comprova o serviço.
 const SERVICES = [
   {
+    bloco: 'UX/UI Design',
     title: 'UX/UI Design',
     description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
-    image: '/cases/conceito-metais/antes-depois/depois-inicio.jpg',
     project: 'Conceito Metais',
     href: '/projetos/conceito-metais',
   },
   {
+    bloco: 'Desenvolvimento Web',
     title: 'Sites & Landing Pages',
     description: 'Do portfólio institucional à landing de alta conversão. Rápidos, responsivos e otimizados para SEO desde o primeiro deploy.',
-    image: '/cases/nk3it/tela1.jpg',
     project: 'NK3IT',
     href: '/projetos/nk3it',
   },
   {
+    bloco: 'Desenvolvimento Web',
     title: 'Integrações',
     description: 'Conectamos seu site a qualquer plataforma: CRM, ERP, APIs de pagamento, e-mail marketing e ferramentas customizadas.',
-    image: '/cases/torqx/torqx-form.jpg',
   },
   {
+    bloco: 'Automações & CRMs',
     title: 'Automações',
     description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que economizam horas da sua equipe todo mês sem aumentar headcount.',
-    image: '/cases/eduardo-serpa/automacoes.jpeg',
     project: 'Eduardo Serpa',
     href: '/projetos/eduardo-serpa',
   },
   {
+    bloco: 'UX/UI Design',
     title: 'Consultoria Digital',
     description: 'Não sabe por onde começar? Mapeamos o melhor caminho para o seu digital com estratégia clara e orientada a resultado.',
-    image: '/cases/loren-metais/antes-depois/depois-inicio.jpg',
   },
   {
+    bloco: 'Desenvolvimento Web',
     title: 'Manutenção & Suporte',
     description: 'Planos de suporte contínuo para manter tudo sempre atualizado e funcionando com excelência e segurança.',
-    image: '/cases/guialms/guialms-home.jpg',
   },
 ];
 
@@ -66,17 +67,23 @@ export default function Servicos() {
   return (
     <>
       <section className={styles.opening}>
-        <div className="container">
-          <h1 className={styles.heroTitle}>Soluções digitais que entregam resultado</h1>
-          <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio.</p>
-          <div className={styles.heroActions}>
-            <Button href="/contato" variant="primary">Fale conosco</Button>
-            <Button href="/projetos" variant="secondary">Ver projetos</Button>
+        <div className={`container ${styles.openingGrid}`}>
+          <div>
+            <h1 className={styles.heroTitle}>Soluções digitais que entregam resultado</h1>
+            <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio.</p>
+            <div className={styles.heroActions}>
+              <Button href="/contato" variant="primary">Fale conosco</Button>
+              <Button href="/projetos" variant="secondary">Ver projetos</Button>
+            </div>
+          </div>
+          <div className={styles.heroShots}>
+            <Image src="/cases/nk3it/tela1.jpg" alt="Site da NK3IT" width={800} height={500} sizes="(max-width: 991px) 90vw, 40vw" priority />
+            <Image src="/cases/guialms/guialms-home.jpg" alt="Portal GuiaLMS" width={800} height={500} sizes="(max-width: 991px) 90vw, 40vw" priority />
           </div>
         </div>
       </section>
 
-      <ServiceBands items={SERVICES} priorityFirst />
+      <Servicos3 completo={SERVICES} />
 
       <section className={`${base.section} ${base.surface}`}>
         <div className="container">
