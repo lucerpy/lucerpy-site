@@ -5,9 +5,12 @@ import styles from './BolaCobre.module.css';
 
 // Transição para o fim: este bloco e o rodapé aparecem por dentro de uma bola que cresce por cima do
 // fim do bloco anterior, já nos lugares finais (nunca há lima vazio nem título chegando depois).
-// O bloco anterior fica preso enquanto a bola cresce (CURSO de uma janela), e depois a rolagem é normal.
+// A bola não acompanha a rolagem (parar no meio deixava o título cortado): ao passar do ponto de disparo
+// ela cobre a tela sozinha em DURACAO, e ao subir de volta recolhe igual. A rolagem da pessoa não é tocada.
+// O bloco anterior fica preso por CURSO de uma janela, e depois a rolagem é normal.
 // Sem JavaScript ou com movimento reduzido: bloco lima comum, sem recorte e sem prender.
-const CURSO = 0.6;
+const CURSO = 0.25;
+const DURACAO = 600; // ms
 
 export default function BolaCobre({ children, className = '', ...resto }) {
   const secao = useRef(null);
@@ -18,8 +21,9 @@ export default function BolaCobre({ children, className = '', ...resto }) {
     const anterior = el.previousElementSibling, rodape = document.querySelector('footer[aria-label="Lucerpy"]');
     const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
     let quadro = 0;
+    let p = null, aberta = false, antes = 0; // p: 0 recolhida, 1 cobrindo
 
-    const desenhar = () => {
+    const desenhar = (agora) => {
       quadro = 0;
       const vh = window.innerHeight, w = window.innerWidth;
       const cabecalho = [...document.querySelectorAll('header')].reduce((m, h) => Math.max(m, h.offsetHeight), 0); // o do site
@@ -35,19 +39,30 @@ export default function BolaCobre({ children, className = '', ...resto }) {
       if (anterior) anterior.style.top = `${Math.min(0, vh - anterior.offsetHeight)}px`;
 
       const falta = el.getBoundingClientRect().top; // rolagem que falta até os dois chegarem ao lugar
-      const p = Math.min(1, Math.max(0, 1 - falta / curso));
-      const chegou = p >= 1;
+      // folga entre abrir e fechar, para não piscar em cima do ponto
+      if (falta < curso - 8) aberta = true;
+      else if (falta > curso + 40) aberta = false;
+      const alvo = aberta ? 1 : 0;
+      const dt = antes ? Math.min(50, agora - antes) : 16;
+      // na primeira medida (página recarregada no fim) já começa no estado certo
+      if (p === null) p = alvo;
+      else p = alvo ? Math.min(1, p + dt / DURACAO) : Math.max(0, p - dt / DURACAO);
+      antes = p === alvo ? 0 : agora;
+      if (p !== alvo) pedir();
+      const chegou = falta <= 0; // passou do lugar final: o bloco segue a rolagem
+      const inteira = p >= 1;
       el.dataset.chegou = chegou;
       const x = w * 0.18, y = altura * 0.7; // nasce na parte lima, acima do rodapé
       const alcance = Math.hypot(Math.max(x, w - x), Math.max(y, vh - y));
-      const raio = p <= 0 ? 0 : 14 + (alcance - 14) * p * p; // começa pequena e "vem para a frente"
-      const bola = (topo) => (chegou ? '' : `circle(${raio.toFixed(1)}px at ${x.toFixed(1)}px ${(y - topo).toFixed(1)}px)`);
-      caixa.style.clipPath = bola(0);
+      const e = p * p * (3 - 2 * p);
+      const raio = p <= 0 ? 0 : 14 + (alcance - 14) * e; // começa pequena e "vem para a frente"
+      const bola = (topo) => (inteira ? '' : `circle(${raio.toFixed(1)}px at ${x.toFixed(1)}px ${(y - topo).toFixed(1)}px)`);
+      caixa.style.clipPath = bola(chegou ? falta : 0);
       if (rodape) {
         rodape.style.transform = '';
         // até a chegada o rodapé é deslocado para o lugar final, logo abaixo do bloco
         if (!chegou) rodape.style.transform = `translateY(${(altura - rodape.getBoundingClientRect().top).toFixed(1)}px)`;
-        rodape.style.clipPath = bola(altura);
+        rodape.style.clipPath = bola(chegou ? rodape.getBoundingClientRect().top : altura);
       }
     };
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(desenhar); };
@@ -59,7 +74,7 @@ export default function BolaCobre({ children, className = '', ...resto }) {
     const olho = new ResizeObserver(pedir);
 
     const desligar = () => {
-      cancelAnimationFrame(quadro); quadro = 0;
+      cancelAnimationFrame(quadro); quadro = 0; p = null; aberta = false; antes = 0;
       olho.disconnect();
       removeEventListener('scroll', pedir); removeEventListener('resize', pedir);
       el.removeEventListener('focusin', focou); rodape?.removeEventListener('focusin', focou);
@@ -78,7 +93,7 @@ export default function BolaCobre({ children, className = '', ...resto }) {
       addEventListener('resize', pedir);
       el.addEventListener('focusin', focou); rodape?.addEventListener('focusin', focou);
       olho.observe(document.body);
-      desenhar();
+      pedir();
     };
     ligar();
     reduzido.addEventListener('change', ligar);
