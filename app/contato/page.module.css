@@ -1,6 +1,6 @@
 /* Uma grade só: título, textos, campos e botão começam e terminam nas mesmas linhas (var(--gutter)) */
 .page {
-  padding: calc(72px + var(--section-y)) 0 var(--section-y);
+  padding: var(--section-y) 0;
 }
 
 .grid {
@@ -42,12 +42,10 @@
   list-style: none;
   padding: 0;
   margin: 0;
+  font-size: 1rem;
 }
 
 @media (min-width: 992px) {
-  .page {
-    padding-top: calc(80px + var(--section-y));
-  }
   .grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
@@ -81,7 +79,7 @@
 }
 
 .field label {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--color-ink);
 }
@@ -129,7 +127,7 @@
 }
 
 .formError {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-error);
 }
 
@@ -166,7 +164,7 @@
 
 .infoLabel {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
