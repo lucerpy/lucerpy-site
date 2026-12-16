@@ -6,6 +6,9 @@ import Link from 'next/link';
 import FilterBar from '@/components/FilterBar/FilterBar';
 import styles from './page.module.css';
 
+// foto em pé: o computador fica abaixo do meio
+const POSICAO = { '/blog/shopify-checklist-nao-vende.jpg': 'center 70%' };
+
 function toTitleCase(tag) {
   // siglas (SEO, IA) ficam em maiúsculas
   if (tag.length <= 3) return tag.toUpperCase();
@@ -36,7 +39,7 @@ export default function BlogPostsSection({ posts }) {
             <Link href={`/blog/${post.slug}`} className={styles.post}>
               {post.image && (
                 <div className={styles.cover}>
-                  <Image src={post.image} alt="" fill sizes={i === 0 ? '(max-width: 991px) 100vw, 60vw' : '(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw'} priority={i === 0} />
+                  <Image src={post.image} alt="" fill sizes={i === 0 ? '(max-width: 991px) 100vw, 60vw' : '(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw'} priority={i === 0} style={{ objectPosition: POSICAO[post.image] || (post.image.startsWith('/cases/') ? 'top' : 'center') }} />
                 </div>
               )}
               <div>

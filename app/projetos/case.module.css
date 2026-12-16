@@ -328,3 +328,13 @@
 .itemInfo p {
   font-size: clamp(1.25rem, 1.1vw, 2rem);
 }
+
+/* leitura: título sem palavra sozinha, texto até 75 caracteres por linha */
+.caseArticle :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.caseArticle p {
+  max-width: 30em;
+  text-wrap: pretty;
+}

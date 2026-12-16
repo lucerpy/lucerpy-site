@@ -136,9 +136,10 @@ export default async function Post({ params }) {
             <Image 
               src={postData.image} 
               alt={postData.title} 
-              fill 
-              priority 
-              sizes="100vw" 
+              width={1200}
+              height={800}
+              priority
+              sizes="(max-width: 991px) 100vw, 960px"
               className={styles.coverImg}
             />
           </div>

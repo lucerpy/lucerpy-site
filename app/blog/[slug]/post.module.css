@@ -20,17 +20,17 @@
   margin-bottom: 48px;
 }
 
+/* a foto inteira, na proporção dela: nada esticado nem cortado */
 .cover {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
+  display: flex;
 }
 
 .coverImg {
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 960px);
+  max-height: 70svh;
+  border-radius: var(--radius-lg);
 }
 
 .meta {
@@ -57,23 +57,17 @@
 
 .title {
   margin-bottom: 24px;
-  max-width: 20ch;
-  font-size: clamp(2.5rem, 6vw, 7rem);
+  max-width: 24ch;
+  font-size: var(--text-title);
   line-height: 1.02;
   letter-spacing: -0.02em;
-}
-
-@media (min-width: 768px) {
-  .cover {
-    aspect-ratio: 21 / 9;
-  }
 }
 
 .description {
   font-size: 1.25rem;
   color: var(--color-text-muted);
   margin-bottom: 32px;
-  max-width: 700px;
+  max-width: 32em;
 }
 
 .meta {
@@ -149,7 +143,7 @@
 }
 
 .content {
-  max-width: 68ch;
+  max-width: 30em; /* cerca de 70 caracteres por linha */
   font-size: 1.25rem;
   color: var(--color-text);
   line-height: 1.8;
@@ -232,4 +226,13 @@
   height: auto;
   border-radius: var(--radius-lg);
   margin: 32px 0;
+}
+
+.article :is(h1, h2, h3),
+.moreItem {
+  text-wrap: balance;
+}
+
+.content :is(p, li) {
+  text-wrap: pretty;
 }
