@@ -1,0 +1,113 @@
+.section {
+  padding-block: var(--section-y);
+}
+
+.title {
+  margin-bottom: 24px;
+  font-size: var(--text-title);
+  line-height: 1;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  border-top: 1px solid var(--color-border);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'ball name' 'desc desc' 'shot shot';
+  align-items: center;
+  gap: 16px;
+  padding: 32px var(--gutter);
+  color: var(--color-ink);
+}
+
+/* o lima que enche a linha, saindo da bola */
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-primary);
+  clip-path: circle(0 at calc(var(--gutter) + 10px) 50%);
+}
+
+.ball {
+  grid-area: ball;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.name {
+  grid-area: name;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.desc {
+  grid-area: desc;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.shot {
+  grid-area: shot;
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.shot img {
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (min-width: 992px) {
+  .row {
+    grid-template-columns: 20px minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+    grid-template-areas: 'ball name desc shot';
+    gap: 32px;
+    padding-block: 20px;
+  }
+}
+
+.row:focus-visible::before {
+  clip-path: circle(150% at calc(var(--gutter) + 10px) 50%);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .row:hover::before {
+    clip-path: circle(150% at calc(var(--gutter) + 10px) 50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row::before {
+    transition: clip-path 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+}

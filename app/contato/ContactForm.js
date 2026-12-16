@@ -54,42 +54,45 @@ export default function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <p className={styles.sentence}>
-        <label htmlFor="name">Oi, eu sou</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          placeholder="seu nome"
-          value={form.name}
+      <div className={styles.pair}>
+        <div className={styles.field}>
+          <label htmlFor="name">Nome</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="seu nome"
+            value={form.name}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="email">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="seu@email.com"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="message">Mensagem</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="conte um pouco sobre o seu projeto"
+          value={form.message}
           onChange={handleChange}
           required
         />
-        <span aria-hidden="true" className={styles.comma}>,</span>
-        <label htmlFor="email">meu e-mail é</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder="seu@email.com"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
-        <label htmlFor="message">e preciso de</label>
-      </p>
-      <textarea
-        id="message"
-        name="message"
-        rows={4}
-        placeholder="conte um pouco sobre o seu projeto"
-        value={form.message}
-        onChange={handleChange}
-        required
-        className={styles.sentenceArea}
-      />
+      </div>
 
       <input
         type="text"
@@ -102,7 +105,7 @@ export default function ContactForm() {
         style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
       />
 
-      <Button type="submit" variant="primary" disabled={status === 'sending'}>
+      <Button type="submit" variant="primary" className={styles.send} disabled={status === 'sending'}>
         {status === 'sending' ? 'Enviando...' : 'Enviar mensagem'}
       </Button>
 

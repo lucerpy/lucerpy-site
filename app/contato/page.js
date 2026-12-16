@@ -1,5 +1,4 @@
 import styles from './page.module.css';
-import base from '../internas.module.css';
 import ContactForm from './ContactForm';
 import { Mail, MessageCircle, AtSign, MapPin, Clock } from 'lucide-react';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -27,45 +26,39 @@ const info = [
 
 export default function Contato() {
   return (
-    <>
-      <section className={styles.opening}>
-        <div className="container">
+    <section className={styles.page}>
+      <div className={`container ${styles.grid}`}>
+        <div className={styles.head}>
           <h1 className={styles.question}>Qual é o seu projeto?</h1>
           <p className={styles.lead}>Conta pra gente o que você precisa. A primeira conversa é por nossa conta, sem compromisso.</p>
         </div>
-      </section>
 
-      <section className={styles.formSection}>
-        <div className="container">
+        <div className={styles.formSide}>
           <ContactForm />
         </div>
-      </section>
 
-      <section className={base.section}>
-        <div className="container">
-          <ul className={styles.contactInfo}>
-            {info.map(({ label, Icon, text, href, external }) => (
-              <li key={label} className={styles.infoItem}>
-                <span className={styles.infoIcon}><Icon size={20} aria-hidden="true" /></span>
-                <div>
-                  <span className={styles.infoLabel}>{label}</span>
-                  {href ? (
-                    <a
-                      href={href}
-                      className={styles.infoLink}
-                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      {text}
-                    </a>
-                  ) : (
-                    <p>{text}</p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+        <ul className={styles.contactInfo}>
+          {info.map(({ label, Icon, text, href, external }) => (
+            <li key={label} className={styles.infoItem}>
+              <Icon size={20} aria-hidden="true" className={styles.infoIcon} />
+              <div>
+                <span className={styles.infoLabel}>{label}</span>
+                {href ? (
+                  <a
+                    href={href}
+                    className={styles.infoLink}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {text}
+                  </a>
+                ) : (
+                  <p>{text}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
