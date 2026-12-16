@@ -1,4 +1,4 @@
-/* Botão pílula: UM componente para o site todo. Altura 48, respiro lateral 28. */
+/* Botão pílula: UM componente para o site todo. Altura --btn-h (56), respiro lateral 28. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -8,7 +8,7 @@
   padding: 0 var(--btn-pad);
   border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--control-text);
   line-height: 1;
   font-family: var(--font-outfit, var(--font-body, sans-serif));
   text-decoration: none;

@@ -4,8 +4,7 @@ import NewsletterForm from '@/app/blog/NewsletterForm';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './Rodape.module.css';
 
-// Rodapé = o chão do estúdio: uma linha só (links, contato, e-mail) e a palavra Lucerpy.
-// enorme, cortada pela borda de baixo. Sem faixa cinza.
+// Rodapé curto, em grafite: logo pequena, navegação, contato e novidades em colunas.
 const PAGINAS = [
   { label: 'Home', href: '/' },
   { label: 'Serviços', href: '/servicos' },
@@ -24,6 +23,10 @@ export default function Rodape() {
   return (
     <footer className={styles.rodape} aria-label="Lucerpy">
       <div className={`container ${styles.linha}`}>
+        <Link href="/" scroll={false} className={styles.marca}>
+          <Image src="/logo/lucerpy-wordmark-white-lime-dot-transparent.webp" alt="Lucerpy" width={179} height={52} />
+        </Link>
+
         <nav aria-label="Rodapé" className={styles.bloco}>
           <ul className={styles.lista}>
             {PAGINAS.map((l) => (
@@ -59,16 +62,6 @@ export default function Rodape() {
         <Link href="/privacidade" scroll={false} className={styles.legal}>Política de Privacidade</Link>
       </p>
 
-      <div className={`container ${styles.chao}`} aria-hidden="true">
-        <Image
-          src="/logo/palavra-palavra.webp"
-          alt=""
-          width={2096}
-          height={485}
-          sizes="100vw"
-          className={styles.palavra}
-        />
-      </div>
     </footer>
   );
 }

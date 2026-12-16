@@ -1,0 +1,80 @@
+/* Home em rolagem normal. Nenhuma seção tem altura de janela: a altura vem do conteúdo.
+   Vãos: no máximo 160px no computador e 96px no celular. */
+
+/* ---------- 1. abertura ---------- */
+.abertura { padding: clamp(24px, 2.6vw, 48px) 0 var(--section-y); }
+.nome { color: var(--color-ink); }
+
+.venda {
+  display: grid;
+  gap: 24px var(--col-gap);
+  justify-items: start;
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+@media (min-width: 900px) {
+  .venda { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
+.titulo {
+  font-size: clamp(1.75rem, 2.9vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.apoio { margin-top: 8px; font-size: clamp(1rem, 1.3vw, 1.375rem); color: var(--color-text-muted); }
+
+.faixa {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: clamp(24px, 2.6vw, 40px);
+  list-style: none;
+}
+.quadro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 240px;
+  padding: 16px 0 0 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--cliente);
+}
+/* grafite ou branco conforme o fundo: o laranja e o turquesa pedem texto escuro */
+.quadroNome { font-family: var(--font-heading); font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+.quadroTela {
+  position: relative;
+  flex: 1;
+  border-radius: 8px 0 0 0;
+  overflow: hidden;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
+}
+.quadroTela img { object-fit: cover; object-position: top left; }
+
+@media (min-width: 900px) {
+  .faixa { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  /* o resto da primeira janela */
+  .quadro { height: clamp(300px, 34vw, 560px); padding: 24px 0 0 24px; gap: 20px; }
+}
+
+/* ---------- 2. a frase e quem faz ---------- */
+.quem { padding: var(--section-y) 0; background: var(--color-bg-light); }
+.quemGrade { display: grid; gap: 40px; align-items: center; }
+.quemTexto { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.frase {
+  font-size: clamp(2.25rem, 4.6vw, 6rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.quemApoio { max-width: 34em; font-size: 1.125rem; color: var(--color-text-muted); }
+.pessoas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+.foto { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--color-primary); }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.pessoas h3 { margin-top: 12px; font-size: 1.25rem; }
+.pessoas p { font-size: 0.9375rem; color: var(--color-text-muted); }
+
+@media (min-width: 900px) {
+  .quemGrade { grid-template-columns: 1fr 1fr; gap: 80px; }
+}

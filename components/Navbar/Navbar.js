@@ -1,41 +1,56 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import Button from '../Button/Button';
 import Logo from '../Logo/Logo';
+import { CLIENTES } from '../Home/mosaico-data';
+import { SERVICOS } from '../Home/servicos-data';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './Navbar.module.css';
 
-// Cabeçalho mínimo: logo + Fale conosco + Menu. O menu abre em tela cheia.
-const LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/servicos', label: 'Serviços' },
-  { href: '/projetos', label: 'Projetos' },
+// Cabeçalho do site: no computador os links ficam à vista, e Serviços e Projetos abrem um painel
+// largo com os itens reais e a captura do item sob o mouse ou o foco. No celular, menu de tela inteira.
+const PAINEIS = [
+  {
+    id: 'servicos', label: 'Serviços', href: '/servicos', todos: 'Ver todos os serviços',
+    itens: SERVICOS.map((s) => ({ nome: s.nome, sub: s.linha, href: '/servicos', imagem: s.imagem })),
+  },
+  {
+    id: 'projetos', label: 'Projetos', href: '/projetos', todos: 'Ver todos os projetos',
+    itens: CLIENTES.map((c) => ({ nome: c.nome, sub: c.tipo, href: c.href, imagem: c.tela })),
+  },
+];
+const SIMPLES = [
   { href: '/quem-somos', label: 'Quem somos' },
   { href: '/blog', label: 'Blog' },
-  { href: '/contato', label: 'Contato' },
-  { href: '/servicos#perguntas', label: 'Perguntas' },
+];
+const CONTATOS = [
+  { label: 'lucerpy@lucerpy.com.br', href: 'mailto:lucerpy@lucerpy.com.br' },
+  { label: '+55 19 93629-6268', href: buildWhatsAppUrl() },
+  { label: '@lucerpy.agencia', href: 'https://www.instagram.com/lucerpy.agencia/' },
 ];
 
-// Escolha "Ver sem animação": guardada no navegador; o evento avisa a Navbar e a Home
-function lerAnimacao() {
-  try { return localStorage.getItem('lucerpy-sem-animacao') === '1'; } catch { return false; }
-}
-function ouvirAnimacao(cb) {
-  window.addEventListener('lucerpy:animacao', cb);
-  return () => window.removeEventListener('lucerpy:animacao', cb);
-}
-
 export default function Navbar() {
-  const [aberto, setAberto] = useState(false);
+  const [painel, setPainel] = useState(null); // 'servicos' | 'projetos' | null
+  const [item, setItem] = useState(0);
+  const [aberto, setAberto] = useState(false); // menu do celular
   const [rolou, setRolou] = useState(false);
-  const semAnimacao = useSyncExternalStore(ouvirAnimacao, lerAnimacao, () => false);
   const pathname = usePathname();
+  const [rota, setRota] = useState(pathname);
+  const ponteiro = useRef('');
   const botao = useRef(null);
-  const painel = useRef(null);
+  const menu = useRef(null);
 
-  // Transparente sobre a cena; ganha fundo só depois de rolar
+  // Trocou de página: fecha tudo
+  if (rota !== pathname) {
+    setRota(pathname);
+    setPainel(null);
+    setAberto(false);
+  }
+
   useEffect(() => {
     const onScroll = () => setRolou(window.scrollY > 24);
     onScroll();
@@ -43,35 +58,73 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const alternarAnimacao = () => {
-    const proximo = !semAnimacao;
-    try { localStorage.setItem('lucerpy-sem-animacao', proximo ? '1' : '0'); } catch {}
-    window.dispatchEvent(new Event('lucerpy:animacao'));
-    setAberto(false);
-  };
-
-  // Menu aberto (sem blur no cabeçalho: ele prenderia o painel fixo):  trava a rolagem, Esc fecha, foco vai ao primeiro link e volta ao botão
+  // Esc fecha e devolve o foco a quem abriu; o menu do celular trava a rolagem
   useEffect(() => {
-    if (!aberto) return;
+    if (!aberto && !painel) return;
     const anterior = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    painel.current?.querySelector('a')?.focus();
+    if (aberto) {
+      document.body.style.overflow = 'hidden';
+      menu.current?.querySelector('a')?.focus();
+    }
     const onKey = (e) => {
-      if (e.key === 'Escape') { setAberto(false); botao.current?.focus(); }
+      if (e.key !== 'Escape') return;
+      if (aberto) botao.current?.focus();
+      else document.getElementById(`abre-${painel}`)?.focus();
+      setAberto(false);
+      setPainel(null);
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = anterior;
       window.removeEventListener('keydown', onKey);
     };
-  }, [aberto]);
+  }, [aberto, painel]);
+
+  const abrir = (id) => {
+    if (id !== painel) setItem(0);
+    setPainel(id);
+  };
+  const atual = PAINEIS.find((p) => p.id === painel);
 
   return (
-    <header className={`${styles.header} ${rolou && !aberto ? styles.solid : ''}`} style={{ viewTransitionName: 'site-header' }}>
+    <header
+      className={`${styles.header} ${rolou ? styles.encolhido : ''}`}
+      style={{ viewTransitionName: 'site-header' }}
+      onMouseLeave={() => setPainel(null)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPainel(null); }}
+    >
       <div className={`container ${styles.barra}`}>
         <div className={styles.brand}>
           <Logo />
         </div>
+
+        <nav className={styles.links} aria-label="Principal">
+          {PAINEIS.map((p) => (
+            <button
+              key={p.id}
+              id={`abre-${p.id}`}
+              type="button"
+              className={styles.link}
+              aria-expanded={painel === p.id}
+              aria-controls="painel-cabecalho"
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') abrir(p.id); }}
+              onPointerDown={(e) => { ponteiro.current = e.pointerType; }}
+              onClick={(e) => {
+                // mouse já abriu ao passar: o clique mantém. Toque e teclado abrem e fecham.
+                if (painel === p.id && (e.detail === 0 || ponteiro.current !== 'mouse')) setPainel(null);
+                else abrir(p.id);
+              }}
+            >
+              {p.label}
+              <span className={styles.seta} aria-hidden="true" />
+            </button>
+          ))}
+          {SIMPLES.map((l) => (
+            <Link key={l.href} href={l.href} className={styles.link} onPointerEnter={() => setPainel(null)} onFocus={() => setPainel(null)}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className={styles.acoes}>
           <Button href="/contato" variant="primary" className={styles.contato}>Fale conosco</Button>
@@ -89,18 +142,56 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div id="menu-cheio" ref={painel} className={`${styles.painel} ${aberto ? styles.painelAberto : ''}`} inert={!aberto}>
-        <nav className={`container ${styles.lista}`} aria-label="Principal">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} scroll={false} className={styles.item} onClick={() => setAberto(false)}>
-              {l.label}
-            </Link>
+      <div id="painel-cabecalho" className={styles.largo} hidden={!atual}>
+        {atual && (
+          <div className={`container ${styles.largoGrade}`}>
+            <div>
+              <ul className={`${styles.itens} ${atual.itens.length > 4 ? styles.duas : ''}`}>
+                {atual.itens.map((x, i) => (
+                  <li key={x.nome}>
+                    <Link
+                      href={x.href}
+                      className={styles.item}
+                      data-ativo={i === item || undefined}
+                      onMouseEnter={() => setItem(i)}
+                      onFocus={() => setItem(i)}
+                      onClick={() => setPainel(null)}
+                    >
+                      <strong>{x.nome}</strong>
+                      <span>{x.sub}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Button href={atual.href} variant="link">{atual.todos}</Button>
+            </div>
+            <div className={styles.captura} aria-hidden="true">
+              <Image src={atual.itens[item].imagem} alt="" fill sizes="44vw" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div id="menu-cheio" ref={menu} className={`${styles.painel} ${aberto ? styles.painelAberto : ''}`} inert={!aberto}>
+        <nav className={`container ${styles.lista}`} aria-label="Menu">
+          {PAINEIS.map((p) => (
+            <div key={p.id}>
+              <Link href={p.href} className={styles.grande} onClick={() => setAberto(false)}>{p.label}</Link>
+              <ul className={styles.sub}>
+                {p.itens.slice(0, 3).map((x) => (
+                  <li key={x.nome}><Link href={x.href} onClick={() => setAberto(false)}>{x.nome}</Link></li>
+                ))}
+              </ul>
+            </div>
           ))}
-          {pathname === '/' && (
-            <button type="button" className={styles.opcao} onClick={alternarAnimacao} aria-pressed={semAnimacao}>
-              {semAnimacao ? 'Ver com animação' : 'Ver sem animação'}
-            </button>
-          )}
+          {[...SIMPLES, { href: '/contato', label: 'Contato' }, { href: '/servicos#perguntas', label: 'Perguntas' }].map((l) => (
+            <Link key={l.href} href={l.href} className={styles.grande} onClick={() => setAberto(false)}>{l.label}</Link>
+          ))}
+          <ul className={styles.sub}>
+            {CONTATOS.map((c) => (
+              <li key={c.label}><a href={c.href}>{c.label}</a></li>
+            ))}
+          </ul>
         </nav>
       </div>
     </header>

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@source "../components/originkit";
 
 @import "./originkit-section-themes.css";
 @import "./originkit-section-theme.css";
@@ -56,8 +55,20 @@
   --color-error: #B23434;  /* só mensagem de erro de formulário */
 
   /* Botões: sempre pílula, um componente só */
-  --btn-h: 48px;
+  /* Proporção: campo e botão da mesma linha têm a mesma altura e o mesmo tamanho de texto */
+  --control-h: 56px;
+  --control-text: 1.0625rem;
+  --btn-h: var(--control-h);
+  --field-h: var(--control-h);
+  --field-textarea-h: 160px;
   --btn-pad: 28px;
+
+  /* Grade única: .container (margem --gutter). Colunas separadas por --col-gap;
+     entre seções de mesmo fundo o vão é 2 x --section-y (até 144px no computador, 80px no celular). */
+  --col-gap: clamp(20px, 3vw, 48px);
+  --section-y: clamp(40px, 5vw, 72px);
+  --text-title: clamp(2.25rem, 4vw, 4.5rem);   /* título de seção/página, contido */
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.375rem);
 
   /* UMA margem lateral para o site todo (cabeçalho, rodapé, hero, seções, faixa final):
      cresce com a tela, 24px a 390 até 200px a 3440 */
@@ -354,6 +365,3 @@ main:focus {
   outline: none;
 }
 
-/* Na abertura da Home o botão de WhatsApp não cobre a palavra nem a bola: some e aparece depois */
-a[aria-label="Falar no WhatsApp"] { transition: opacity 0.3s ease; }
-html[data-abertura='true'] a[aria-label="Falar no WhatsApp"] { opacity: 0; pointer-events: none; }

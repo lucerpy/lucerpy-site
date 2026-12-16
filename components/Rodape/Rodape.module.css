@@ -1,107 +1,50 @@
+/* Rodapé curto, em grafite, na mesma grade do site; encosta no bloco de cima (sem vão nem borda) */
 .rodape {
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  background: var(--color-bg);
-  padding-top: 72px;
+  background: var(--color-ink);
+  color: #FFFFFF;
+  padding: 48px 0 104px; /* embaixo: o botão do WhatsApp não cobre o texto */
 }
 
-/* uma linha só: links | contato | e-mail */
-.linha {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: 1fr;
-}
+.linha { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
 
-@media (min-width: 900px) {
-  .linha {
-    grid-template-columns: auto auto minmax(300px, 440px);
-    justify-content: space-between;
-    gap: 48px;
-    align-items: start;
-  }
-}
+@media (min-width: 640px) { .linha { grid-template-columns: 1fr 1fr; gap: 32px var(--col-gap); } }
+@media (min-width: 1100px) { .linha { grid-template-columns: 1fr 1fr 1.4fr minmax(360px, 2fr); } }
 
-.lista {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
+/* alinha a letra L (não a caixa da imagem) com a margem */
+.marca { justify-self: start; margin-left: -14px; margin-top: -8px; }
 
-.contato {
-  flex-direction: column;
-  gap: 0;
-}
-
-.legal {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
+.lista { list-style: none; }
 .link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--color-ink);
-  font-size: 1rem;
+  min-height: 40px;
+  color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 5px;
   text-decoration-thickness: 2px;
-  transition: text-decoration-color 0.2s ease;
 }
+.link:hover { text-decoration-color: var(--color-primary); }
 
-.link:hover {
-  text-decoration-color: var(--color-ink);
-}
+.titulo { margin-bottom: 12px; font-family: var(--font-heading); font-weight: 700; }
 
-.titulo {
-  margin-bottom: 8px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  color: var(--color-ink);
-}
-
-/* campo e botão do formulário existente, em pílula, lado a lado quando couber */
-.news form {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
-  max-width: 440px;
-}
+/* campo e botão com a mesma altura e o mesmo tamanho de texto */
+.news form { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; }
+.news p { color: #FFFFFF; }
 .news input[type='email'] {
   flex: 1 1 200px;
   min-width: 0;
-  height: var(--btn-h);
+  height: var(--field-h);
   padding: 0 24px;
-  background: var(--color-bg);
-  color: var(--color-ink);
-  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--radius-pill);
   font: inherit;
+  font-size: var(--control-text);
 }
-.news input[type='email']::placeholder {
-  color: var(--color-text-muted);
-}
+.news input[type='email']::placeholder { color: rgba(255, 255, 255, 0.72); }
+.rodape :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; box-shadow: none; }
 
-.copy {
-  margin-top: 48px;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-/* O chão: a palavra inteira, de margem a margem (cortada, o y virava v) */
-.chao {
-  margin-top: 24px;
-  /* espaço do botão do WhatsApp: ele não cobre a palavra */
-  padding-bottom: 88px;
-}
-
-.palavra {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.copy { margin-top: 32px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); }
+.legal { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
