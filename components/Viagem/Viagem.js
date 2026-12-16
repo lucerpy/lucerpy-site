@@ -50,10 +50,13 @@ export default function Viagem({ children, cenas }) {
 
   // 3D só no modo viagem, com WebGL, depois que o título pintou
   useEffect(() => {
-    if (modo !== 'viagem' || !temWebGL()) { setTresD(false); return; }
+    if (modo !== 'viagem' || !temWebGL()) return;
     const ligar = () => setTresD(true);
     const id = window.requestIdleCallback ? requestIdleCallback(ligar, { timeout: 800 }) : setTimeout(ligar, 300);
-    return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id));
+    return () => {
+      if (window.cancelIdleCallback) cancelIdleCallback(id); else clearTimeout(id);
+      setTresD(false);
+    };
   }, [modo]);
 
   // Escolhe o modo: movimento reduzido, conexão lenta ou escolha da pessoa => faixas

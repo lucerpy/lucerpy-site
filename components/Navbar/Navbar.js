@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Button from '../Button/Button';
@@ -18,10 +18,19 @@ const LINKS = [
   { href: '/servicos#perguntas', label: 'Perguntas' },
 ];
 
+// Escolha "Ver sem animação": guardada no navegador; o evento avisa a Navbar e a Home
+function lerAnimacao() {
+  try { return localStorage.getItem('lucerpy-sem-animacao') === '1'; } catch { return false; }
+}
+function ouvirAnimacao(cb) {
+  window.addEventListener('lucerpy:animacao', cb);
+  return () => window.removeEventListener('lucerpy:animacao', cb);
+}
+
 export default function Navbar() {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
-  const [semAnimacao, setSemAnimacao] = useState(false);
+  const semAnimacao = useSyncExternalStore(ouvirAnimacao, lerAnimacao, () => false);
   const pathname = usePathname();
   const botao = useRef(null);
   const painel = useRef(null);
@@ -34,14 +43,9 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    try { setSemAnimacao(localStorage.getItem('lucerpy-sem-animacao') === '1'); } catch {}
-  }, []);
-
   const alternarAnimacao = () => {
     const proximo = !semAnimacao;
     try { localStorage.setItem('lucerpy-sem-animacao', proximo ? '1' : '0'); } catch {}
-    setSemAnimacao(proximo);
     window.dispatchEvent(new Event('lucerpy:animacao'));
     setAberto(false);
   };
