@@ -18,6 +18,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { fitLoopTol } from "./fitCurve";
+import { createScenes35, INICIO_CENA3 } from "./scenes35";
 
 const BG = 0xffffff; // igual ao fundo da página
 const LIME = 0xccec7b, GRAFITE = 0x0e1015;
@@ -123,6 +124,7 @@ export default function LogoScene() {
 
     let alive = true, raf = 0, visible = true, ready = false;
     const world = {};
+    let s35 = null, c35 = 0; // cenas 3+: só existem quando a página tem mais de duas cenas
     const ball = { p: new Vector3(), v: new Vector3(), r: 0.5 };
     const ptr = { x: 0, y: 0, ndc: new Vector2(), at: -1e9, has: false, tap: false };
     let t0 = performance.now(), last = t0, scroll = 0, lastDraw = 0, lastKick = 0;
@@ -316,6 +318,12 @@ export default function LogoScene() {
       const t = (now - t0) / 1000;
       scroll += ((still ? 0 : readCena()) - scroll) * (1 - Math.exp(-dt * 8));
       const r = ball.r;
+      if (!still && root) {
+        const raw = rawCena();
+        if (!s35 && ready && raw > 0.6 && root.querySelector("[data-itens]")) s35 = createScenes35({ renderer, host, root, small });
+        if (s35 && raw >= INICIO_CENA3) { c35 = c35 >= INICIO_CENA3 ? c35 + (raw - c35) * (1 - Math.exp(-dt * 10)) : raw; s35.render(c35, dt); return; } // troca seca
+        c35 = raw;
+      }
       if (world.LB && (++frameN & 7) === 0) { const R = areaRect(), k = R ? `${R.x|0},${R.y|0},${R.w|0},${R.h|0}` : ""; if (k !== lastRect) fit(); }
       { const k = 1 - clamp(scroll / 0.3); if (Math.abs(k - voK) > 0.002) { voK = k; camera.setViewOffset(host.clientWidth, host.clientHeight, vo.x * k, vo.y * k, host.clientWidth, host.clientHeight); camera.updateProjectionMatrix(); } }
 
@@ -408,7 +416,7 @@ export default function LogoScene() {
         camPos.lerp(B.set(h.c.x, portrait ? 1.6 : 2.6, -2.5), c3);
         camLook.lerp(A.set(h.c.x, sc.sh * 0.55, sc.sz), c3);
         fov = baseFov + (portrait ? 21 : 18) * c3;
-        sc.mesh.visible = sc.ok && rawCena() > 1.35; // só entra depois que a frase da cena 2 sai
+        sc.mesh.visible = sc.ok && !s35 && rawCena() > 1.35; // só entra depois que a frase da cena 2 sai
       } else if (world.scr) world.scr.mesh.visible = false;
       if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
       if (!still) { camPos.x += ptr.x * -0.4; camPos.y += ptr.y * 0.25; }
@@ -445,7 +453,7 @@ export default function LogoScene() {
     });
 
     return () => {
-      alive = false; cancelAnimationFrame(raf);
+      alive = false; cancelAnimationFrame(raf); s35?.dispose();
       io.disconnect(); ro.disconnect();
       removeEventListener("pointermove", onPtr); removeEventListener("pointerdown", onPtr);
       document.removeEventListener("visibilitychange", start);
