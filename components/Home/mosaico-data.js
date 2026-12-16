@@ -19,3 +19,10 @@ export const CLIENTES = [
   cliente('weaver', 'Weaver', 'E-commerce', '/cases/weaver/tela1.jpg', GRAFITE, '#EE5A16'),
   cliente('guialms', 'GuiaLMS', 'Institucional, conteúdo', '/cases/guialms/guialms-home.jpg', BRANCO, '#4A45C4'),
 ];
+
+// Seção Projetos da Home: os que não estão na abertura. Inventário é estudo autoral, sem cliente.
+export const MOSAICO = [
+  ...CLIENTES.slice(4),
+  cliente('eduardo-serpa', 'Eduardo Serpa', 'Landing page, portfólio', '/cases/eduardo-serpa/hero.jpeg', GRAFITE, '#E8A659'),
+  cliente('inventario-ti', 'Inventário de TI', 'Estudo, sem cliente', '/cases/inventario/tela1.jpg', BRANCO, '#3A4155'),
+];

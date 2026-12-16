@@ -1,80 +1,82 @@
 .section {
-  padding-block: var(--section-y);
+  padding-top: var(--section-y);
+}
+
+.head {
+  margin-bottom: 24px;
 }
 
 .title {
-  margin-bottom: 24px;
   font-size: var(--text-title);
   line-height: 1;
 }
 
-.list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 0 0 var(--gutter);
+  overflow: hidden;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
-.item {
-  border-top: 1px solid var(--color-border);
+.block:nth-of-type(2) {
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 
-.item:last-child {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.row {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: 'ball name' 'desc desc' 'shot shot';
-  align-items: center;
-  gap: 16px;
-  padding: 32px var(--gutter);
+.block:nth-of-type(3) {
+  background: var(--color-bg-lighter);
   color: var(--color-ink);
 }
 
-/* o lima que enche a linha, saindo da bola */
-.row::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-primary);
-  clip-path: circle(0 at calc(var(--gutter) + 10px) 50%);
+.block:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
 }
 
-.ball {
-  grid-area: ball;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--color-primary);
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: var(--gutter);
 }
 
 .name {
-  grid-area: name;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(1.75rem, 3.4vw, 4.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4.6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.desc {
-  grid-area: desc;
+.line {
   font-size: var(--text-lead);
-  line-height: 1.5;
+  font-weight: 600;
 }
 
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--control-text);
+  line-height: 1.4;
+}
+
+.list li {
+  padding-block: 8px;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+/* a captura sai pela direita e por baixo */
 .shot {
-  grid-area: shot;
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9;
+  height: 260px;
+  border-radius: var(--radius-lg) 0 0 0;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(22, 24, 31, 0.3);
 }
 
 .shot img {
@@ -83,31 +85,30 @@
 }
 
 @media (min-width: 992px) {
-  .row {
-    grid-template-columns: 20px minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
-    grid-template-areas: 'ball name desc shot';
-    gap: 32px;
-    padding-block: 20px;
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--col-gap);
+    min-height: clamp(380px, 31vw, 560px);
+    padding-top: 0;
+  }
+
+  .text {
+    align-self: center;
+    padding: 32px 0;
+  }
+
+  .shot {
+    height: auto;
+    margin-top: 40px;
+    margin-right: -48px;
+    margin-bottom: -8px;
+    transition: transform 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
   }
 }
 
-.row:focus-visible::before {
-  clip-path: circle(150% at calc(var(--gutter) + 10px) 50%);
-}
-
-.row:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: -4px;
-}
-
-@media (hover: hover) {
-  .row:hover::before {
-    clip-path: circle(150% at calc(var(--gutter) + 10px) 50%);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .row::before {
-    transition: clip-path 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+@media (min-width: 992px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .block:hover .shot {
+    transform: translateY(-12px);
   }
 }
