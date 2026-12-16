@@ -1,5 +1,5 @@
 /* A altura vem do conteúdo. Título de margem a margem; embaixo, texto na margem esquerda e botão na direita. */
-.lima { padding-block: 80px; background: var(--color-primary); color: var(--color-ink); }
+.lima { padding-block: 80px; } /* cor e movimento: components/Bola/BolaCobre */
 .titulo {
   margin-left: -0.03em; /* compensa o recuo da letra gigante: o V começa na linha do texto */
   font-size: calc((100vw - 2 * var(--gutter)) / 8.1);

@@ -1,11 +1,11 @@
 import Button from '@/components/Button/Button';
+import BolaCobre from '@/components/Bola/BolaCobre';
 import styles from './Transicao.module.css';
 
-// Bloco 5 (Faísca): fim em lima. Parado, para o dono aprovar a composição; o movimento
-// (a bola cobrindo a tela) é o components/Bola/BolaCobre, que entra depois do "ok".
+// Bloco 5 (Faísca): a bola cresce com a rolagem, cobre a tela e vira este fim em lima.
 export default function Transicao() {
   return (
-    <section className={styles.lima} data-transicao>
+    <BolaCobre className={styles.lima} data-transicao>
       <div className="container">
         <h2 className={styles.titulo}>Vamos conversar?</h2>
         <div className={styles.linha}>
@@ -13,6 +13,6 @@ export default function Transicao() {
           <Button href="/contato" variant="dark">Falar com a Lucerpy</Button>
         </div>
       </div>
-    </section>
+    </BolaCobre>
   );
 }
