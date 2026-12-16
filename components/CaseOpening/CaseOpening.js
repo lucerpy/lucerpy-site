@@ -10,6 +10,19 @@ import styles from './CaseOpening.module.css';
 // cresce até a janela toda conforme a rolagem, quando o título já saiu.
 // Celular: nome em linhas (uma palavra por linha) e a captura de celular da loja.
 // Nunca texto nosso sobre texto do cliente.
+// uma captura {src,alt,width,height,crop?} ou várias empilhadas {stack:[{src,width,height}], alt, width}
+// crop = pixels da borda direita a cortar (tira branca da barra de rolagem)
+function Shots({ shot, className }) {
+  const list = shot.stack || [shot];
+  return (
+    <div className={className} style={shot.crop ? { width: `${(100 * shot.width) / (shot.width - shot.crop)}%` } : undefined}>
+      {list.map((s, i) => (
+        <Image key={s.src} src={s.src} alt={i === 0 ? shot.alt : ''} width={s.width} height={s.height} sizes="100vw" quality={75} fetchPriority={i === 0 ? 'high' : 'auto'} className={styles.shot} />
+      ))}
+    </div>
+  );
+}
+
 export default function CaseOpening({ title, desktop, mobile, backHref = '/projetos', backLabel = 'Voltar para projetos' }) {
   const root = useRef(null);
   const titleRef = useRef(null);
@@ -67,8 +80,8 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
         </div>
         <div className={styles.frame}>
           <div className={styles.scroller}>
-            <Image src={desktop.src} alt={desktop.alt} width={desktop.width} height={desktop.height} sizes="100vw" quality={75} fetchPriority="high" className={`${styles.shot} ${styles.onlyDesktop}`} />
-            <Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="100vw" quality={75} fetchPriority="high" className={`${styles.shot} ${styles.onlyMobile}`} />
+            <Shots shot={desktop} className={styles.onlyDesktop} />
+            <Shots shot={mobile} className={styles.onlyMobile} />
           </div>
         </div>
       </div>

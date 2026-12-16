@@ -1,6 +1,6 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
-import ScreenReveal from '@/components/ScreenReveal/ScreenReveal';
+import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 
@@ -34,37 +34,37 @@ const COMPARISONS = [
     slug: 'inicio',
     label: 'Página inicial',
     title: 'Menos ruído no topo, mais caminho para comprar',
-    text: 'O topo antigo empilhava barra de contatos, dois botões flutuantes, banners de benefício com ilustrações 3D e um aviso de cookies cobrindo a tela. No novo tema, uma faixa única resume a proposta (direto da fábrica, envio para todo o Brasil, atendimento pelo WhatsApp), a busca ganha destaque, o "Pedir orçamento" vai para o cabeçalho e os lançamentos aparecem logo abaixo do banner.',
+    text: "Uma faixa única resume a proposta e os lançamentos aparecem logo abaixo do banner.",
   },
   {
     slug: 'torneiras',
     label: 'Categoria',
     title: 'O texto de SEO continua lá, mas os produtos vêm primeiro',
-    text: 'A categoria de torneiras abria com um parágrafo enorme antes de qualquer produto. O texto foi mantido (é ele que ajuda a página a ranquear), mas agora fica recolhido em um "Ler mais". Do lado, uma lista de subcategorias (torneiras clínicas, com sensor, de pedal, deficiente físico) leva o cliente direto ao modelo que procura.',
+    text: "O texto de SEO ficou recolhido em “Ler mais” e as subcategorias levam ao modelo certo.",
   },
   {
     slug: 'produto',
     label: 'Página de produto',
     title: 'Página de produto pensada para quem compra e para quem cota',
-    text: 'Preço e parcelamento legíveis, seletor de quantidade, botão de compra em destaque e cálculo de frete na própria página. Para compras em volume, o atalho "Para grandes quantidades solicite o orçamento" continua à vista, e o selo da linha NBR 9050 reforça a conformidade técnica.',
+    text: "Preço, parcelamento, quantidade, compra em destaque e frete na própria página.",
   },
   {
     slug: 'buscar',
     label: 'Busca',
     title: 'Busca que separa o que se compra no site do que é sob cotação',
-    text: 'Parte do catálogo tem preço fechado e parte é vendida sob consulta. A nova busca deixa isso explícito: filtro por disponibilidade ("comprar no site" ou "sob cotação"), filtro por preço e cards com o botão certo para cada caso, "Adicionar" ou "Consultar".',
+    text: "Filtro por disponibilidade e por preço, com o botão certo para cada caso.",
   },
   {
     slug: 'obras',
     label: 'Obras finalizadas',
     title: 'Obras finalizadas com números que geram confiança',
-    text: 'A página de obras ganhou um hero com os números da empresa (obras entregues e peças fornecidas) e cards por segmento (escola, esporte e lazer, saúde) com contador de fotos. É a prova social que um comprador de obra procura antes de pedir orçamento.',
+    text: "Hero com os números da empresa e cards por segmento.",
   },
   {
     slug: '404',
     label: 'Página de erro',
     title: 'Até a página de erro foi redesenhada',
-    text: 'Um link quebrado não precisa ser o fim da visita. A página 404 agora tem título claro, mantém o cabeçalho com busca e menu, oferece o cadastro na newsletter e mostra o rodapé completo com categorias e contatos, para o visitante seguir navegando.',
+    text: "A página 404 mantém busca e menu e oferece newsletter e rodapé completo.",
   },
 ];
 
@@ -77,11 +77,15 @@ const MOBILE = [
 export default function LorenMetais() {
   return (
     <article className={styles.caseArticle}>
-      <header className={styles.hero}>
+      <CaseOpening
+        title="Loren Metais"
+        desktop={{ alt: 'Loren Metais: páginas da loja nova', width: 1440, stack: ['inicio', 'torneiras', 'produto', 'buscar', 'obras'].map((s) => ({ src: `${IMG}/depois-${s}.jpg`, width: 1440, height: 900 })) }}
+        mobile={{ alt: 'Loren Metais: páginas da loja nova no celular', width: 390, stack: ['inicio', 'torneiras', 'produto'].map((s) => ({ src: `${IMG}/depois-${s}-mobile.jpg`, width: 390, height: 844 })) }}
+      />
+
+      <section className={styles.intro}>
         <div className="container">
-          <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>E-commerce · Loja Integrada · Redesign</p>
-          <h1 className={styles.heroTitle}>Loren Metais</h1>
+          <p className={styles.meta}>E-commerce, Loja Integrada, redesign</p>
           <p className={styles.heroDescription}>
             A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído. Refizemos o tema por completo, do cabeçalho à página de erro, sem trocar de plataforma e sem mexer em nenhuma URL, preservando catálogo, pedidos e o histórico de SEO da loja.
           </p>
@@ -99,16 +103,14 @@ export default function LorenMetais() {
               <span>Mesma plataforma, tema novo</span>
             </div>
           </div>
-          <ScreenReveal src="/cases/loren-metais/antes-depois/depois-inicio.jpg" alt="Loren Metais - Página inicial depois do redesign" priority />
         </div>
-      </header>
+      </section>
 
       <section className={styles.gallerySection}>
         <div className="container">
           <div className={styles.galleryHeader}>
-            <h2>Antes e depois, página por página</h2>
-            <p>Redesenhar uma loja que já vende é diferente de começar do zero: cada mudança precisa melhorar a experiência sem atrapalhar quem já compra ali. Por isso o trabalho foi feito dentro da própria Loja Integrada, mantendo a operação no ar.</p>
-            <p className={styles.dragHint}>↔ Arraste a barra sobre cada imagem para comparar</p>
+            <h2>Antes e depois</h2>
+            <p className={styles.dragHint}>Arraste a bola lima para comparar</p>
           </div>
 
           <div className={styles.presentationGallery}>
@@ -136,7 +138,7 @@ export default function LorenMetais() {
         <div className="container">
           <div className={styles.galleryHeader}>
             <h2>No celular também</h2>
-            <p>Cada página foi redesenhada também para a tela pequena: menu compacto, busca sempre à mão e botões fáceis de tocar.</p>
+            <p>Cada página também foi redesenhada para a tela pequena.</p>
           </div>
           <div className={styles.mobileGrid}>
             {MOBILE.map((item) => (

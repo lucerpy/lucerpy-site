@@ -113,15 +113,13 @@
   .onlyMobile {
     display: none;
   }
-  /* corta a tira branca da barra de rolagem na borda direita da captura (12 px de 1440) */
   .onlyDesktop {
     display: block;
-    width: calc(100% * 1440 / 1428);
-    max-width: none;
   }
 }
 
 .shot {
+  display: block;
   width: 100%;
   height: auto;
 }
