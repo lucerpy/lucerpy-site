@@ -246,7 +246,12 @@
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
-  bottom: 6svh;
+  /* Retângulo da palavra no computador (a cena 3D mede este elemento): margem a margem,
+     de ~24px abaixo do apoio até ~24px acima do chão (mais alto com o aviso de cookies aberto). */
+  top: calc(112px + 10.5rem);
+  bottom: 48px;
+  display: flex;
+  align-items: flex-end;
 }
 
 .palavra img {
@@ -255,6 +260,8 @@
   height: auto;
   filter: drop-shadow(0 22px 16px rgba(22, 24, 31, 0.22));
 }
+
+:global(body:has(#stcm-banner)) .palavra { bottom: 96px; }
 
 .palavraLinhas { display: none; }
 
@@ -339,7 +346,7 @@
 
 /* Com a cena 3D ligada, ela é o fundo: some o pôster e o fundo das cenas */
 .viagem[data-3d='true'] .cena { background: transparent; }
-.viagem[data-3d='true'] .cena:not(.cenaHtml) .arte { display: none; }
+.viagem[data-3d='true'] .cena:not(.cenaHtml) .arte { visibility: hidden; pointer-events: none; } /* mantém o retângulo [data-area-palavra] que a cena 3D mede */
 
 /* ---------- cena 2: a frase, gigante, de margem a margem ---------- */
 .frase .protecao { display: none; }
