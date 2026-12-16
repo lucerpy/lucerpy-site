@@ -380,7 +380,7 @@
   justify-content: center;
 }
 
-/* a tela cresce com a rolagem até ocupar todo o espaço (--t vem da Viagem) */
+/* a tela cresce com a rolagem até ocupar a janela (a Viagem escreve o transform) */
 .objeto {
   position: relative;
   width: min(100cqw, 160cqh);
@@ -390,8 +390,23 @@
   background: var(--color-bg-lighter);
   box-shadow: 0 30px 50px -20px rgba(22, 24, 31, 0.35), 0 0 0 1px rgba(22, 24, 31, 0.08);
 }
-.viagem[data-modo='viagem'] .objeto { transform: scale(calc(0.62 + 0.38 * min(1, var(--t, 0) * 1.7))); }
 .objeto > img { object-fit: cover; object-position: top; }
+
+/* no auge, legenda, marcadores e WhatsApp saem de cena (--auge vem da Viagem) */
+.viagem[data-modo='viagem'] .legenda,
+.viagem[data-modo='viagem'] .marcadores { opacity: calc(1 - var(--auge, 0)); }
+:global(html) :global(a[aria-label='Falar no WhatsApp']) { opacity: calc(1 - var(--auge, 0)); }
+:global(html[data-auge]) .legenda,
+:global(html[data-auge]) .marcadores,
+:global(html[data-auge] a[aria-label='Falar no WhatsApp']) { visibility: hidden; }
+
+.doCelular { display: none; }
+@media (max-width: 767px) {
+  /* com captura de celular, o retângulo fica em pé e alto */
+  .objeto[data-celular] { width: min(100cqw, 50cqh); aspect-ratio: 1 / 2; }
+  .objeto[data-celular] > .doComputador { display: none; }
+  .objeto[data-celular] > .doCelular { display: block; }
+}
 
 /* Serviços: a tela com duas camadas atrás, que se abrem com a rolagem */
 .camadas {
@@ -411,6 +426,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px 32px;
+  /* o botão do WhatsApp mora no canto: a legenda não passa por baixo dele */
+  padding-right: max(0px, 104px - var(--gutter));
 }
 
 .itemMeta { font-size: 1rem; color: var(--color-text-muted); }
@@ -447,8 +464,9 @@
 :global(body:has(#stcm-banner)) .item { padding-bottom: 104px; }
 
 @media (max-width: 767px) {
-  .item { padding: 96px var(--gutter) 24px; gap: 16px; }
-  .finalTitulo { font-size: calc((100vw - 2 * var(--gutter)) / 4.4); }
+  .item { padding: 96px var(--gutter) 88px; gap: 16px; }
+  .legenda { padding-right: 0; }
+  .finalTitulo { font-size: calc((100vw - 2 * var(--gutter)) / 5.1); }
   .itemLinha { font-size: 1rem; }
   :global(body:has(#stcm-banner)) .item { padding-bottom: 188px; }
 }

@@ -76,16 +76,39 @@ export default function Viagem({ children, cenas }) {
   useEffect(() => {
     const el = raiz.current;
     if (!el) return;
-    // Dentro de Projetos e Serviços, um item por vez; --t (0 a 1) é o andamento do item
-    const itens = (c) => el.querySelectorAll('[data-itens]').forEach((caixa) => {
-      const n = caixa.children.length;
-      const p = ((c - caixa.dataset.de) / (caixa.dataset.ate - caixa.dataset.de)) * n;
-      const j = Math.min(n - 1, Math.max(0, Math.floor(p)));
-      Array.from(caixa.children).forEach((item, k) => {
-        item.inert = c !== null && k !== j;
-        item.style.setProperty('--t', c === null ? 1 : Math.min(1, Math.max(0, p - k)).toFixed(3));
+    // Dentro de Projetos e Serviços, um item por vez; --t (0 a 1) é o andamento do item.
+    // Nas caixas com data-auge a tela cresce até a janela: primeiro a legenda sai, depois ela cresce;
+    // no recuo, o contrário. Tudo contínuo, preso à rolagem (sem salto).
+    const rampa = (x, a, b) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
+    const itens = (c) => {
+      let fora = 0;
+      el.querySelectorAll('[data-itens]').forEach((caixa) => {
+        const n = caixa.children.length;
+        const p = ((c - caixa.dataset.de) / (caixa.dataset.ate - caixa.dataset.de)) * n;
+        const j = Math.min(n - 1, Math.max(0, Math.floor(p)));
+        const naCena = c !== null && c >= Number(caixa.dataset.de) && c < Number(caixa.dataset.ate);
+        Array.from(caixa.children).forEach((item, k) => {
+          const t = c === null ? 1 : Math.min(1, Math.max(0, p - k));
+          item.inert = c !== null && k !== j;
+          item.style.setProperty('--t', t.toFixed(3));
+          const moldura = item.querySelector('[data-moldura]');
+          const tela = moldura.firstElementChild;
+          if (c === null) { tela.style.transform = ''; return; }
+          const zoom = 'auge' in caixa.dataset ? rampa(t, 0.5, 0.62) - rampa(t, 0.78, 0.9) : 0;
+          if ('auge' in caixa.dataset && naCena && k === j) fora = rampa(t, 0.42, 0.5) - rampa(t, 0.9, 0.98);
+          const base = 0.62 + 0.38 * Math.min(1, t * 3);
+          const palco = el.firstElementChild.getBoundingClientRect();
+          const m = moldura.getBoundingClientRect();
+          const topo = 80; // o cabeçalho fica
+          const cheia = Math.max(palco.width / tela.offsetWidth, (palco.height - topo) / tela.offsetHeight);
+          const dy = (palco.top + (palco.height + topo) / 2 - (m.top + m.height / 2)) * zoom;
+          tela.style.transform = `translateY(${dy.toFixed(1)}px) scale(${(base + (cheia - base) * zoom).toFixed(4)})`;
+        });
       });
-    });
+      const html = document.documentElement;
+      html.style.setProperty('--auge', fora.toFixed(3));
+      html.toggleAttribute('data-auge', fora > 0.9);
+    };
     if (modo !== 'viagem') {
       itens(null);
       el.style.setProperty('--cena', '0');
@@ -112,6 +135,7 @@ export default function Viagem({ children, cenas }) {
       window.removeEventListener('scroll', pedir);
       window.removeEventListener('resize', pedir);
       if (quadro) cancelAnimationFrame(quadro);
+      itens(null);
     };
   }, [modo, CENAS]);
 

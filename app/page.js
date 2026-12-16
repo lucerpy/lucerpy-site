@@ -9,12 +9,17 @@ import { SHOWCASE } from '@/app/projetos/projects-data';
 const CENAS = [
   { id: 'inicio', nome: 'Início', peso: 1.5, inicio: 0, alvo: 0 },
   { id: 'mergulho', nome: 'Mergulho', peso: 1.5, inicio: 0.6, alvo: 1 },
-  { id: 'projetos', nome: 'Projetos', peso: 3, inicio: 1.45, alvo: 1.85 },
+  { id: 'projetos', nome: 'Projetos', peso: 3, inicio: 1.45, alvo: 1.62 },
   { id: 'servicos', nome: 'Serviços', peso: 2.4, inicio: 3, alvo: 3.15 },
   { id: 'contato', nome: 'Contato', peso: 0, inicio: 3.75, alvo: 4 },
 ];
 
-const PROJETOS = SHOWCASE.slice(0, 3);
+// Capturas reais de celular, onde existem (a Cavent não tem)
+const DE_CELULAR = {
+  '/projetos/conceito-metais': '/cases/conceito-metais/home-mobile.jpeg',
+  '/projetos/loren-metais': '/cases/loren-metais/antes-depois/depois-inicio-mobile.jpg',
+};
+const PROJETOS = SHOWCASE.slice(0, 3).map((p) => ({ ...p, meta: p.meta.replace(' · ', ', '), celular: DE_CELULAR[p.href] }));
 
 const SERVICOS = [
   { palavra: 'Desenho.', nome: 'UX/UI Design', linha: 'Interfaces que convertem.' },
@@ -23,11 +28,12 @@ const SERVICOS = [
 ];
 
 // Tela real de cliente, de pé no espaço que sobra acima da legenda (a cena 3D pode medir [data-tela]).
-function Tela({ src, camadas = false }) {
+function Tela({ src, celular, camadas = false }) {
   return (
-    <div className={styles.moldura}>
-      <div className={`${styles.objeto} ${camadas ? styles.camadas : ''}`} data-tela>
-        <Image src={src} alt="" fill sizes="(max-width: 767px) 90vw, 70vw" />
+    <div className={styles.moldura} data-moldura>
+      <div className={`${styles.objeto} ${camadas ? styles.camadas : ''}`} data-tela data-celular={celular}>
+        <Image className={styles.doComputador} src={src} alt="" fill sizes="(max-width: 767px) 90vw, 100vw" />
+        {celular && <Image className={styles.doCelular} src={celular} alt="" fill sizes="(max-width: 767px) 90vw, 1px" />}
       </div>
     </div>
   );
@@ -70,10 +76,10 @@ export default function Home() {
       </Cena>
 
           <Cena indice={2} className={`${styles.cenaHtml} ${styles.estudio}`} arte={null}>
-            <div className={styles.itens} data-itens data-de="1.45" data-ate="3">
+            <div className={styles.itens} data-itens data-de="1.45" data-ate="3" data-auge>
               {PROJETOS.map((p) => (
                 <div key={p.href} className={styles.item}>
-                  <Tela src={p.image} />
+                  <Tela src={p.image} celular={p.celular} />
                   <div className={styles.legenda}>
                     <div>
                       <p className={styles.itemMeta}>{p.meta}</p>
