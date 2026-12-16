@@ -85,3 +85,20 @@
     height: clamp(300px, 30vw, 800px);
   }
 }
+
+/* /projetos: blocos baixos para quatro caberem na primeira janela */
+@media (min-width: 768px) {
+  .grid.page .cell:nth-child(n) {
+    grid-column: span 6;
+  }
+  .grid.page .cell:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+  .grid.page .cell:nth-child(8),
+  .grid.page .cell:nth-child(9) {
+    grid-column: span 6;
+  }
+  .grid.page .cell:nth-child(n) .block {
+    height: clamp(260px, 33svh, 560px);
+  }
+}

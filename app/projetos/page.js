@@ -1,7 +1,10 @@
 import styles from './page.module.css';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import ProjectGallery from '@/components/ProjectGallery/ProjectGallery';
-import { SHOWCASE, MORE, CONCEPTS } from './projects-data';
+import Image from 'next/image';
+import { Mosaico } from '@/components/Home/Projetos';
+import mosaico from '@/components/Home/Projetos.module.css';
+import { CLIENTES, MOSAICO } from '@/components/Home/mosaico-data';
+import { CONCEPTS } from './projects-data';
 
 export const metadata = {
   title: 'Projetos',
@@ -16,7 +19,9 @@ export const metadata = {
   },
 };
 
-const ALL = [...SHOWCASE, ...MORE, ...CONCEPTS.map((c) => ({ ...c, meta: `${c.meta}, estudo, sem cliente` }))].map((p) => ({ ...p, meta: p.meta.replaceAll(' · ', ', ') }));
+// Os nove com case; os estudos sem página ficam abaixo, identificados.
+const NOVE = [...CLIENTES.slice(0, 4), ...MOSAICO];
+const ESTUDOS = CONCEPTS.filter((c) => !c.href);
 
 export default function Projetos() {
   return (
@@ -28,8 +33,25 @@ export default function Projetos() {
         </div>
       </section>
 
-      <section className={styles.gallery}>
-        <ProjectGallery items={ALL} />
+      <section className={styles.gallery} aria-label="Cases">
+        <div className="container">
+          <Mosaico itens={NOVE} className={mosaico.page} />
+        </div>
+      </section>
+
+      <section className={styles.studies} aria-labelledby="estudos">
+        <div className="container">
+          <h2 id="estudos" className={styles.studiesTitle}>Estudos, sem cliente</h2>
+          <ul className={styles.studyGrid}>
+            {ESTUDOS.map((e) => (
+              <li key={e.title}>
+                <Image src={e.image} alt={`${e.title}: tela do estudo`} width={800} height={500} sizes="(max-width: 767px) 100vw, 25vw" />
+                <h3>{e.title}</h3>
+                <p>{e.meta.replaceAll(' · ', ', ')}. {e.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <CtaBand

@@ -1,36 +1,58 @@
 .opening {
-  padding: 120px 0 32px;
+  padding: var(--section-y) 0 24px;
 }
 
 .title {
   font-size: var(--text-title);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--color-ink);
 }
 
-.title span {
-  display: block;
-}
-
-@media (min-width: 768px) {
-  .title {
-    font-size: var(--text-title);
-    white-space: nowrap;
-  }
-  .title span {
-    display: inline;
-  }
-}
-
 .lead {
-  margin-top: 24px;
-  max-width: 48ch;
+  margin-top: 8px;
+  max-width: 70ch;
   font-size: var(--text-lead);
   color: var(--color-text-muted);
 }
 
 .gallery {
-  padding: 24px 0 72px;
+  padding-bottom: var(--section-y);
+}
+
+.studies {
+  padding-bottom: var(--section-y);
+}
+
+.studiesTitle {
+  font-size: var(--text-title);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.studyGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 16px;
+}
+
+.studyGrid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-lg);
+}
+
+.studyGrid h3 {
+  margin-top: 12px;
+}
+
+.studyGrid p {
+  color: var(--color-text-muted);
 }

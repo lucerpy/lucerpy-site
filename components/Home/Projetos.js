@@ -5,6 +5,27 @@ import Button from '@/components/Button/Button';
 import { MOSAICO } from './mosaico-data';
 import styles from './Projetos.module.css';
 
+// Os blocos coloridos, usados na Home e em /projetos.
+export function Mosaico({ itens, className = '' }) {
+  return (
+    <ul className={`${styles.grid} ${className}`}>
+      {itens.map((c) => (
+        <li key={c.href} className={styles.cell}>
+          <ViewTransition name={`case-${c.href.split('/').pop()}`} share="case" default="none">
+            <Link href={c.href} className={styles.block} style={{ background: c.cor, color: c.texto }}>
+              <span className={styles.name}>{c.nome}</span>
+              <span className={styles.kind}>{c.tipo}</span>
+              <span className={styles.screen}>
+                <CartaoTela href={c.href} src={c.tela} alt={`${c.nome}: tela do site`} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 60vw, 55vw" />
+              </span>
+            </Link>
+          </ViewTransition>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Mosaico da Home: um bloco por projeto (os que não estão na abertura), na cor da marca dele, com a tela grande saindo do bloco.
 export default function Projetos() {
   return (
@@ -14,21 +35,7 @@ export default function Projetos() {
           <h2 id="home-projetos" className={styles.title}>Projetos</h2>
           <Button href="/projetos" variant="secondary">Todos os projetos</Button>
         </div>
-        <ul className={styles.grid}>
-          {MOSAICO.map((c) => (
-            <li key={c.href} className={styles.cell}>
-              <ViewTransition name={`case-${c.href.split('/').pop()}`} share="case" default="none">
-              <Link href={c.href} className={styles.block} style={{ background: c.cor, color: c.texto }}>
-                <span className={styles.name}>{c.nome}</span>
-                <span className={styles.kind}>{c.tipo}</span>
-                <span className={styles.screen}>
-                  <CartaoTela href={c.href} src={c.tela} alt={`${c.nome}: tela do site`} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 60vw, 55vw" />
-                </span>
-              </Link>
-              </ViewTransition>
-            </li>
-          ))}
-        </ul>
+        <Mosaico itens={MOSAICO} />
       </div>
     </section>
   );
