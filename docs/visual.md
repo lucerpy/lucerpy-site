@@ -1,35 +1,44 @@
-# Visual Lucerpy, versão 2: o ponto guia
+# Visual Lucerpy, versão 2: o estúdio claro e a bola lima
 
-**Conceito:** o PONTO lima da logo é a luz. Ele guia a pessoa por um passeio contínuo em 3D pela Home: letras gigantes, mergulho, projetos do tamanho de prédios, uma tela que se desmonta em camadas, e um final inundado de lima. A versão 1 (cartões, vitrine, parede) ficou na tag `proposta-1-luz`.
+**Conceito:** um estúdio branco, cheio de luz. O ponto da logo deixa de ser luz no escuro e vira uma BOLA LIMA de verdade, com peso e sombra: ela rola, quica e empurra as coisas pelo site e guia a pessoa. A versão 1 (escura, "O Farol") continua na tag `proposta-1-luz`. Teste de toda tela: ao lado do site no ar, alguém diria que é o mesmo site com outra roupa? Se sim, refaça.
 
-**Cor 60-30-10, as de hoje:** 60% `#0C0D11`, 30% `#16181F`/`#20232D` e borda `#2D3039`, 10% lima `#CCEC7B`. O lima aparece só no ponto, no botão principal, no foco do teclado e na inundação final (cena 5, onde ocupa a tela toda e o texto vira preto). Âmbar só pontual. Nada de selo em título, palavra de outra cor, seta no botão, malha de pontos, cartão ou grade na Home.
+**O que fica:** a logo, as cores da marca, os textos verdadeiros, os projetos reais e os endereços das páginas. Tudo o mais pode mudar.
 
-## Roteiro (cada cena: palavra enorme, uma linha de apoio, uma ação)
-1. **Abertura** (escuro, só as letras da logo gigantes e sólidas, o ponto quica e a luz corre nelas; mouse e dedo empurram o ponto). Título (h1): **"Seja encontrado."** Apoio: "Sites, design e automações que levam visitantes até você." Ação: botão **Começar projeto** (lima), link **Ver portfólio**.
-2. **Mergulho** (rolou: o ponto rola para dentro da logo e a câmera vai atrás). Palavra: **"Entre."** Apoio: "Estratégia, design e código no mesmo lugar." Link: **Quem somos**.
-3. **Projetos** (3 telas monumentais; o ponto acende uma por vez, a câmera encosta até a tela ocupar a janela e o site do cliente rola sozinho). Palavra: o nome do projeto, **Conceito Metais**, **Loren Metais**, **Cavent Engenharia**. Apoio: o tipo, "E-commerce · Shopify". Ação: **Ver o case**. Fim da cena: link **Todos os projetos**.
-4. **Serviços** (uma tela real se desmonta em camadas, remonta com a rolagem). Palavras, uma por camada: **"Desenho."** (UX/UI Design, "Interfaces que guiam até a ação"), **"Código."** (Desenvolvimento Web, "Rápido e limpo"), **"Automação."** (Automações e CRMs, "WhatsApp e CRM sem perder lead"). Link: **Ver serviços**.
-5. **Fim** (o ponto cresce e inunda a janela de lima). Palavra em preto: **"Vamos conversar?"** Apoio: "A primeira call é por nossa conta." Ação: botão preto **Falar com a Lucerpy**. Depois dele, o rodapé normal.
+## Cor 60-30-10 (tema claro)
+- **60% claro:** branco `#FFFFFF` e cinza neutro `#F4F4F5` / `#E9E9EC` (sem creme). Linha `#E2E2E6`.
+- **30% grafite da marca `#16181F`:** letras, textos, botão escuro, rodapé em texto. Texto de apoio `#5B5F69` (6,4:1 no branco).
+- **10% lima `#CCEC7B`:** a bola, o botão principal, a inundação do final, o marcador da cena atual. **Lima nunca é cor de texto sobre branco: só preenchimento, e o texto em cima é grafite.** Hover do lima `#B8DE5A`. Âmbar `#E8A659` só pontual, como preenchimento. Erro de formulário `#B23434`.
+- Foco do teclado: anel grafite 3 px com respiro branco (aparece no branco e no lima).
+- Tudo claro: páginas internas, formulário, rodapé, aviso de cookies e foco.
 
-Fora da Home: Blog e Perguntas frequentes saem da Home; ficam no menu, no rodapé e nas páginas deles. As perguntas e o JSON-LD FAQPage vão para uma página onde fiquem visíveis (o Andaime escolhe), os links e o sitemap não mudam.
+## Botões, filtros e etiquetas: PÍLULA
+Um componente só (`Button`), igual no site inteiro: raio total, altura mínima 48 px, respiro lateral 28 px. Principal = lima com texto grafite; secundário = contorno grafite; link = texto grafite sublinhado. Filtros e etiquetas também em pílula. Sem seta no botão. Campos de uma linha em pílula, área de texto com raio 24. Cartão cinza arredondado em série não existe: separar com espaço, linhas e escala.
 
-## Como a pessoa pula para onde quer
-- **Cabeçalho mínimo**, fixo e sempre à mão: o ponto/logo à esquerda, **Menu** à direita (44 px). O Menu abre tela cheia com Home, Serviços, Projetos, Quem somos, Blog, Contato e Perguntas. Sem fundo sobre a cena, ganha fundo escuro ao sair da cena 1.
-- **Marcadores das cenas** na lateral (5 pontos com nome: Início, Mergulho, Projetos, Serviços, Contato): clique ou toque rola direto; `aria-current` na cena atual; teclas 1 a 5 e setas funcionam.
-- **Pular a viagem**: botão no topo, primeiro depois do "Pular para o conteúdo", leva direto à cena 5. Ao lado, **Ver sem animação** liga a versão sem 3D (lembra a escolha).
-- Rolagem sempre a nativa: sem sequestrar o scroll, sem travar a página. Cada cena ocupa cerca de 150 vh.
+## Roteiro da Home (cenas; cada uma tem palavra enorme, apoio curto e uma ação)
+1. **Abertura:** letras da logo gigantes, grafite sobre branco; a bola lima cai, quica e rola pelas letras, derrubando ou empurrando uma. H1: **"Sites rápidos que transformam visitantes em clientes."** Apoio: "UX/UI, sites, landing pages e automações construídas com estratégia." Botão **Começar projeto**, link **Ver portfólio**.
+2. **Mergulho:** a bola rola para dentro da logo (câmera atrás). H2: **"Estratégia e execução no mesmo lugar."** Apoio: "Unimos design focado em conversão, desenvolvimento de alta performance e automações inteligentes para fazer seu negócio crescer de verdade." Botão **Quem somos**.
+3. **Projetos:** telas reais dos clientes como objetos grandes de pé no estúdio; a bola encosta numa por vez, a câmera chega e o site rola dentro da tela. Título = nome (Conceito Metais, Loren Metais, Cavent Engenharia), tipo em texto normal, botão **Ver o case**, e **Todos os projetos**.
+4. **Serviços:** uma tela real se desmonta em camadas: **Desenho** (UX/UI Design), **Código** (Desenvolvimento Web), **Automação** (Automações e CRMs). Botão **Ver serviços**.
+5. **Fim:** a bola cresce e inunda a janela de lima; texto grafite **"Vamos conversar?"**, "A primeira call é por nossa conta." (já está no ar), botão grafite **Falar com a Lucerpy**; depois o rodapé claro.
+Blog e Perguntas frequentes saem da Home. Perguntas ficam visíveis em `/servicos#perguntas` com o JSON-LD; Blog segue em `/blog`, com links, menu e sitemap iguais.
 
-## Texto legível e acessível sobre a cena
-- Todo texto é HTML real, nunca desenhado no 3D. O canvas é `aria-hidden`. Ordem de leitura = ordem das cenas; h1 só na cena 1, h2 nas outras; projetos e links são links de verdade, focáveis, com anel lima.
-- Nunca texto sobre tela acesa: cada cena reserva uma zona escura (embaixo/esquerda no computador, embaixo no celular) com degradê de proteção. Branco `#FFF` sobre `#0C0D11` (≥ 4,5:1). Na cena 5, preto `#0C0D11` sobre lima `#CCEC7B`.
-- Palavras enormes mas curtas; apoio em 18 px (cresce acima de 1920); alvos ≥ 44 px; foco visível.
-- Movimento reduzido: quadros parados e bonitos, sem animação, mesma ordem.
+## Navegação e leitura
+- **Cabeçalho mínimo:** logo à esquerda; **Fale conosco** (pílula lima) e **Menu** à direita. O Menu abre em tela cheia com nomes enormes: Home, Serviços, Projetos, Quem somos, Blog, Contato, Perguntas. Esc fecha.
+- **Marcadores laterais** (um por cena, com nome): clique, teclas 1 a 5, `aria-current`. **Ir para o contato** e **Ver sem animação** ficam logo abaixo do cabeçalho, sempre à mão.
+- Rolagem sempre a do navegador; a cena só lê a posição. Cada cena ocupa cerca de 150 vh.
+- Texto é HTML real, nunca desenhado no 3D; o canvas é `aria-hidden`; h1 só na cena 1. Texto grafite sobre branco (≥ 4,5:1), grande, em zona livre da cena; sobre a bola ou telas, nunca. Alvos ≥ 44 px, foco visível.
+- Contrato com a Faísca: `#viagem` expõe `--cena` (0 a 4) e `data-cena`; a cena 3D preenche o palco (`aria-hidden`, sem eventos). Título e botão em HTML em menos de 1,5 s; 60 fps no computador, 30 no celular.
 
-## Versão sem 3D (mesma história)
-Entra sozinha com movimento reduzido, sem WebGL, Save-Data/conexão lenta, ou pelo botão. Cada cena vira uma faixa de tela cheia (100 svh) com uma foto/tela real grande (`next/image`) e o mesmo texto; a cena 5 é uma faixa lima. Sem cartões e sem grade. Mesmo HTML, mesmos links, mesmo SEO.
+## Sem 3D (mesma história)
+Movimento reduzido, sem WebGL, Save-Data/conexão lenta, ou pelo botão: cada cena vira uma faixa de tela cheia com imagem parada (arte real, nunca desenhada) e o mesmo texto e links. Sem cartões, sem grade.
 
-## Combinado com a Faísca
-Ela entrega o 3D; eu entrego o HTML por cima. Contrato: o contêiner `#viagem` expõe o progresso como `--cena` (0 a 4, decimal) e `data-cena` (inteiro); minhas camadas de texto são `position: sticky` e acompanham. 3D carrega depois do primeiro quadro: título e botão em HTML em menos de 1,5 s; 60 fps no computador, 30 no celular; pausa fora da tela.
+## Páginas internas no mesmo mundo (leitura em primeiro lugar)
+Todas abrem com a mesma peça: título gigante grafite sobre branco, apoio curto e a **bola lima parada ao lado do título**, que rola um pouco com a rolagem e é o marcador de "você está aqui". Fecham com a faixa lima (inundação pequena) e o convite em grafite.
+- **Serviços:** três faixas de largura total com a palavra enorme (Desenho, Código, Automação), descrição ao lado; a bola repousa na faixa à vista. Perguntas frequentes embaixo, em linhas com `details`, sem cartão.
+- **Quem somos:** frase grande de abertura, texto em coluna de leitura, fotos reais da equipe grandes; cada ponto da história ganha a bola como marcador de linha.
+- **Blog:** lista em linhas (miniatura real, título grande, data); a bola vai para a linha sob o cursor/foco. Artigo em coluna de leitura de 70 caracteres, título gigante, texto grafite 18 px.
+- **Contato:** formulário em campos pílula, rótulos sempre visíveis, erro claro em `#B23434`; a bola fica sobre o botão de enviar e rola para a confirmação. WhatsApp e e-mail como links grandes.
+- Projetos (lista e cases): telas reais grandes, uma por vez, sem moldura de cartão.
 
 ## Regras que continuam
-Só Lucide, fotos e telas reais, sem arte desenhada. Margem única `--gutter` (24 a 390, 172 a 3440). Raio de botão e campo 8, cartão 16, faixa 24. Rótulos em texto normal. Nada de preço, número ou depoimento inventado. Foco, "pular para o conteúdo" e `prefers-reduced-motion` obrigatórios.
+Só Lucide, fotos e telas reais, sem arte desenhada. Margem única `--gutter` (24 a 390, 172 a 3440). Texto cresce acima de 1920 (16 a 26 px). Rótulos em texto normal, nunca em maiúsculas espaçadas. Nada de preço, número ou depoimento inventado. "Pular para o conteúdo", teclado e `prefers-reduced-motion` obrigatórios.

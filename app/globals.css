@@ -4,15 +4,19 @@
 @import "./originkit-section-themes.css";
 @import "./originkit-section-theme.css";
 :root {
-  --color-bg: #0C0D11;
-  --color-bg-light: #16181F;
-  --color-bg-lighter: #20232D;
-  --color-primary: #CCEC7B;
+  /* Estúdio claro (versão 2): 60% branco e cinza neutro, 30% grafite da marca, 10% lima.
+     Lima NUNCA é cor de texto sobre branco: só preenchimento, com texto grafite. */
+  --color-bg: #FFFFFF;
+  --color-bg-light: #F4F4F5;      /* superfície 1 (cinza neutro, sem creme) */
+  --color-bg-lighter: #E9E9EC;    /* superfície 2 */
+  --color-ink: #16181F;           /* grafite da marca: letras, textos, botão escuro */
+  --color-primary: #CCEC7B;       /* lima: só preenchimento (botão, bola, inundação) */
   --color-primary-hover: #B8DE5A;
+  --color-on-primary: #16181F;    /* texto sobre lima */
   --color-accent: #E8A659;
-  --color-text: #FFFFFF;
-  --color-text-muted: #A1A1AA;
-  --color-border: #2D3039;
+  --color-text: #16181F;
+  --color-text-muted: #5B5F69;    /* 6,4:1 sobre branco */
+  --color-border: #E2E2E6;
 
   --font-heading: var(--font-outfit), sans-serif;
   --font-body: var(--font-inter), sans-serif;
@@ -40,15 +44,20 @@
   --radius-lg: 16px;
   --radius-xl: 24px;       /* faixa de CTA e painéis grandes */
   --radius-full: 9999px;
+  --radius-pill: 9999px;   /* botões, filtros e etiquetas */
 
   /* Espaço de seção (grade de 8) */
   --space-section: 80px;
   --space-section-md: 120px;
 
   /* Lima com transparência: só derivados do #CCEC7B */
-  --color-primary-soft: rgba(204, 236, 123, 0.12);
-  --color-primary-line: rgba(204, 236, 123, 0.4);
-  --color-error: #F87171;  /* só mensagem de erro de formulário */
+  --color-primary-soft: rgba(204, 236, 123, 0.35);
+  --color-primary-line: #B8DE5A;
+  --color-error: #B23434;  /* só mensagem de erro de formulário */
+
+  /* Botões: sempre pílula, um componente só */
+  --btn-h: 48px;
+  --btn-pad: 28px;
 
   /* UMA margem lateral para o site todo (cabeçalho, rodapé, hero, seções, faixa final):
      cresce com a tela, 24px a 390 até 200px a 3440 */
@@ -154,8 +163,10 @@
 
 /* Foco visível em tudo que se clica, na cor da luz */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  /* grafite com anel branco: aparece no branco e no lima */
+  outline: 3px solid var(--color-ink);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-bg);
 }
 
 @keyframes fade-rise-in {
@@ -326,7 +337,7 @@
   padding: 12px 16px;
   border-radius: var(--radius-sm);
   background: var(--color-primary);
-  color: var(--color-bg);
+  color: var(--color-on-primary);
   font-family: var(--font-heading);
   font-weight: 600;
   transform: translateY(-200%);
