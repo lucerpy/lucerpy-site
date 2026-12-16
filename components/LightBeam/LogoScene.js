@@ -143,6 +143,9 @@ export default function LogoScene() {
             B_.sub(A_); C_.sub(A_); B_.cross(C_).normalize();
             if (Math.abs(B_.z) > 0.9995) for (let k = 0; k < 3; k++) N.setXYZ(i + k, 0, 0, Math.sign(B_.z));
           }
+          for (let i = 0; i < N.count; i++) { // bisel: normal quase de frente, para ter a cor da face (sem contorno escuro)
+            const nz = N.getZ(i); if (Math.abs(nz) > 0.12 && Math.abs(nz) < 0.9995) { A_.set(N.getX(i) * 0.3, N.getY(i) * 0.3, nz).normalize(); N.setXYZ(i, A_.x, A_.y, A_.z); }
+          }
           N.needsUpdate = true;
         }
         g2.computeBoundingBox(); // curvas lisas, quinas firmes
@@ -157,9 +160,25 @@ export default function LogoScene() {
       const rowOf = geos.map(() => 0);
       if (portrait) { const so = cyv.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); const gaps = so.slice(1).map((e, k) => [so[k][0] - e[0], k]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((e) => e[1]).sort((a, b) => a - b);
         so.forEach(([, i], k) => { rowOf[i] = gaps.filter((g) => g < k).length; }); }
-      const rank = (i) => geos.filter((g, j) => rowOf[j] === rowOf[i] && g.boundingBox.min.x < geos[i].boundingBox.min.x).length;
-      const order = { indexOf: rank };
-      const GAP = portrait ? 0.14 : 0.2;
+      // espaço óptico igual entre letras: mede o vão real (por faixa de altura) e leva todos ao mesmo valor
+      const NB = 40, gy0 = Math.min(...geos.map((g) => g.boundingBox.min.y)), gy1 = Math.max(...geos.map((g) => g.boundingBox.max.y));
+      const prof = geos.map((g) => { const L = new Array(NB).fill(1e9), R = new Array(NB).fill(-1e9), P = g.attributes.position;
+        for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k), bi = Math.min(NB - 1, Math.max(0, Math.floor(((y - gy0) / (gy1 - gy0)) * NB))); if (x < L[bi]) L[bi] = x; if (x > R[bi]) R[bi] = x; }
+        return { L, R }; });
+      const medH = geos.map((g) => g.boundingBox.max.y - g.boundingBox.min.y).sort((a, b) => a - b)[Math.floor(geos.length / 2)];
+      const TARGET = medH * (portrait ? 0.06 : 0.075);
+      const offs = geos.map(() => 0);
+      for (let row = 0; row < 3; row++) {
+        const ord = geos.map((g, i) => i).filter((i) => rowOf[i] === row).sort((a, b) => geos[a].boundingBox.min.x - geos[b].boundingBox.min.x);
+        for (let k = 1; k < ord.length; k++) {
+          const a = ord[k - 1], b = ord[k]; let gap = 1e9;
+          for (let bi = 0; bi < NB; bi++) if (prof[a].R[bi] > -1e8 && prof[b].L[bi] < 1e8) gap = Math.min(gap, prof[b].L[bi] - prof[a].R[bi]);
+          if (gap > 1e8) gap = geos[b].boundingBox.min.x - geos[a].boundingBox.max.x;
+          offs[b] = offs[a] + (TARGET - gap);
+        }
+      }
+      const order = { indexOf: (i) => offs[i] };
+      const GAP = 1;
       geos.forEach((g, i) => {
         g.translate(0, -minY, 0);
         const b = g.boundingBox, off = order.indexOf(i) * GAP, bx = (b.min.x + b.max.x) / 2 + off;
@@ -188,7 +207,7 @@ export default function LogoScene() {
         const pts = best.getPoints(6); let cx = 0, cy = 0; for (const p of pts) { cx += p.x; cy += p.y; } cx /= pts.length; cy /= pts.length;
         hole.c.set((cx - x0) * s + L.off, (y0 - cy) * s - minY, depth / 2); }
       ball.r = dotR * s * 1.2;
-      Object.assign(world, { depth, s, LB, WORLD_W, hole, home: new Vector3(Math.max((dotCx - x0) * s + (shapes.length - 1) * GAP, (() => { const lo = Math.min(...cyv), hi = Math.max(...cyv); return Math.max(...letters.filter((l, i) => cyv[i] < lo + (hi - lo) / 6).map((l) => l.bx + l.hw)); })() + ball.r * 1.2), ball.r, depth + ball.r + (portrait ? 1.0 : 0.2)) });
+      Object.assign(world, { depth, s, LB, WORLD_W, hole, home: new Vector3(Math.max(0, (() => { const lo = Math.min(...cyv), hi = Math.max(...cyv); return Math.max(...letters.filter((l, i) => cyv[i] < lo + (hi - lo) / 6).map((l) => l.bx + l.hw)); })() + ball.r * 1.2), ball.r, depth + ball.r + (portrait ? 1.0 : 0.2)) });
       ball.p.set(world.home.x - 1.5, 24, world.home.z + 1);
       // chão: tampa invisível que esconde o que passa de y=0, com um recorte onde p e y descem; plano de sombra igual
       { const big = new Shape(); big.moveTo(-300, -300); big.lineTo(300, -300); big.lineTo(300, 300); big.lineTo(-300, 300); big.closePath();
@@ -214,7 +233,11 @@ export default function LogoScene() {
     const areaRect = () => {
       const e = document.querySelector("[data-area-palavra]"); if (!e) return null;
       const hr = host.getBoundingClientRect(), r = e.getBoundingClientRect();
-      return r.width < 10 || r.height < 10 ? null : { x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height };
+      if (r.width < 10 || r.height < 10) return null;
+      let bottom = r.bottom;
+      const bn = document.querySelector("#stcm-banner"); // aviso de cookies: a palavra (pés e bola) fica acima dele
+      if (bn) { const b = bn.getBoundingClientRect(); if (b.height > 20 && b.top > r.top + 120 && b.top < bottom) bottom = b.top - 14; }
+      return { x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: bottom - r.top };
     };
     function fit() {
       if (!world.LB) return;
@@ -287,9 +310,9 @@ export default function LogoScene() {
         ptr.tap = false;
         const onFloor = ball.p.y <= r + 0.02;
         if (onFloor && t > 3 && now - ptr.at > 5000 && now - lastKick > 5500 && Math.hypot(ball.v.x, ball.v.z) < 1.2) { // sem mouse: dá um pulinho de vez em quando
-          lastKick = now; ball.v.y = 8; ball.v.x -= 2 + Math.random() * 6; ball.v.z += (Math.random() - 0.5) * 2;
+          lastKick = now; ball.v.y = 8; ball.v.x -= 0.5 + Math.random() * 1.5; ball.v.z += (Math.random() - 0.5) * 2;
         }
-        if (onFloor && now - ptr.at > 4000 && now - lastKick > 2500 && t > 4) { ball.v.x += (world.home.x - ball.p.x) * 0.5 * dt; ball.v.z += (world.home.z - ball.p.z) * 0.8 * dt; }
+        if (onFloor && now - ptr.at > 4000 && now - lastKick > 2500 && t > 4) { ball.v.x += (world.home.x - ball.p.x) * 2.2 * dt; ball.v.z += (world.home.z - ball.p.z) * 2.2 * dt; }
         ball.p.addScaledVector(ball.v, dt);
         if (ball.p.y < r) { ball.p.y = r; if (ball.v.y < -1) ball.v.y *= -0.58; else ball.v.y = 0; }
         if (ball.p.y <= r + 0.02) { const f = Math.exp(-dt * 0.9); ball.v.x *= f; ball.v.z *= f; }
