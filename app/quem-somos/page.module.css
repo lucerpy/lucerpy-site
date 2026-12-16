@@ -55,6 +55,7 @@
 
 /* Lucas: o arquivo é um círculo de 800 px; fica no tamanho em que é nítido */
 .photoCircle {
+  padding: 7%;
   object-fit: contain;
   object-position: center;
 }

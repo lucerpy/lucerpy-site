@@ -1,9 +1,6 @@
-import base from '../internas.module.css';
-import Button from '@/components/Button/Button';
-import PageHero from '@/components/PageHero/PageHero';
-import SectionHeader from '@/components/SectionHeader/SectionHeader';
+import styles from './page.module.css';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import { ProjectShowcase, ProjectList } from '@/components/ProjectShowcase/ProjectShowcase';
+import ProjectGallery from '@/components/ProjectGallery/ProjectGallery';
 import { SHOWCASE, MORE, CONCEPTS } from './projects-data';
 
 export const metadata = {
@@ -19,38 +16,20 @@ export const metadata = {
   },
 };
 
+const ALL = [...SHOWCASE, ...MORE, ...CONCEPTS.map((c) => ({ ...c, meta: `${c.meta}, exercício autoral, sem cliente` }))].map((p) => ({ ...p, meta: p.meta.replaceAll(' · ', ', ') }));
+
 export default function Projetos() {
   return (
     <>
-      <PageHero
-        title="Nossos projetos"
-        description="Cases que mostram o que acontece quando estratégia e design se encontram de verdade."
-      >
-        <Button href="/contato" variant="primary">Quero um projeto assim</Button>
-      </PageHero>
-
-      <section className={base.section}>
+      <section className={styles.opening}>
         <div className="container">
-          <ProjectShowcase items={SHOWCASE} priorityFirst />
+          <h1 className={styles.title}>Nossos projetos</h1>
+          <p className={styles.lead}>Cases que mostram o que acontece quando estratégia e design se encontram de verdade. Arraste de lado, use as setas ou veja em lista.</p>
         </div>
       </section>
 
-      <section className={`${base.section} ${base.surface}`}>
-        <div className="container">
-          <SectionHeader title="Mais projetos" description="Outros trabalhos reais, cada um com a sua página." />
-          <ProjectList items={MORE} />
-        </div>
-      </section>
-
-      <section className={base.section}>
-        <div className="container">
-          <SectionHeader
-            eyebrow="Exercícios autorais"
-            title="Conceitos, sem cliente"
-            description="Projetos que fizemos por conta própria para praticar o ofício. Não são trabalhos entregues para clientes."
-          />
-          <ProjectList items={CONCEPTS} />
-        </div>
+      <section className={styles.gallery}>
+        <ProjectGallery items={ALL} />
       </section>
 
       <CtaBand

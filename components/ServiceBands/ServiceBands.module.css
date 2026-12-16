@@ -41,33 +41,23 @@
 
 @media (min-width: 992px) {
   .body {
-    grid-template-columns: 4fr 8fr;
-    gap: 48px;
-    align-items: end;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 48px;
   }
-  .flip .body {
-    grid-template-columns: 8fr 4fr;
+  .screen {
+    grid-column: 1 / -1;
   }
-  .flip .text {
-    order: 2;
-  }
-}
-
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
 .desc {
   font-size: 1.25rem;
   line-height: 1.4;
   color: var(--color-text-muted);
-  max-width: 36ch;
+  max-width: 40ch;
 }
 
 .caption {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 

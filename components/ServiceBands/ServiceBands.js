@@ -11,18 +11,10 @@ export default function ServiceBands({ items, priorityFirst = false }) {
   return (
     <div>
       {items.map((svc, i) => (
-        <Lit key={svc.title} as="article" className={`${styles.window} ${i % 2 ? styles.flip : ''}`}>
+        <Lit key={svc.title} as="article" className={`${styles.window} `}>
           <div className="container">
             <h2 className={styles.word}>{svc.title}</h2>
             <div className={styles.body}>
-              <div className={styles.text}>
-                <p className={styles.desc}>{svc.description}</p>
-                {svc.project && svc.href && (
-                  <p className={styles.caption}>
-                    Em projeto: <Link href={svc.href} className={styles.link}>{svc.project}</Link>
-                  </p>
-                )}
-              </div>
               <div className={styles.screen}>
                 <Image
                   src={svc.image}
@@ -34,6 +26,12 @@ export default function ServiceBands({ items, priorityFirst = false }) {
                   className={styles.img}
                 />
               </div>
+              <p className={styles.desc}>{svc.description}</p>
+              {svc.project && svc.href && (
+                <p className={styles.caption}>
+                  Em projeto: <Link href={svc.href} className={styles.link}>{svc.project}</Link>
+                </p>
+              )}
             </div>
           </div>
         </Lit>

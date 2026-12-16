@@ -1,0 +1,23 @@
+.opening {
+  padding: 120px 0 32px;
+}
+
+.title {
+  font-size: clamp(3rem, 13.2vw, 14rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.lead {
+  margin-top: 24px;
+  max-width: 48ch;
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.gallery {
+  padding: 24px 0 72px;
+}
