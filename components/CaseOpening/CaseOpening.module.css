@@ -71,7 +71,7 @@
 /* Tela do cliente: objeto grande de pé, nítido, sem véu. Na largura das margens
    (--start, calculado em JS), cresce até a janela toda. */
 .frame {
-  --vis: 58svh;
+  --vis: var(--room, 58svh);
   --s: calc(var(--start) + (1 - var(--start)) * var(--g));
   --top: calc(var(--vis) / var(--start));
   position: absolute;
@@ -91,7 +91,7 @@
 
 @media (min-width: 768px) {
   .frame {
-    --vis: 54svh;
+    --vis: var(--room, 54svh);
   }
 }
 
@@ -126,7 +126,7 @@
 
 @keyframes auto-scroll {
   0%, 12% { transform: translateY(0); }
-  100% { transform: translateY(calc(-100% + 100svh)); }
+  100% { transform: translateY(min(0px, calc(-100% + 100svh))); }
 }
 
 /* Movimento reduzido: título e tela empilhados, tela parada, sem rolagem presa */
@@ -137,4 +137,12 @@
   .title { animation: none; }
   .frame { position: relative; height: auto; transform: none; margin-inline: var(--gutter); border-radius: var(--radius-xl); box-shadow: none; }
   .scroller { animation: none; max-height: 80svh; overflow: hidden; }
+}
+
+@media (max-width: 767px) {
+  .noMobile { height: auto; }
+  .noMobile .stage { position: static; height: auto; overflow: visible; }
+  .noMobile .head { position: static; padding-bottom: 32px; transform: none; opacity: 1; }
+  .noMobile .frame { position: relative; height: auto; transform: none; margin-inline: var(--gutter); width: auto; box-shadow: none; border-radius: var(--radius-xl); }
+  .noMobile .scroller { padding-top: 0; animation: none; }
 }

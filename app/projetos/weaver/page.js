@@ -1,8 +1,4 @@
-import styles from '../case.module.css';
-import Link from 'next/link';
-import Image from 'next/image';
-import ScreenReveal from '@/components/ScreenReveal/ScreenReveal';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import CaseScreens from '../CaseScreens';
 
 export const metadata = {
   title: 'Case Weaver',
@@ -27,139 +23,31 @@ export const metadata = {
 
 export default function Weaver() {
   return (
-    <article className={styles.caseArticle}>
-      <header className={styles.hero}>
-        <div className="container">
-          <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>Cliente · E-commerce</p>
-          <h1 className={styles.heroTitle}>Weaver</h1>
-          <p className={styles.heroDescription}>
-            E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca. O desafio era vender produto sem perder a autenticidade da cena — nada de loja genérica com cara de catálogo.
-          </p>
-          <div className={styles.metricsRow}>
-            <div className={styles.metric}>
-              <strong>3</strong>
-              <span>Categorias de produto integradas</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>100%</strong>
-              <span>Identidade visual autoral</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>Editorial</strong>
-              <span>Blog de cultura street nativo da loja</span>
-            </div>
-          </div>
-          <ScreenReveal src="/cases/weaver/tela1.jpg" alt="Weaver - Página inicial" priority />
-        </div>
-      </header>
-
-      <section className={styles.gallerySection}>
-        <div className="container">
-          <div className={styles.galleryHeader}>
-            <h2>Vender produto contando uma cultura</h2>
-            <p>Quem compra streetwear compra identidade, não só peça de roupa. Cada seção da loja foi construída para reforçar a cena skate antes de empurrar o carrinho de compras.</p>
-          </div>
-
-          <div className={styles.presentationGallery}>
-            {/* Imagem 1 - Hero */}
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image
-                  src="/cases/weaver/tela1.jpg"
-                  alt="Weaver - Página inicial"
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                  className={styles.caseImage}
-                />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>“Autenticidade em cada manobra”</h3>
-                <p>O hero abre com foto real de skate, não still de produto em estúdio — a marca se apresenta pela cultura antes de mostrar o primeiro item à venda.</p>
-              </div>
-            </div>
-
-            {/* Imagem 2 - Voz das ruas */}
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image
-                  src="/cases/weaver/tela2.jpg"
-                  alt="Weaver - A voz das ruas"
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                  className={styles.caseImage}
-                />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>Manifesto de marca, não texto institucional</h3>
-                <p>“O asfalto é o nosso palco” — o texto de posicionamento fala a língua de quem vive a cena, com convite para fazer parte da comunidade, não só comprar.</p>
-              </div>
-            </div>
-
-            {/* Imagem 3 - Explore o Hub */}
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image
-                  src="/cases/weaver/tela3.jpg"
-                  alt="Weaver - Curadoria de fotos lifestyle"
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                  className={styles.caseImage}
-                />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>Curadoria visual como vitrine</h3>
-                <p>Um mosaico de fotos reais de skatistas substitui o grid de produto tradicional nessa seção — performance técnica e estética das ruas lado a lado.</p>
-              </div>
-            </div>
-
-            {/* Imagem 4 - Hardware Premium */}
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image
-                  src="/cases/weaver/tela4.jpg"
-                  alt="Weaver - Catálogo de shapes"
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                  className={styles.caseImage}
-                />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>O catálogo, quando finalmente chega</h3>
-                <p>Depois de estabelecer a cultura, o carrossel de produtos entra com preço visível e call-to-action claro — “Hardware Premium” com a mesma identidade visual do resto do site.</p>
-              </div>
-            </div>
-
-            {/* Imagem 5 - Novidades / blog */}
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image
-                  src="/cases/weaver/tela5.jpg"
-                  alt="Weaver - Blog de cultura street"
-                  width={1200}
-                  height={750}
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                  className={styles.caseImage}
-                />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>Conteúdo editorial nativo da loja</h3>
-                <p>Um blog sobre cultura street mantém o visitante voltando mesmo fora do momento de compra — reforçando a Weaver como referência na cena, não só como vitrine.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand
-        title="Sua marca merece essa autenticidade?"
-        description="Vamos conversar sobre como construir um e-commerce que vende identidade, não só produto."
-        primary={{ href: '/contato', label: 'Falar com a equipe' }}
-      />
-    </article>
+    <CaseScreens
+      title="Weaver"
+      meta="Cliente, e-commerce"
+      description={
+        <>
+          E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca. O desafio era vender produto sem perder a autenticidade da cena — nada de loja genérica com cara de catálogo.
+        </>
+      }
+      metrics={[
+        ["3", "Categorias de produto integradas"],
+        ["100%", "Identidade visual autoral"],
+        ["Editorial", "Blog de cultura street nativo da loja"],
+      ]}
+      dir="/cases/weaver"
+      size={[1200,750]}
+      screens={[
+        ["tela1.jpg","página inicial"],
+        ["tela2.jpg","a voz das ruas"],
+        ["tela3.jpg","curadoria de fotos","Curadoria visual como vitrine","Um mosaico de fotos reais de skatistas substitui o grid de produto."],
+        ["tela4.jpg","catálogo de shapes","O catálogo, quando finalmente chega","Depois da cultura, os produtos entram com preço visível e chamada clara."],
+        ["tela5.jpg","blog de cultura street","Conteúdo editorial nativo da loja","Um blog sobre cultura street mantém o visitante voltando."],
+      ]}
+      heading="Vender produto contando uma cultura"
+      lead="Quem compra streetwear compra identidade, não só peça de roupa. Cada seção da loja foi construída para reforçar a cena skate antes de empurrar o carrinho de compras."
+      cta={["Sua marca merece essa autenticidade?", "Vamos conversar sobre como construir um e-commerce que vende identidade, não só produto."]}
+    />
   );
 }

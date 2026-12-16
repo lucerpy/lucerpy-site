@@ -131,6 +131,14 @@
   max-width: 900px;
 }
 
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
 .compareWrap {
   min-width: 0;
 }

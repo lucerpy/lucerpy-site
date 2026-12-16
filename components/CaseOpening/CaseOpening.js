@@ -11,6 +11,7 @@ import styles from './CaseOpening.module.css';
 // Celular: nome em linhas (uma palavra por linha) e a captura de celular da loja.
 // Nunca texto nosso sobre texto do cliente.
 // uma captura {src,alt,width,height,crop?} ou várias empilhadas {stack:[{src,width,height}], alt, width}
+// sem `mobile`, o celular mostra as mesmas telas paradas, empilhadas, sem rolagem presa
 // crop = pixels da borda direita a cortar (tira branca da barra de rolagem)
 function Shots({ shot, className }) {
   const list = shot.stack || [shot];
@@ -43,6 +44,11 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
       const w = h1.scrollWidth;
       if (w > 0) h1.style.fontSize = `${(100 * avail) / w}px`;
       const gutter = parseFloat(cs.paddingLeft);
+      // nome curto fica alto demais: limita a altura e a tela começa abaixo dele
+      const max = (window.innerHeight * 0.66 - h1.offsetTop) / 0.92;
+      if (parseFloat(h1.style.fontSize) > max) h1.style.fontSize = `${max}px`;
+      const room = window.innerHeight - h1.offsetTop - h1.offsetHeight - 24;
+      el.style.setProperty('--room', `min(${window.innerWidth >= 768 ? 54 : 58}svh, ${room}px)`);
       el.style.setProperty('--start', ((window.innerWidth - 2 * gutter) / window.innerWidth).toFixed(4));
     };
 
@@ -70,7 +76,7 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
   }, []);
 
   return (
-    <section ref={root} className={styles.opening}>
+    <section ref={root} className={mobile ? styles.opening : `${styles.opening} ${styles.noMobile}`}>
       <div className={styles.stage}>
         <div className={`container ${styles.head}`}>
           <Link href={backHref} className={styles.back}>{backLabel}</Link>
@@ -81,7 +87,7 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
         <div className={styles.frame}>
           <div className={styles.scroller}>
             <Shots shot={desktop} className={styles.onlyDesktop} />
-            <Shots shot={mobile} className={styles.onlyMobile} />
+            <Shots shot={mobile || desktop} className={styles.onlyMobile} />
           </div>
         </div>
       </div>

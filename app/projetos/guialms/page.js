@@ -1,8 +1,4 @@
-import styles from '../case.module.css';
-import Link from 'next/link';
-import Image from 'next/image';
-import ScreenReveal from '@/components/ScreenReveal/ScreenReveal';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import CaseScreens from '../CaseScreens';
 
 export const metadata = {
   title: 'Case GuiaLMS',
@@ -22,85 +18,29 @@ export const metadata = {
 
 export default function GuiaLMS() {
   return (
-    <article className={styles.caseArticle}>
-      <header className={styles.hero}>
-        <div className="container">
-          <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
-          <p className={styles.meta}>Institucional</p>
-          <h1 className={styles.heroTitle}>GuiaLMS</h1>
-          <p className={styles.heroDescription}>
-            Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico pra quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.
-          </p>
-          <div className={styles.metricsRow}>
-            <div className={styles.metric}>
-              <strong>6 seções</strong>
-              <span>Tendências, IA, Opinião, Design Instrucional e mais</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>Editorial</strong>
-              <span>Estrutura pensada pra leitura e pra conversão</span>
-            </div>
-          </div>
-          <ScreenReveal src="/cases/guialms/guialms-home.jpg" alt="GuiaLMS - Página inicial" priority />
-        </div>
-      </header>
-
-      <section className={styles.gallerySection}>
-        <div className="container">
-          <div className={styles.galleryHeader}>
-            <h2>Conteúdo que também vende</h2>
-            <p>Um portal editorial não vive só de tráfego — cada seção foi pensada pra também gerar lead e apoiar a decisão de compra de quem está pesquisando LMS.</p>
-          </div>
-
-          <div className={styles.presentationGallery}>
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image src="/cases/guialms/guialms-home.jpg" alt="GuiaLMS - Página inicial" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" className={styles.caseImage} />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>A home é uma vitrine editorial, não uma lista</h3>
-                <p>Últimas postagens, mais acessados e escolha do editor dividem a atenção do leitor por critérios diferentes — quem chega sem saber o que procura sempre encontra um próximo artigo relevante pra clicar.</p>
-              </div>
-            </div>
-
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image src="/cases/guialms/guialms-categories.jpg" alt="GuiaLMS - Categorias e newsletter" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" className={styles.caseImage} />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>Categorias que espelham a jornada de decisão</h3>
-                <p>Tendências, Inteligência Artificial, Opinião, Design Instrucional — cada seção corresponde a uma etapa diferente de quem está avaliando adotar ou trocar de plataforma de treinamento.</p>
-              </div>
-            </div>
-
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image src="/cases/guialms/guialms-article.jpg" alt="GuiaLMS - Página de artigo" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" className={styles.caseImage} />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>Artigo com estrutura de autoridade, não só texto corrido</h3>
-                <p>Autor identificado, categoria, tempo de leitura e barra de compartilhamento fixa — sinais que constroem confiança em conteúdo B2B, onde credibilidade da fonte pesa tanto quanto a informação em si.</p>
-              </div>
-            </div>
-
-            <div className={styles.presentationItem}>
-              <div className={styles.imagePlaceholder}>
-                <Image src="/cases/guialms/guialms-content.jpg" alt="GuiaLMS - Estrutura de conteúdo aprofundado" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" className={styles.caseImage} />
-              </div>
-              <div className={styles.itemInfo}>
-                <h3>Profundidade real, organizada pra ser escaneada</h3>
-                <p>Subtítulos, listas numeradas e destaques em negrito quebram textos longos em passos acionáveis — o tipo de estrutura que também favorece ser encontrado e citado por buscadores e IAs generativas.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand
-        title="Seu conteúdo já trabalha por você?"
-        description="Um portal editorial bem estruturado educa, gera autoridade e converte — tudo ao mesmo tempo."
-        primary={{ href: '/contato', label: 'Falar com a equipe' }}
-      />
-    </article>
+    <CaseScreens
+      title="GuiaLMS"
+      meta="Institucional"
+      description={
+        <>
+          Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico pra quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.
+        </>
+      }
+      metrics={[
+        ["6 seções", "Tendências, IA, Opinião, Design Instrucional e mais"],
+        ["Editorial", "Estrutura pensada pra leitura e pra conversão"],
+      ]}
+      dir="/cases/guialms"
+      size={[1200,750]}
+      screens={[
+        ["guialms-home.jpg","página inicial"],
+        ["guialms-categories.jpg","categorias e newsletter"],
+        ["guialms-article.jpg","página de artigo","Artigo com estrutura de autoridade","Autor identificado, categoria, tempo de leitura e compartilhamento fixo."],
+        ["guialms-content.jpg","conteúdo aprofundado","Profundidade organizada pra ser escaneada","Subtítulos, listas numeradas e destaques quebram textos longos em passos."],
+      ]}
+      heading="Conteúdo que também vende"
+      lead="Um portal editorial não vive só de tráfego — cada seção foi pensada pra também gerar lead e apoiar a decisão de compra de quem está pesquisando LMS."
+      cta={["Seu conteúdo já trabalha por você?", "Um portal editorial bem estruturado educa, gera autoridade e converte — tudo ao mesmo tempo."]}
+    />
   );
 }
