@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import styles from '../../privacidade/page.module.css';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Termos de Uso do Atendimento Lucerpy',
   description: 'Termos de uso do Atendimento Lucerpy, o sistema de atendimento pelo WhatsApp desenvolvido e operado pela Lucerpy Digital.',
   alternates: { canonical: 'https://lucerpy.com.br/atendimento/termos' },
   openGraph: {
+    ...OG,
     title: 'Termos de Uso do Atendimento Lucerpy | Lucerpy',
     description: 'Termos de uso do Atendimento Lucerpy.',
     url: 'https://lucerpy.com.br/atendimento/termos',

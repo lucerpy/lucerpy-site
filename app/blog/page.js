@@ -6,6 +6,7 @@ import Lit from '@/components/Lit/Lit';
 import BlogPostsSection from './BlogPostsSection';
 import NewsletterForm from './NewsletterForm';
 import { getSortedPostsData } from '@/lib/blog';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Blog',
@@ -14,6 +15,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/blog',
   },
   openGraph: {
+    ...OG,
     title: 'Blog | Lucerpy',
     description: 'Conteúdo que realmente agrega: design, tecnologia e estratégia digital.',
     url: 'https://lucerpy.com.br/blog',

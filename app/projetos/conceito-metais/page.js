@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
+import { OG } from '@/lib/og';
 
 const IMG = '/cases/conceito-metais/antes-depois';
 
@@ -15,6 +16,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/conceito-metais',
   },
   openGraph: {
+    ...OG,
     title: 'Case Conceito Metais | Lucerpy',
     description: DESCRIPTION,
     url: 'https://lucerpy.com.br/projetos/conceito-metais',

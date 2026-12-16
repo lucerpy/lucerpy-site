@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case GuiaLMS',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/guialms',
   },
   openGraph: {
+    ...OG,
     title: 'Case GuiaLMS | Lucerpy',
     description: 'Portal de conteúdo sobre plataformas de treinamento corporativo (LMS): editorial estruturado, categorias temáticas e captura de newsletter.',
     url: 'https://lucerpy.com.br/projetos/guialms',

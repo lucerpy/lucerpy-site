@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case Inventário de TI',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/inventario-ti',
   },
   openGraph: {
+    ...OG,
     title: 'Case Inventário de TI | Lucerpy',
     description: 'Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.',
     url: 'https://lucerpy.com.br/projetos/inventario-ti',

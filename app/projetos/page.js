@@ -5,6 +5,7 @@ import { Mosaico } from '@/components/Home/Projetos';
 import mosaico from '@/components/Home/Projetos.module.css';
 import { CLIENTES, MOSAICO } from '@/components/Home/mosaico-data';
 import { CONCEPTS } from './projects-data';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Projetos',
@@ -13,6 +14,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos',
   },
   openGraph: {
+    ...OG,
     title: 'Projetos | Lucerpy',
     description: 'Cases que mostram o que acontece quando estratégia e design se encontram de verdade.',
     url: 'https://lucerpy.com.br/projetos',

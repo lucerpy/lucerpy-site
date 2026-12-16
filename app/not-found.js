@@ -4,6 +4,7 @@ import styles from './not-found.module.css';
 
 export const metadata = {
   title: 'Página não encontrada',
+  alternates: { canonical: null }, // endereço que não existe não tem canônico
   robots: {
     index: false,
     follow: true,

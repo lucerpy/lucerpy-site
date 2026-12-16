@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import styles from '../../privacidade/page.module.css';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Exclusão de Dados do Atendimento Lucerpy',
   description: 'Como pedir a exclusão dos seus dados tratados no Atendimento Lucerpy, o sistema de atendimento pelo WhatsApp da Lucerpy Digital.',
   alternates: { canonical: 'https://lucerpy.com.br/atendimento/exclusao-de-dados' },
   openGraph: {
+    ...OG,
     title: 'Exclusão de Dados do Atendimento Lucerpy | Lucerpy',
     description: 'Como pedir a exclusão dos seus dados tratados no Atendimento Lucerpy.',
     url: 'https://lucerpy.com.br/atendimento/exclusao-de-dados',

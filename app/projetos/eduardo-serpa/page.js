@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case Eduardo Serpa',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/eduardo-serpa',
   },
   openGraph: {
+    ...OG,
     title: 'Case Eduardo Serpa | Lucerpy',
     description: 'Portfólio pessoal do fundador da Lucerpy: currículo, stack técnica, experiência, projetos e automações em código aberto numa única página.',
     url: 'https://lucerpy.com.br/projetos/eduardo-serpa',

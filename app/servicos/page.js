@@ -9,6 +9,7 @@ import { Plus } from 'lucide-react';
 import { faqs, faqJsonLd } from '../faq-data';
 import Image from 'next/image';
 import Servicos3 from '@/components/Home/Servicos';
+import { OG } from '@/lib/og';
 
 // Os seis textos, agrupados nos três blocos. Nome do projeto só onde o case comprova o serviço.
 const SERVICES = [
@@ -57,6 +58,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/servicos',
   },
   openGraph: {
+    ...OG,
     title: 'Serviços | Lucerpy',
     description: 'Conheça nossas soluções digitais: UX/UI, sites, landing pages, integrações e automações.',
     url: 'https://lucerpy.com.br/servicos',

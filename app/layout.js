@@ -8,6 +8,7 @@ import CookieConsent from "@/components/CookieConsent/CookieConsent";
 import { LogoRevealProvider } from "@/components/Logo/LogoRevealContext";
 import ConsoleEasterEgg from "@/components/ConsoleEasterEgg/ConsoleEasterEgg";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { OG } from '@/lib/og';
 
 // Overrides Silktide's default theme with the site's own palette.
 const SILKTIDE_THEME_CSS = `
@@ -118,27 +119,13 @@ export const metadata = {
     canonical: "./",
   },
   openGraph: {
+    ...OG,
     title: "Lucerpy | Agência Digital",
     description: "Desenvolvimento de sites, landing pages e automação de atendimento no WhatsApp com IA, construídos com estratégia para transformar visitantes em clientes reais.",
     url: "https://lucerpy.com.br",
-    siteName: "Lucerpy",
-    locale: "pt_BR",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 630,
-        height: 630,
-        alt: "Lucerpy Digital Agency",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lucerpy | Agência Digital",
-    description: "Desenvolvimento de sites, landing pages e automação de atendimento no WhatsApp com IA, construídos com estratégia para transformar visitantes em clientes reais.",
-    images: ["/og-image.jpg"],
-  },
+  // título, descrição e imagem do X saem do openGraph de cada página
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -157,7 +144,7 @@ const jsonLd = {
   "@type": "ProfessionalService",
   "name": "Lucerpy Digital",
   "url": "https://lucerpy.com.br",
-  "logo": "https://lucerpy.com.br/favicon.ico",
+  "logo": "https://lucerpy.com.br/icon.png",
   "description": "Agência digital focada em UX/UI, desenvolvimento web de alta performance e automação de atendimento no WhatsApp com IA para negócios.",
   "sameAs": [
     "https://www.instagram.com/lucerpy.agencia/"

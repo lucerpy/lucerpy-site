@@ -2,6 +2,7 @@ import path from 'path';
 import styles from './page.module.css';
 import PolicyContent from './PolicyContent';
 import { getLastCommitDate } from '@/lib/lastModified';
+import { OG } from '@/lib/og';
 
 const MONTHS = [
   'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
@@ -23,6 +24,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/privacidade',
   },
   openGraph: {
+    ...OG,
     title: 'Política de Privacidade | Lucerpy',
     description: 'Política de privacidade e proteção de dados da Lucerpy Digital.',
     url: 'https://lucerpy.com.br/privacidade',

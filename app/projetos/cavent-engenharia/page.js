@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case Cavent Engenharia',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/cavent-engenharia',
   },
   openGraph: {
+    ...OG,
     title: 'Case Cavent Engenharia | Lucerpy',
     description: 'Redesign completo focado em conversão de leads B2B para a Cavent Engenharia.',
     url: 'https://lucerpy.com.br/projetos/cavent-engenharia',

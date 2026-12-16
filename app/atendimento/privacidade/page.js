@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import styles from '../../privacidade/page.module.css';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Política de Privacidade do Atendimento Lucerpy',
   description: 'Como a Lucerpy Digital trata dados pessoais no Atendimento Lucerpy, o sistema de atendimento pelo WhatsApp para empresas.',
   alternates: { canonical: 'https://lucerpy.com.br/atendimento/privacidade' },
   openGraph: {
+    ...OG,
     title: 'Política de Privacidade do Atendimento Lucerpy | Lucerpy',
     description: 'Como a Lucerpy Digital trata dados pessoais no Atendimento Lucerpy.',
     url: 'https://lucerpy.com.br/atendimento/privacidade',

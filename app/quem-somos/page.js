@@ -5,6 +5,7 @@ import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import CtaBand from '@/components/CtaBand/CtaBand';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Quem Somos',
@@ -13,6 +14,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/quem-somos',
   },
   openGraph: {
+    ...OG,
     title: 'Quem Somos | Lucerpy',
     description: 'Uma equipe movida por resultados reais. Conheça a Lucerpy, agência digital sediada em Indaiatuba que atende Campinas e região.',
     url: 'https://lucerpy.com.br/quem-somos',

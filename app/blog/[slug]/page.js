@@ -3,6 +3,7 @@ import styles from './post.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import ShareButtons from './ShareButtons';
+import { OG } from '@/lib/og';
 
 const AUTHOR = {
   name: 'Eduardo Serpa',
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }) {
       canonical: postUrl,
     },
     openGraph: {
+      ...OG,
       title: postData.title,
       description: postData.description,
       url: postUrl,

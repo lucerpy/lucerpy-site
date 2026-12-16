@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case Torqx Testing Equipment',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/torqx',
   },
   openGraph: {
+    ...OG,
     title: 'Case Torqx Testing Equipment | Lucerpy',
     description: 'Loja Shopify para a Torqx, distribuidora exclusiva AW Dynamometer na América Latina: catálogo técnico, páginas de produto e captura de leads B2B.',
     url: 'https://lucerpy.com.br/projetos/torqx',

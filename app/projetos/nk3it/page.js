@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case NK3IT',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/nk3it',
   },
   openGraph: {
+    ...OG,
     title: 'Case NK3IT | Lucerpy',
     description: 'Site institucional para a NK3IT, empresa de infraestrutura e suporte de TI, focado em geração de leads corporativos.',
     url: 'https://lucerpy.com.br/projetos/nk3it',

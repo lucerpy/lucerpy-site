@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
+import { OG } from '@/lib/og';
 
 const IMG = '/cases/loren-metais/antes-depois';
 
@@ -15,6 +16,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/loren-metais',
   },
   openGraph: {
+    ...OG,
     title: 'Case Loren Metais | Lucerpy',
     description: DESCRIPTION,
     url: 'https://lucerpy.com.br/projetos/loren-metais',

@@ -2,6 +2,7 @@ import styles from './page.module.css';
 import ContactForm from './ContactForm';
 import { Mail, MessageCircle, AtSign, MapPin, Clock } from 'lucide-react';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Contato',
@@ -10,6 +11,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/contato',
   },
   openGraph: {
+    ...OG,
     title: 'Contato | Lucerpy',
     description: 'Fale com a Lucerpy, agência digital em Indaiatuba que atende Campinas e região. Preencha o formulário ou entre em contato direto por e-mail e redes sociais.',
     url: 'https://lucerpy.com.br/contato',

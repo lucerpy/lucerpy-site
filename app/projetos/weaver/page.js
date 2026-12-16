@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case Weaver',
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: 'https://lucerpy.com.br/projetos/weaver',
   },
   openGraph: {
+    ...OG,
     title: 'Case Weaver | Lucerpy',
     description: 'E-commerce de streetwear e cultura skate para a Weaver: shapes, apparel e sneakers com identidade forte de marca.',
     url: 'https://lucerpy.com.br/projetos/weaver',
