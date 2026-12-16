@@ -66,7 +66,8 @@ export default function ContactForm() {
           onChange={handleChange}
           required
         />
-        <label htmlFor="email">e meu e-mail é</label>
+        <span aria-hidden="true" className={styles.comma}>,</span>
+        <label htmlFor="email">meu e-mail é</label>
         <input
           id="email"
           name="email"

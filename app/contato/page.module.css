@@ -1,9 +1,9 @@
 .opening {
-  padding: 120px 0 32px;
+  padding: 112px 0 8px;
 }
 
 .question {
-  font-size: clamp(3rem, 11vw, 11rem);
+  font-size: clamp(3rem, 14vw, 5rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -11,15 +11,27 @@
   text-wrap: balance;
 }
 
+@media (min-width: 768px) {
+  .question {
+    font-size: 10vw;
+    white-space: nowrap;
+  }
+}
+
 .lead {
-  margin-top: 40px;
+  margin-top: 24px;
   max-width: 40ch;
   font-size: 1.25rem;
   color: var(--color-text-muted);
 }
 
+.comma {
+  margin-left: -14px;
+  margin-right: -4px;
+}
+
 .formSection {
-  padding: 32px 0 64px;
+  padding: 24px 0 64px;
 }
 
 .form {

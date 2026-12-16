@@ -31,54 +31,26 @@ export default function QuemSomos() {
       </section>
 
       <section className={`${styles.person} ${styles.person0}`} aria-labelledby="pessoa-0">
-        <div className="container">
-          <h2 id="pessoa-0" className={styles.bigName}>Eduardo Serpa</h2>
-          <div className={styles.personGrid}>
-            <div className={styles.personText}>
-              <p className={styles.teamRole}>Especialista em e-commerce e lojas virtuais</p>
-              <p className={styles.teamBio}>Mais de cinco anos dedicados ao e-commerce, implantando, migrando e redesenhando lojas virtuais em Shopify e Loja Integrada. Cuida da loja de ponta a ponta: escolha da plataforma, migração sem perder SEO, tema sob medida, catálogo, página de produto, checkout, frete e meios de pagamento, sempre com foco em UX/UI e conversão. Na Shopify, já projetou painéis administrativos completos dentro do Shopify Admin; na Loja Integrada, refaz o tema inteiro sem mudar uma URL nem tirar a loja do ar.</p>
-              <ul className={styles.teamStack}>
-                <li>Shopify</li>
-                <li>Loja Integrada</li>
-                <li>E-commerce</li>
-                <li>UI/UX</li>
-                <li>Figma</li>
-                <li>React</li>
-                <li>TypeScript</li>
-                <li>Node.js</li>
-                <li>GraphQL</li>
-                <li>SEO</li>
-              </ul>
-            </div>
-            <div className={styles.photo}>
-              <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" width={928} height={928} sizes="(max-width: 992px) 100vw, 40vw" className={styles.photoImg} />
-            </div>
-          </div>
+        <h2 id="pessoa-0" className={styles.bigName}>Eduardo<br />Serpa</h2>
+        <div className={styles.photo}>
+          <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" fill sizes="(max-width: 992px) 100vw, 50vw" priority className={styles.photoImg} />
+        </div>
+        <div className={styles.personText}>
+          <p className={styles.teamRole}>Especialista em e-commerce e lojas virtuais</p>
+          <p className={styles.teamBio}>Mais de cinco anos dedicados ao e-commerce: implanta, migra e redesenha lojas virtuais em Shopify e Loja Integrada, com foco em UX/UI e conversão.</p>
+          <p className={styles.teamStack}>Shopify, Loja Integrada, E-commerce, UI/UX, Figma, React, TypeScript, Node.js, GraphQL, SEO</p>
         </div>
       </section>
 
       <section className={`${styles.person} ${styles.person1}`} aria-labelledby="pessoa-1">
-        <div className="container">
-          <h2 id="pessoa-1" className={styles.bigName}>Lucas Pereira</h2>
-          <div className={styles.personGrid}>
-            <div className={styles.personText}>
-              <p className={styles.teamRole}>Especialista em automação e dados</p>
-              <p className={styles.teamBio}>Automação de processos com n8n e Python, aplicando IA a fluxos reais de dados. Cursando MBA em AI, Data Science e Big Data pela PUCRS.</p>
-              <ul className={styles.teamStack}>
-                <li>Python</li>
-                <li>n8n</li>
-                <li>SQL</li>
-                <li>Power BI</li>
-                <li>IA Generativa</li>
-                <li>FastAPI</li>
-                <li>PostgreSQL</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-            <div className={styles.photo}>
-              <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 992px) 100vw, 40vw" className={`${styles.photoImg} ${styles.photoRound}`} />
-            </div>
-          </div>
+        <h2 id="pessoa-1" className={styles.bigName}>Lucas<br />Pereira</h2>
+        <div className={`${styles.photo} ${styles.photoCircleWrap}`}>
+          <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" fill sizes="(max-width: 992px) 100vw, 50vw" className={styles.photoCircle} />
+        </div>
+        <div className={styles.personText}>
+          <p className={styles.teamRole}>Especialista em automação e dados</p>
+          <p className={styles.teamBio}>Automação de processos com n8n e Python, aplicando IA a fluxos reais de dados. Cursando MBA em AI, Data Science e Big Data pela PUCRS.</p>
+          <p className={styles.teamStack}>Python, n8n, SQL, Power BI, IA Generativa, FastAPI, PostgreSQL, JavaScript</p>
         </div>
       </section>
 
