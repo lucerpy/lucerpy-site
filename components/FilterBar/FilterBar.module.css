@@ -6,7 +6,7 @@
 
 /* Filtro em pílula, mesmo raio do botão */
 .btn {
-  min-height: 44px;
+  min-height: var(--btn-h);
   padding: 0 20px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-pill);

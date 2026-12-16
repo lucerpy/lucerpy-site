@@ -1,7 +1,7 @@
 import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
-import Footer from "@/components/originkit/footer-02";
+import Footer from "@/components/Rodape/Rodape";
 import PageTransition from "@/components/PageTransition";
 import WhatsAppButton from "@/components/WhatsAppButton/WhatsAppButton";
 import CookieConsent from "@/components/CookieConsent/CookieConsent";
@@ -14,7 +14,7 @@ const SILKTIDE_THEME_CSS = `
 #stcm-wrapper {
   --boxShadow: -5px 5px 10px 0px #00000012, 0px 0px 50px 0px #0000001a;
   --fontFamily: Helvetica Neue, Segoe UI, Arial, sans-serif;
-  --primaryColor: #ccec7b;
+  --primaryColor: #16181F; /* grafite: links, ícones e botão X (lima não é cor de texto no branco) */
   --backgroundColor: #FFFFFF;
   --textColor: #16181F;
   --backdropBackgroundColor: #16181F33;
@@ -50,12 +50,14 @@ const SILKTIDE_THEME_CSS = `
   box-shadow: 0 -8px 24px rgba(22, 24, 31, 0.08);
 }
 #stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.4; margin: 0; color: #5B5F69; flex: 1 1 auto; }
+#stcm-wrapper #stcm-banner p a { color: #16181F; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 #stcm-wrapper #stcm-banner .stcm-logo { display: none; }
 #stcm-wrapper #stcm-banner .stcm-actions { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 0; }
 #stcm-wrapper #stcm-banner .stcm-actions-row { flex-grow: 0; }
-#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #16181F; text-decoration: underline; min-height: 44px; align-items: center; }
+#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #16181F; text-decoration: underline; min-height: 48px; align-items: center; }
 #stcm-wrapper .stcm-button {
   min-height: 44px;
+  min-height: 48px;
   padding: 0 24px;
   font-size: 14px;
   font-weight: 600;
@@ -64,6 +66,7 @@ const SILKTIDE_THEME_CSS = `
   color: #16181F;
   border-radius: 9999px;
 }
+#stcm-wrapper .stcm-button-primary { background-color: #CCEC7B; color: #16181F; }
 #stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #16181F; }
 #stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border: 2px solid #16181F; color: #16181F; }
 #stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #16181F; color: #FFFFFF; border-color: #16181F; }
@@ -80,8 +83,7 @@ body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 9
 @media (max-width: 640px) {
   #stcm-wrapper #stcm-banner { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 16px 10px; }
   #stcm-wrapper #stcm-banner p { font-size: 13px; line-height: 1.3; }
-  #stcm-wrapper .stcm-button { min-height: 40px; padding: 0 16px; }
-  #stcm-wrapper #stcm-banner .stcm-preferences-button { min-height: 40px; }
+  #stcm-wrapper .stcm-button { padding: 0 16px; }
   #stcm-wrapper .stcm-button { padding: 0 16px; }
 }
 

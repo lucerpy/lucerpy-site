@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Button from '../Button/Button';
 import Logo from '../Logo/Logo';
 import styles from './Navbar.module.css';
@@ -20,6 +21,8 @@ const LINKS = [
 export default function Navbar() {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
+  const [semAnimacao, setSemAnimacao] = useState(false);
+  const pathname = usePathname();
   const botao = useRef(null);
   const painel = useRef(null);
 
@@ -30,6 +33,18 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    try { setSemAnimacao(localStorage.getItem('lucerpy-sem-animacao') === '1'); } catch {}
+  }, []);
+
+  const alternarAnimacao = () => {
+    const proximo = !semAnimacao;
+    try { localStorage.setItem('lucerpy-sem-animacao', proximo ? '1' : '0'); } catch {}
+    setSemAnimacao(proximo);
+    window.dispatchEvent(new Event('lucerpy:animacao'));
+    setAberto(false);
+  };
 
   // Menu aberto (sem blur no cabeçalho: ele prenderia o painel fixo):  trava a rolagem, Esc fecha, foco vai ao primeiro link e volta ao botão
   useEffect(() => {
@@ -77,6 +92,11 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
+          {pathname === '/' && (
+            <button type="button" className={styles.opcao} onClick={alternarAnimacao} aria-pressed={semAnimacao}>
+              {semAnimacao ? 'Ver com animação' : 'Ver sem animação'}
+            </button>
+          )}
         </nav>
       </div>
     </header>

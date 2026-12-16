@@ -312,11 +312,11 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
-    gap: 16px;
+    gap: 12px;
     padding-top: 0;
-    padding-bottom: 32px;
+    padding-bottom: 20px;
   }
-  .tituloMedio { font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+  .tituloMedio { font-size: clamp(1.625rem, 6.9vw, 2rem); }
   /* o apoio fica no HTML (SEO e leitor de tela), só não ocupa a tela pequena */
   .apoioMedio {
     position: absolute;
@@ -330,3 +330,36 @@
 /* Com a cena 3D ligada, ela é o fundo: some o pôster e o fundo das cenas */
 .viagem[data-3d='true'] .cena { background: transparent; }
 .viagem[data-3d='true'] .arte { display: none; }
+
+/* ---------- cena 2: a frase, gigante, de margem a margem ---------- */
+.frase .protecao { display: none; }
+
+.frase .texto {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 112px;
+  padding-bottom: 80px;
+}
+
+/* Desktop: 2 linhas (Estratégia e execução / no mesmo lugar.) preenchendo a largura.
+   Celular: 4 linhas. 9,7 e 5,2 = largura da linha mais longa, em "em", do Outfit 800 (medido). */
+.fraseGigante {
+  width: 100%;
+  font-size: calc((100vw - 2 * var(--gutter)) / 9.7);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+@media (max-width: 767px) {
+  .fraseGigante { font-size: calc((100vw - 2 * var(--gutter)) / 5.2); }
+}
+
+/* O ponto final é o lugar onde a bola lima para; com o 3D ligado ele fica invisível
+   (a bola assume), sem o 3D continua grafite. A cena 3D lê este elemento: [data-ponto-final]. */
+.viagem[data-3d='true'] .pontoFinal { color: transparent; }
+
+.frase .texto a { margin-left: -12px; }

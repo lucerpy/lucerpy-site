@@ -10,45 +10,33 @@ export default function Home() {
     <Viagem>
       <Cena
         indice={0}
+        className={styles.abertura}
         arte={
-          <Image
-            src="/logo/lucerpy-wordmark-black-lime-dot-transparent.png"
-            alt=""
-            width={1600}
-            height={500}
-            priority
-            sizes="100vw"
-            className={styles.logoGigante}
-          />
-        }
-      >
-        <h1 className={styles.titulo}>Sites rápidos que transformam visitantes em clientes.</h1>
-        <p className={styles.apoio}>
-          UX/UI, sites, landing pages e automações construídas com estratégia.
-        </p>
-        <div className={styles.acoes}>
-          <Button href="/contato" variant="primary">Começar projeto</Button>
-          <Button href="/projetos" variant="link">Ver portfólio</Button>
-        </div>
-      </Cena>
-
-      <Cena
-        indice={1}
-        className={styles.estudio}
-        arte={
-          <div className={styles.objeto}>
-            <Image src="/cases/cavent/tela1.jpeg" alt="" fill sizes="(max-width: 767px) 90vw, 46vw" />
+          <div className={styles.palavra}>
+            {/* Real logo da marca (recortes do arquivo oficial). A cena 3D da Faísca ocupa exatamente este lugar. */}
+            <Image src="/logo/palavra-palavra.webp" alt="" width={2096} height={485} priority sizes="100vw" className={styles.palavraInteira} />
+            <div className={styles.palavraLinhas}>
+              <Image src="/logo/palavra-lu.webp" alt="" width={560} height={381} priority sizes="100vw" />
+              <Image src="/logo/palavra-cer.webp" alt="" width={791} height={311} priority sizes="100vw" />
+              <Image src="/logo/palavra-py.webp" alt="" width={723} height={415} priority sizes="100vw" />
+            </div>
           </div>
         }
       >
-        <h2 className={styles.titulo}>Estratégia e execução no mesmo lugar.</h2>
-        <p className={styles.apoio}>
-          Unimos design focado em conversão, desenvolvimento de alta performance e automações
-          inteligentes para fazer seu negócio crescer de verdade.
-        </p>
-        <div className={styles.acoes}>
-          <Button href="/quem-somos" variant="primary">Quem somos</Button>
+        <div className={styles.faixaTexto}>
+          <h1 className={styles.tituloMedio}>Sites rápidos que transformam visitantes em clientes.</h1>
+          <p className={styles.apoioMedio}>
+            UX/UI, sites, landing pages e automações construídas com estratégia.
+          </p>
         </div>
+        <Button href="/contato" variant="primary" className={styles.botaoFaixa}>Começar projeto</Button>
+      </Cena>
+
+      <Cena indice={1} className={styles.frase} arte={null}>
+        <h2 className={styles.fraseGigante}>
+          Estratégia e execução no mesmo lugar<span data-ponto-final className={styles.pontoFinal}>.</span>
+        </h2>
+        <Button href="/quem-somos" variant="link">Quem somos</Button>
       </Cena>
     </Viagem>
   );

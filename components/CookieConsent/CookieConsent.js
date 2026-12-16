@@ -110,7 +110,7 @@ function initSilktide() {
     text: {
       prompt: {
         description:
-          '<p>Usamos cookies para melhorar sua experiência e analisar o tráfego do site.</p>',
+          '<p>Usamos cookies para medir visitas e, se você permitir, para anúncios. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>',
         acceptAllButtonText: 'Aceitar',
         acceptAllButtonAccessibleLabel: 'Aceitar todos os cookies',
         rejectNonEssentialButtonText: 'Rejeitar',

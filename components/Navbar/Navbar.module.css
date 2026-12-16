@@ -24,7 +24,14 @@
   height: 80px;
 }
 
+/* Na abertura da Home a logo gigante é a palavra: a pequena surge quando ela sai */
+:global(html[data-abertura='true']) .brand {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .brand {
+  transition: opacity 0.3s ease;
   /* alinha a letra L (não a caixa da imagem) com a margem do site */
   margin-left: -16px;
   display: flex;
@@ -39,6 +46,13 @@
 
 .contato {
   display: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Na abertura só 'Começar projeto' aparece: este volta junto com a logo pequena */
+:global(html[data-abertura='true']) .contato {
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (min-width: 768px) {
@@ -136,3 +150,15 @@
 @media (prefers-reduced-motion: reduce) {
   .header, .painel, .painelAberto, .icone::before, .icone::after { transition: none; }
 }
+
+.opcao {
+  margin-top: 24px;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.opcao:hover { color: var(--color-ink); }
