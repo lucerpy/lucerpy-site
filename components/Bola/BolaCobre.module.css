@@ -1,13 +1,13 @@
-.cobre { position: relative; background: var(--color-primary); color: var(--color-ink); }
-.tinta { display: none; }
-.conteudo { position: relative; }
+.cobre { position: relative; }
+.palco { display: flex; flex-direction: column; justify-content: center; background: var(--color-primary); color: var(--color-ink); }
 
-/* com movimento: o bloco começa claro e a bola lima, atrás do conteúdo, vira o fundo dele */
-.cobre[data-anima] { background: var(--color-bg); }
-.cobre[data-anima] .tinta {
-  display: block;
-  position: absolute;
-  inset: 0;
-  background: var(--color-primary);
-  pointer-events: none;
+/* com movimento: o bloco fica fixo no lugar final, recortado pela bola; ao chegar, segue a rolagem */
+.cobre[data-anima] { pointer-events: none; }
+.cobre[data-anima] .palco {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 61; /* acima da página, abaixo do cabeçalho (100) e do WhatsApp (90) */
+  padding-top: calc(var(--cabecalho, 0px) + 32px);
+  pointer-events: auto;
 }
+.cobre[data-anima][data-chegou='true'] .palco { position: absolute; }

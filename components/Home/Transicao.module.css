@@ -1,5 +1,5 @@
-/* A altura vem do conteúdo. Título de margem a margem; embaixo, texto na margem esquerda e botão na direita. */
-.lima { padding-block: 80px; } /* cor e movimento: components/Bola/BolaCobre */
+/* A altura vem do conteúdo (mais o que sobrar da janela acima do rodapé). Título de margem a margem; embaixo, texto na margem esquerda e botão na direita. */
+.lima { padding-block: 32px; } /* cor e movimento: components/Bola/BolaCobre */
 .titulo {
   margin-left: -0.03em; /* compensa o recuo da letra gigante: o V começa na linha do texto */
   font-size: calc((100vw - 2 * var(--gutter)) / 8.1);
@@ -21,7 +21,7 @@
 .linha p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; }
 
 @media (max-width: 767px) {
-  .lima { padding-block: 64px; }
+  .lima { padding-block: 32px 48px; }
   .titulo { font-size: calc((100vw - 2 * var(--gutter)) / 4.9); white-space: normal; }
   .linha { flex-direction: column; align-items: flex-start; }
 }
@@ -29,4 +29,9 @@
 /* janela alta: título em duas linhas, para o fim em lima ocupar a tela junto com o rodapé */
 @media (min-width: 768px) and (min-height: 900px) {
   .titulo { font-size: min(calc((100vw - 2 * var(--gutter)) / 4.9), 20vh); white-space: normal; max-width: 6em; }
+}
+
+/* celular: o título fica no terço de cima, com folga sob o cabeçalho */
+@media (max-width: 767px) {
+  section[data-anima][data-chegou] .lima { padding-top: calc(var(--cabecalho, 0px) + 80px); }
 }
