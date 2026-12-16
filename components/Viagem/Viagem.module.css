@@ -179,8 +179,8 @@
 
 /* ---------- viagem (rolagem guiada, com 3D por trás) ---------- */
 .viagem[data-modo='viagem'] {
-  /* 100svh de palco + 150svh por cena que sobra */
-  height: calc(100svh + (var(--n) - 1) * 150svh);
+  /* 100svh de palco + a rolagem de todas as cenas menos a última */
+  height: calc(100svh + var(--rolagem) * 100svh);
 }
 
 .viagem[data-modo='viagem'] .palco {
@@ -329,7 +329,7 @@
 
 /* Com a cena 3D ligada, ela é o fundo: some o pôster e o fundo das cenas */
 .viagem[data-3d='true'] .cena { background: transparent; }
-.viagem[data-3d='true'] .arte { display: none; }
+.viagem[data-3d='true'] .cena:not(.cenaHtml) .arte { display: none; }
 
 /* ---------- cena 2: a frase, gigante, de margem a margem ---------- */
 .frase .protecao { display: none; }
@@ -349,7 +349,7 @@
 .fraseGigante {
   width: 100%;
   font-size: calc((100vw - 2 * var(--gutter)) / 9.7);
-  line-height: 0.98;
+  line-height: 1.08;
   letter-spacing: -0.04em;
   font-weight: 800;
 }
@@ -363,3 +363,91 @@
 .viagem[data-3d='true'] .pontoFinal { color: transparent; }
 
 .frase .texto a { margin-left: -12px; }
+
+/* =====================================================================
+   Cenas 3 a 5 (HTML para a cena 3D encaixar depois)
+   --de / --ate = faixa de --cena em que a cena está de pé (plateau); fora dela esmaece.
+   Dentro da faixa, p = (--cena - --de) / (--ate - --de) escolhe qual item aparece.
+   ===================================================================== */
+.cenaHtml .protecao { display: none; }
+.cenaHtml .texto { padding: 0; }
+
+.itens { width: 100%; }
+
+/* Sem 3D / sem rolagem guiada: cada item é uma faixa de tela cheia, uma embaixo da outra */
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 100svh;
+  padding: 120px var(--gutter) 80px;
+}
+
+.itemMeta {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.itemNome {
+  font-size: clamp(2.5rem, 7.2vw, 8rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.itemAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.itemAcoes a:last-child:not(:first-child) { margin-left: -12px; }
+
+/* Serviços: a palavra de cada camada em tamanho de frase */
+.palavraGigante {
+  font-size: calc((100vw - 2 * var(--gutter)) / 5.4);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+.itemLinha { max-width: 560px; font-size: 1.125rem; color: var(--color-text-muted); }
+
+/* Final: a inundação lima, texto grafite */
+.cenaFinal { background: var(--color-primary); }
+.cenaFinal .texto { align-items: flex-start; justify-content: center; }
+.cenaFinal .item { min-height: 100svh; justify-content: center; }
+.finalTitulo {
+  font-size: calc((100vw - 2 * var(--gutter)) / 9);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+.cenaFinal .itemLinha { color: var(--color-ink); }
+
+@media (max-width: 767px) {
+  .item { padding: 96px var(--gutter) 40px; }
+  .finalTitulo { font-size: calc((100vw - 2 * var(--gutter)) / 4.4); }
+}
+
+/* ---- com rolagem guiada: os itens ficam empilhados no palco e trocam pela rolagem ---- */
+.viagem[data-modo='viagem'] .cenaHtml {
+  opacity: clamp(0, min(calc((var(--cena) - var(--de) + 0.17) * 6), calc((var(--ate) + 0.17 - var(--cena)) * 6)), 1);
+}
+.viagem[data-modo='viagem'] .cenaFinal {
+  opacity: clamp(0, calc((var(--cena) - 3.9) * 10), 1);
+}
+.viagem[data-modo='viagem'] .cenaHtml .texto { position: absolute; inset: 0; }
+.viagem[data-modo='viagem'] .cenaHtml .itens { position: absolute; inset: 0; }
+.viagem[data-modo='viagem'] .cenaHtml .item {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  /* p vai de 0 a 1; cada item brilha em torno de (j + 0,5) / n */
+  opacity: clamp(0, calc(1 - abs((var(--cena) - var(--de)) / (var(--ate) - var(--de)) - (var(--j) + 0.5) / var(--n)) * var(--n) * 1.4), 1);
+}
+.viagem[data-modo='viagem'] .cenaFinal .item { opacity: 1; }
+.viagem[data-3d='true'] .cenaFinal { background: var(--color-primary); }

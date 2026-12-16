@@ -22,14 +22,27 @@ function temWebGL() {
   }
 }
 
-const CENAS = [
-  { id: 'inicio', nome: 'Início' },
-  { id: 'mergulho', nome: 'Mergulho' },
-];
-const PASSO = 1.5; // cada cena ocupa 150svh de rolagem
+// Cada cena: id, nome (marcador), peso (rolagem da cena até a próxima, em alturas de janela),
+// inicio (a partir de qual --cena ela vale como "atual") e alvo (--cena para onde o marcador leva).
+// O último peso é ignorado: a última cena é onde a viagem termina.
+function posicao(cenas, c) {
+  const k = Math.min(cenas.length - 1, Math.floor(c));
+  let acima = 0;
+  for (let j = 0; j < k; j++) acima += cenas[j].peso;
+  return acima + (c - k) * (cenas[k].peso || 0);
+}
+function cenaDe(cenas, pos) {
+  let acima = 0;
+  for (let k = 0; k < cenas.length - 1; k++) {
+    if (pos < acima + cenas[k].peso) return k + (pos - acima) / cenas[k].peso;
+    acima += cenas[k].peso;
+  }
+  return cenas.length - 1;
+}
 const CHAVE = 'lucerpy-sem-animacao';
 
-export default function Viagem({ children }) {
+export default function Viagem({ children, cenas }) {
+  const CENAS = cenas;
   const raiz = useRef(null);
   const [modo, setModo] = useState('faixas'); // 'faixas' = sem 3D e sem rolagem guiada (padrão do servidor)
   const [ativa, setAtiva] = useState(0);
@@ -69,8 +82,9 @@ export default function Viagem({ children }) {
     const atualizar = () => {
       quadro = 0;
       const vh = window.innerHeight;
-      const c = Math.min(CENAS.length - 1, Math.max(0, -el.getBoundingClientRect().top / (PASSO * vh)));
-      const i = Math.round(c);
+      const c = Math.max(0, cenaDe(CENAS, -el.getBoundingClientRect().top / vh));
+      let i = 0;
+      CENAS.forEach((x, k) => { if (c >= x.inicio) i = k; });
       el.style.setProperty('--cena', c.toFixed(3));
       el.dataset.cena = String(i);
       setAtiva((anterior) => (anterior === i ? anterior : i));
@@ -84,7 +98,7 @@ export default function Viagem({ children }) {
       window.removeEventListener('resize', pedir);
       if (quadro) cancelAnimationFrame(quadro);
     };
-  }, [modo]);
+  }, [modo, CENAS]);
 
   // Só a cena à vista recebe foco e leitor de tela (as outras ficam transparentes)
   useEffect(() => {
@@ -99,10 +113,10 @@ export default function Viagem({ children }) {
     const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const topo = el.getBoundingClientRect().top + window.scrollY;
     const alvo = modo === 'viagem'
-      ? topo + i * PASSO * window.innerHeight
+      ? topo + posicao(CENAS, CENAS[i].alvo) * window.innerHeight
       : el.children[0].querySelectorAll('[data-cena-bloco]')[i].getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: alvo, behavior: suave });
-  }, [modo]);
+  }, [modo, CENAS]);
 
   // "Ver sem animação" mora no Menu (Navbar): ele guarda a escolha e avisa por evento
   useEffect(() => {
@@ -148,7 +162,7 @@ export default function Viagem({ children }) {
       data-modo={modo}
       data-3d={tresD ? 'true' : undefined}
       data-cena="0"
-      style={{ '--cena': 0, '--n': CENAS.length }}
+      style={{ '--cena': 0, '--rolagem': CENAS.slice(0, -1).reduce((t, x) => t + x.peso, 0) }}
       aria-label="Lucerpy"
     >
       <div className={styles.palco}>
@@ -178,11 +192,11 @@ export default function Viagem({ children }) {
 }
 
 // Uma cena = fundo (arte parada, usada sem 3D) + texto em HTML.
-export function Cena({ indice, arte, children, className = '' }) {
+export function Cena({ indice, arte, children, className = '', de, ate }) {
   return (
     <article
       className={`${styles.cena} ${className}`}
-      style={{ '--i': indice }}
+      style={{ '--i': indice, '--de': de, '--ate': ate }}
       data-cena-bloco
     >
       <div className={styles.arte} aria-hidden="true">{arte}</div>
