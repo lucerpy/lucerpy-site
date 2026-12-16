@@ -5,7 +5,7 @@
 
 import {
   Scene, PerspectiveCamera, Color, HemisphereLight, DirectionalLight, Mesh, MeshStandardMaterial, MeshBasicMaterial,
-  ShadowMaterial, SphereGeometry, PlaneGeometry, ExtrudeGeometry, Shape, ShapeGeometry, CanvasTexture, SRGBColorSpace, Vector3,
+  ShadowMaterial, SphereGeometry, PlaneGeometry, ExtrudeGeometry, Shape, ShapeGeometry, Texture, LinearFilter, SRGBColorSpace, Vector3,
 } from "three";
 
 const AD = "/antes-depois/depois-";
@@ -90,50 +90,75 @@ export function createScenes35({ renderer, host, root, small }) {
   const flood = new Mesh(bola.geometry, new MeshBasicMaterial({ color: lima, transparent: true, opacity: 0, toneMapped: false }));
   scene.add(flood);
 
-  // texturas aos poucos: uma página por vez, decodificada fora da linha principal
-  let alive = true, telasProntas = 0, camadasProntas = 0;
-  const W = small ? 720 : 1440;
-  const folga = () => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 500 }) : setTimeout(ok, 60)));
+  // texturas: só a tela em foco e a próxima; o resto é solto. A decodificação (ImageBitmap) sai da linha principal
+  // e é fechada assim que sobe para a placa de vídeo: não fica cópia na memória.
+  let alive = true, querido = [], carregando = false, mem = 0;
+  const W = small ? 640 : 1440, ALTO = small ? 2048 : 4096; // celular: largura próxima da exibida, página longa cortada
+  const conta = (v) => { mem += v; host.dataset.mem3d = String(Math.round(mem / 1048576)); };
   const mostrar = (t, i) => {
     const tex = t.paginas[i]; if (!tex || t.atual === i) return;
     const novo = t.atual < 0; t.atual = i; t.front.material.map = tex;
     if (novo) { t.front.material.color.set(0xffffff); t.front.material.needsUpdate = true; }
   };
-  const textura = (t, fonte, i) => {
-    const tex = new CanvasTexture(fonte); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 8;
-    t.paginas[i] = tex; renderer.initTexture(tex);
+  const soltar = (t) => {
+    if (!t.paginas.length && !t.pronta) return;
+    for (const tex of t.paginas) if (tex) { tex.dispose(); conta(-tex.userData.bytes); }
+    t.paginas = []; t.atual = -1; t.pronta = false;
+    t.front.material.map = null; t.front.material.color.set(0xf2f3f5); t.front.material.needsUpdate = true;
+  };
+  const subir = (t, bmp, i) => {
+    const tex = new Texture(bmp); tex.colorSpace = SRGBColorSpace; tex.anisotropy = small ? 2 : 8; tex.flipY = false;
+    if (small) { tex.generateMipmaps = false; tex.minFilter = LinearFilter; }
+    tex.userData = { iw: bmp.width, ih: bmp.height, bytes: bmp.width * bmp.height * 4 * (small ? 1 : 1.34) };
+    tex.needsUpdate = true; renderer.initTexture(tex); bmp.close();
+    t.paginas[i] = tex; conta(tex.userData.bytes);
     if (t.atual < 0) mostrar(t, i);
   };
-  const cobrir = (tex, prop, u, oculto = 0) => { // prop = largura / altura da tela; a página começa onde a tela fica visível
-    const r = tex.image.width / tex.image.height / prop;
-    tex.repeat.set(Math.min(1, 1 / r), Math.min(1, r));
-    tex.offset.set((1 - tex.repeat.x) / 2, (1 - tex.repeat.y * (1 - oculto)) * (1 - u));
-  };
-  async function carregar(t) {
-    const largura = t.alta ? Math.min(W, 720) : W;
-    for (let i = 0; i < t.urls.length; i++) {
-      const blob = await (await fetch(t.urls[i])).blob();
-      const bmp = await createImageBitmap(blob, { resizeWidth: largura, resizeQuality: "high" });
-      const cv = document.createElement("canvas"); cv.width = bmp.width; cv.height = Math.min(bmp.height, 4096);
-      cv.getContext("2d").drawImage(bmp, 0, 0); bmp.close();
-      if (!alive) return;
-      textura(t, cv, i);
-      await folga();
-    }
-  }
-  function desenharCodigo(t) {
+  async function codigo() { // trecho real deste site desenhado como texto
     const cv = document.createElement("canvas"); cv.width = W; cv.height = (W * 10) / 16;
     const g = cv.getContext("2d"), linhas = CODIGO.split("\n"), px = W / 50;
     g.fillStyle = "#16181f"; g.fillRect(0, 0, cv.width, cv.height);
     g.font = `${px}px ui-monospace, Consolas, Menlo, monospace`; g.textBaseline = "top";
     linhas.forEach((l, i) => { g.fillStyle = l.startsWith("//") ? "#ccec7b" : "#ffffff"; g.fillText(l, px * 1.5, px * 2 + i * px * 1.9, W - px * 3); });
-    textura(t, cv, 0);
+    const bmp = await createImageBitmap(cv, { imageOrientation: "flipY" }); cv.width = cv.height = 0;
+    return bmp;
   }
-  (async () => {
-    for (const t of telas) { await carregar(t); telasProntas++; }
-    desenharCodigo(camadas[1]); await folga();
-    await carregar(camadas[0]); await carregar(camadas[2]); camadasProntas = 1;
-  })().catch(() => {}); // sem a captura, o HTML continua mostrando a imagem
+  async function pagina(url, largura) {
+    const blob = await (await fetch(url)).blob();
+    const inteira = await createImageBitmap(blob, { resizeWidth: largura, resizeQuality: "high" });
+    const bmp = await createImageBitmap(inteira, 0, 0, inteira.width, Math.min(inteira.height, ALTO), { imageOrientation: "flipY" });
+    inteira.close();
+    return bmp;
+  }
+  async function carregar() {
+    if (carregando) return;
+    carregando = true;
+    for (;;) {
+      const t = alive && querido.find((x) => !x.pronta && !x.falhou);
+      if (!t) break;
+      try {
+        const n = t.urls ? t.urls.length : 1;
+        for (let i = 0; i < n && alive && querido.includes(t); i++) {
+          const bmp = t.urls ? await pagina(t.urls[i], t.alta ? Math.min(W, 540) : W) : await codigo();
+          if (!alive || !querido.includes(t)) { bmp.close(); break; } // a pessoa já passou
+          subir(t, bmp, i);
+          if (i === n - 1) t.pronta = true;
+        }
+      } catch { t.falhou = true; } // sem a captura, o HTML continua mostrando a imagem
+    }
+    carregando = false;
+  }
+  const querer = (lista) => {
+    querido = lista;
+    for (const t of [...telas, ...camadas]) if (!lista.includes(t)) soltar(t);
+    carregar();
+  };
+  const soltarSombra = () => { sun.shadow.map?.dispose(); sun.shadow.map = null; sun.shadow.mapPass?.dispose(); sun.shadow.mapPass = null; };
+  const cobrir = (tex, prop, u, oculto = 0) => { // prop = largura / altura da tela; a página começa onde a tela fica visível
+    const r = tex.userData.iw / tex.userData.ih / prop, ry = Math.min(1, r);
+    tex.repeat.set(Math.min(1, 1 / r), ry);
+    tex.offset.set((1 - tex.repeat.x) / 2, (1 - ry * (1 - oculto)) * (1 - u));
+  };
 
   // item em foco e retângulo da tela em HTML (relativo à janela do 3D)
   const caixas = () => root.querySelectorAll("[data-itens]");
@@ -151,10 +176,13 @@ export function createScenes35({ renderer, host, root, small }) {
     const W_ = host.clientWidth || 1, H_ = host.clientHeight || 1;
     const nova = c < 3 ? 3 : 4;
     const a = foco(caixas()[nova - 3]);
-    const pronto = nova === 3 ? telasProntas > 0 : camadasProntas > 0;
-    const m = [telasProntas > 0 && "3", camadasProntas && "4"].filter(Boolean).join(" ");
-    if (m !== marca) { marca = m; root.dataset.cenas3d = m; }
-    if (!a || (!pronto && c < FLOOD)) { renderer.setClearColor(0xffffff); renderer.clear(); return; }
+    if (!a) { renderer.setClearColor(0xffffff); renderer.clear(); return; }
+    // vivas: a tela em foco e a próxima; na passagem para os serviços, a última e a primeira camada
+    querer(nova === 3 ? [telas[a.k], ...(a.k + 1 < telas.length ? [telas[a.k + 1]] : [camadas[0]])] : c < FLOOD + 0.26 ? [camadas[a.k], camadas[(a.k + 1) % SERVICOS]] : []);
+    const pronto = nova === 3 ? telas[a.k].paginas.length > 0 : camadas[a.k].paginas.length > 0;
+    const m = pronto || c >= FLOOD ? String(nova) : ""; // a imagem do HTML só sai quando a textura está na tela (e não volta sobre o lima)
+    if (m !== marca) { marca = m; if (m) root.dataset.cenas3d = m; else delete root.dataset.cenas3d; }
+    if (!pronto && c < FLOOD) { renderer.setClearColor(0xffffff); renderer.clear(); return; }
     const k = 1 - Math.exp(-dt * 7);
     const tan = Math.tan((camera.fov * Math.PI) / 360);
     camera.aspect = W_ / H_;
@@ -184,7 +212,7 @@ export function createScenes35({ renderer, host, root, small }) {
       camera.position.set(x, 0, dist); look.set(x, 0, 0); camera.lookAt(look);
       telas.forEach((tl, i) => {
         const foco_ = i === a.k;
-        tl.g.visible = foco_ || (auge < 0.01 && Math.abs(i - suave.f) < 0.99);
+        tl.g.visible = foco_ || (auge < 0.01 && tl.paginas.length > 0 && Math.abs(i - suave.f) < 0.99);
         tl.g.scale.y = foco_ ? alt / tl.h : 1; tl.g.position.y = 0; tl.g.rotation.y = clamp(i - suave.f, -1, 1) * -0.5;
         if (!tl.paginas.length) return;
         const u = i < a.k ? 1 : i > a.k ? 0 : clamp((a.t - 0.3) / 0.62), n = tl.urls.length;
@@ -213,7 +241,7 @@ export function createScenes35({ renderer, host, root, small }) {
       camadas.forEach((l, i) => {
         const ordem = (i - a.k + SERVICOS) % SERVICOS; // a camada do serviço em foco vem para a frente
         const z = -ordem * (0.45 + 2.6 * abre);
-        l.g.visible = true; l.g.position.y = SH / 2; if (l.paginas[0]) cobrir(l.paginas[0], SW / SH, 0); l.g.position.z += (z - l.g.position.z) * k; l.g.position.x = XL;
+        l.g.visible = l.paginas.length > 0; l.g.position.y = SH / 2; if (l.paginas[0]) cobrir(l.paginas[0], SW / SH, 0); l.g.position.z += (z - l.g.position.z) * k; l.g.position.x = XL;
       });
       for (const t of telas) t.g.visible = false;
       bx += (XL - SW * 0.5 - R - bx) * k;
@@ -247,11 +275,11 @@ export function createScenes35({ renderer, host, root, small }) {
 
   return {
     render,
+    soltar() { querer([]); soltarSombra(); if (marca) { marca = ""; delete root.dataset.cenas3d; } },
     dispose() {
-      alive = false;
-      delete root.dataset.cenas3d;
+      alive = false; querer([]); soltarSombra();
+      delete root.dataset.cenas3d; delete host.dataset.mem3d;
       root.querySelectorAll("[data-moldura] + *").forEach((el) => { el.style.opacity = ""; });
-      for (const t of [...telas, ...camadas]) for (const tex of t.paginas) tex?.dispose();
       scene.traverse((o) => { o.geometry?.dispose?.(); o.material?.dispose?.(); });
     },
   };

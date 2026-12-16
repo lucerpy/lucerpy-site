@@ -96,8 +96,9 @@ export default function LogoScene() {
     const small = Math.min(innerWidth, innerHeight) < 700 || matchMedia("(pointer: coarse)").matches;
 
     let renderer;
-    try { renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" }); } catch { return; }
-    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio || 1, small ? 1 : 1.5), 2)); // desktop: nunca abaixo de 1,5 (serrilhado)
+    const falhou = () => host.dispatchEvent(new CustomEvent("lucerpy:3d-falhou", { bubbles: true })); // a página volta para as faixas
+    try { renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" }); } catch { falhou(); return; }
+    renderer.setPixelRatio(small ? Math.min(devicePixelRatio || 1, 1.5) : Math.min(Math.max(devicePixelRatio || 1, 1.5), 2)); // celular até 1,5 (memória); desktop nunca abaixo de 1,5 (serrilhado)
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = VSMShadowMap;
     const el = renderer.domElement;
@@ -114,7 +115,7 @@ export default function LogoScene() {
     const sun = new DirectionalLight(0xffffff, 1.9); // sombra macia, cai para a frente (chão visível)
     sun.position.set(-9, 17, -3); sun.target.position.set(0, 0, 4);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(small ? 1024 : 2560, small ? 1024 : 2560);
+    sun.shadow.mapSize.set(small ? 512 : 2560, small ? 512 : 2560);
     sun.shadow.radius = small ? 5 : 9; sun.shadow.blurSamples = small ? 8 : 16; sun.shadow.bias = -0.0004;
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 22, bottom: -22, near: 2, far: 60 });
     scene.add(sun, sun.target);
@@ -122,7 +123,7 @@ export default function LogoScene() {
     glint.position.set(-10, 8, 30); glint.target.position.set(0, 3, 0); scene.add(glint, glint.target);
     const fill = new DirectionalLight(0xffffff, 0.12); fill.position.set(4, 6, 20); scene.add(fill);
 
-    let alive = true, raf = 0, visible = true, ready = false;
+    let alive = true, raf = 0, visible = true, ready = false, morto = false;
     const world = {};
     let s35 = null, c35 = 0; // cenas 3+: só existem quando a página tem mais de duas cenas
     const ball = { p: new Vector3(), v: new Vector3(), r: 0.5 };
@@ -244,7 +245,7 @@ export default function LogoScene() {
         const cap = new Mesh(fg, new MeshBasicMaterial({ colorWrite: false })); world.cap = cap; cap.rotation.x = -Math.PI / 2; cap.renderOrder = -2; scene.add(cap);
         const sh = new Mesh(fg, new ShadowMaterial({ color: 0x16181f, opacity: 0.3 })); world.sh = sh; sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; sh.receiveShadow = true; scene.add(sh); }
       // primeira tela de cliente, de pé atrás das letras: aparece na saída do mergulho
-      { const sw = portrait ? 2.2 : 8, sh2 = sw / 1.6, sz = portrait ? -8 : -10;
+      if (!root?.querySelector("[data-itens]")) { const sw = portrait ? 2.2 : 8, sh2 = sw / 1.6, sz = portrait ? -8 : -10;
         const dark = new MeshStandardMaterial({ color: GRAFITE, roughness: 0.5 });
         const front = new MeshBasicMaterial({ color: 0xffffff });
         const scr = new Mesh(new BoxGeometry(sw, sh2, 0.25), [dark, dark, dark, dark, front, dark]);
@@ -321,7 +322,13 @@ export default function LogoScene() {
       if (!still && root) {
         const raw = rawCena();
         if (!s35 && ready && raw > 0.6 && root.querySelector("[data-itens]")) s35 = createScenes35({ renderer, host, root, small });
-        if (s35 && raw >= INICIO_CENA3) { c35 = c35 >= INICIO_CENA3 ? c35 + (raw - c35) * (1 - Math.exp(-dt * 10)) : raw; s35.render(c35, dt); return; } // troca seca
+        if (s35 && raw >= INICIO_CENA3) {
+          if (c35 < INICIO_CENA3) { sun.shadow.map?.dispose(); sun.shadow.map = null; sun.shadow.mapPass?.dispose(); sun.shadow.mapPass = null; } // a sombra da abertura sai da memória
+          c35 = c35 >= INICIO_CENA3 ? c35 + (raw - c35) * (1 - Math.exp(-dt * 10)) : raw; // troca seca
+          if (raw > 3.9) { s35.soltar(); renderer.setClearColor(0xccec7b); renderer.clear(); return; } // a cena final é HTML opaco
+          s35.render(c35, dt); return;
+        }
+        if (s35 && c35 >= INICIO_CENA3) s35.soltar();
         c35 = raw;
       }
       if (world.LB && (++frameN & 7) === 0) { const R = areaRect(), k = R ? `${R.x|0},${R.y|0},${R.w|0},${R.h|0}` : ""; if (k !== lastRect) fit(); }
@@ -409,15 +416,15 @@ export default function LogoScene() {
       let fov = baseFov;
       if (!still && scroll > 0) {
         // celular: não atravessa a letra (a janela estreita virava um paredão grafite); chega perto com branco em volta até o corte para a frase
-        const h = world.hole, sc = world.scr, c1 = easeIO(scroll / (portrait ? 0.58 : 0.45)), c2 = portrait ? (rawCena() >= 0.6 ? 1 : 0) : easeIO((scroll - 0.45) / 0.3), c3 = easeIO((scroll - 0.75) / 0.25);
+        const h = world.hole, sc = world.scr, c1 = easeIO(scroll / (portrait ? 0.58 : 0.45)), c2 = portrait ? (rawCena() >= 0.6 ? 1 : 0) : easeIO((scroll - 0.45) / 0.3), c3 = sc ? easeIO((scroll - 0.75) / 0.25) : 0; // sem a tela solta quando há cenas 3+
         A.set(h.c.x * 0.9 + camStart.x * 0.1, h.c.y + 0.3, world.depth + (portrait ? 24 : 6));
         camPos.lerp(A, c1); camPos.lerp(B.set(h.c.x, h.c.y, -1.5), c2);
         camLook.lerp(A.set(h.c.x, h.c.y, 0), c1).lerp(B.set(h.c.x, h.c.y, -30), c2);
         // saída: a câmera atravessa a letra e vê a primeira tela de cliente de pé no estúdio
         camPos.lerp(B.set(h.c.x, portrait ? 1.6 : 2.6, -2.5), c3);
-        camLook.lerp(A.set(h.c.x, sc.sh * 0.55, sc.sz), c3);
+        if (sc) camLook.lerp(A.set(h.c.x, sc.sh * 0.55, sc.sz), c3);
         fov = baseFov + (portrait ? 21 : 18) * c3;
-        sc.mesh.visible = sc.ok && !s35 && rawCena() > 1.35; // só entra depois que a frase da cena 2 sai
+        if (sc) sc.mesh.visible = sc.ok && rawCena() > 1.35; // só entra depois que a frase da cena 2 sai
       } else if (world.scr) world.scr.mesh.visible = false;
       if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
       if (!still) { camPos.x += ptr.x * -0.4; camPos.y += ptr.y * 0.25; }
@@ -428,10 +435,13 @@ export default function LogoScene() {
     const loop = (now) => {
       raf = 0;
       if (!visible || document.hidden) return;
-      if (now - lastDraw >= (small ? 33 : 0)) { lastDraw = now; step(now); }
+      if (now - lastDraw >= (small ? 33 : 0)) {
+        lastDraw = now;
+        try { step(now); } catch (e) { console.warn("3D:", e); morto = true; falhou(); return; }
+      }
       raf = requestAnimationFrame(loop);
     };
-    const start = () => { last = performance.now(); if (ready && !raf && !still) raf = requestAnimationFrame(loop); };
+    const start = () => { last = performance.now(); if (ready && !raf && !still && !morto) raf = requestAnimationFrame(loop); };
 
     const onPtr = (e) => {
       const r = host.getBoundingClientRect();
@@ -451,7 +461,7 @@ export default function LogoScene() {
       if (!alive) return;
       t0 = performance.now(); last = t0;
       if (still) step(performance.now()); else start();
-    });
+    }).catch((e) => { if (alive) { console.warn("3D:", e); morto = true; falhou(); } });
 
     return () => {
       alive = false; cancelAnimationFrame(raf); s35?.dispose();
@@ -459,8 +469,9 @@ export default function LogoScene() {
       removeEventListener("pointermove", onPtr); removeEventListener("pointerdown", onPtr);
       document.removeEventListener("visibilitychange", start);
       el.remove();
-      scene.traverse((o) => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((x) => x.dispose()); });
-      renderer.dispose();
+      scene.traverse((o) => { o.geometry?.dispose?.(); o.shadow?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((x) => { x.map?.dispose(); x.dispose(); }); });
+      scene.environment?.dispose();
+      renderer.dispose(); renderer.forceContextLoss(); // devolve o contexto já (voltar à Home não acumula)
     };
   }, []);
 
