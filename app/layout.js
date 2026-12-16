@@ -5,7 +5,6 @@ import Footer from "@/components/originkit/footer-02";
 import PageTransition from "@/components/PageTransition";
 import WhatsAppButton from "@/components/WhatsAppButton/WhatsAppButton";
 import CookieConsent from "@/components/CookieConsent/CookieConsent";
-import Preloader from "@/components/Preloader/Preloader";
 import { LogoRevealProvider } from "@/components/Logo/LogoRevealContext";
 import ConsoleEasterEgg from "@/components/ConsoleEasterEgg/ConsoleEasterEgg";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -16,24 +15,23 @@ const SILKTIDE_THEME_CSS = `
   --boxShadow: -5px 5px 10px 0px #00000012, 0px 0px 50px 0px #0000001a;
   --fontFamily: Helvetica Neue, Segoe UI, Arial, sans-serif;
   --primaryColor: #ccec7b;
-  --backgroundColor: #0c0d11;
-  --textColor: #FFFFFF;
-  --backdropBackgroundColor: #00000033;
+  --backgroundColor: #FFFFFF;
+  --textColor: #16181F;
+  --backdropBackgroundColor: #16181F33;
   --backdropBackgroundBlur: 0px;
   /* Silktide's naming is swapped from what it implies: --iconColor actually
      drives the button's own background, and --iconBackgroundColor drives
      the cookie glyph's fill - confirmed empirically via computed styles,
      not documented anywhere. */
   --iconColor: #E8A659;
-  --iconBackgroundColor: #000000;
+  --iconBackgroundColor: #16181F;
 }
 
-/* Faixa de cookies no padrão do site: compacta, uma linha de botões, mesmo raio
-   de botão (8) e de cartão (16). Sem o logo do Silktide. */
+/* Faixa de cookies no padrão do site (claro): compacta, uma linha de botões em pílula. Sem o logo do Silktide. */
 #stcm-wrapper #stcm-banner {
-  background-color: #16181F;
-  border: 1px solid #2D3039;
-  border-radius: 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E2E6;
+  border-radius: 24px;
   padding: 16px 20px;
   left: auto;
   right: 16px;
@@ -42,27 +40,28 @@ const SILKTIDE_THEME_CSS = `
   max-height: 60vh;
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 14px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px rgba(22, 24, 31, 0.16);
 }
-#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.5; margin: 0 0 12px; color: #A1A1AA; }
+#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.5; margin: 0 0 12px; color: #5B5F69; }
 #stcm-wrapper #stcm-banner .stcm-logo { display: none; }
 #stcm-wrapper #stcm-banner .stcm-actions { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 0; }
 #stcm-wrapper #stcm-banner .stcm-actions-row { flex-grow: 0; }
-#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #FFFFFF; text-decoration: underline; min-height: 44px; align-items: center; }
+#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #16181F; text-decoration: underline; min-height: 44px; align-items: center; }
 #stcm-wrapper .stcm-button {
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 0 24px;
   font-size: 14px;
   font-weight: 600;
   font-family: var(--font-outfit), system-ui, sans-serif;
-  border: 1px solid #CCEC7B;
-  border-radius: 8px;
+  border: 2px solid #CCEC7B;
+  color: #16181F;
+  border-radius: 9999px;
 }
-#stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #0C0D11; }
-#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border: 1px solid #2D3039; color: #FFFFFF; }
-#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #20232D; color: #FFFFFF; border-color: #A1A1AA; }
-#stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 8px; }
-#stcm-wrapper #stcm-modal { background-color: #16181F; border-radius: 16px; border: 1px solid #2D3039; }
+#stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #16181F; }
+#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border: 2px solid #16181F; color: #16181F; }
+#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #16181F; color: #FFFFFF; border-color: #16181F; }
+#stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 9999px; }
+#stcm-wrapper #stcm-modal { background-color: #FFFFFF; color: #16181F; border-radius: 24px; border: 1px solid #E2E2E6; }
 /* WhatsApp sobe enquanto a faixa de cookies estiver aberta */
 body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 192px !important; }
 
@@ -74,7 +73,7 @@ body:has(#stcm-banner.stcm-loaded) a[aria-label="Falar no WhatsApp"] { bottom: 1
 @media (max-width: 640px) {
   #stcm-wrapper #stcm-banner { width: auto; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; }
   #stcm-wrapper #stcm-banner p { font-size: 13px; margin-bottom: 8px; }
-  #stcm-wrapper .stcm-button { padding: 8px 12px; }
+  #stcm-wrapper .stcm-button { padding: 0 16px; }
 }
 
 #stcm-icon {
@@ -192,27 +191,6 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Preloader's two logo images - preloaded so the fetch starts
-            immediately instead of waiting on Preloader.js to hydrate first.
-            type="image/avif" means a browser that can't decode AVIF skips
-            the preload entirely (no wasted fetch) - it'll just load the
-            WebP <picture> fallback normally, without the head start.
-            Still fetched (~19KB combined) even on a skipped preloader run,
-            since this script can't know that yet - small enough to accept. */}
-        <link
-          rel="preload"
-          as="image"
-          type="image/avif"
-          href="/logo/lucerpy-wordmark-white-lime-dot-transparent-preloader.avif"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          type="image/avif"
-          href="/logo/lucerpy-wordmark-lime-transparent-preloader.avif"
-          fetchPriority="high"
-        />
         {/* Self-hosted (public/vendor/silktide/), not cdn.jsdelivr.net - one
             fewer external origin (DNS + TLS handshake) on the critical
             path; no preconnect or integrity/crossOrigin needed anymore
@@ -251,7 +229,6 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
         <ConsoleEasterEgg />
-        <Preloader />
         <CookieConsent />
         <LogoRevealProvider>
           <Navbar />

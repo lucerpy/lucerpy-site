@@ -14,14 +14,14 @@
   height: 56px;
   border-radius: 50%;
   background-color: #25d366;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(22, 24, 31, 0.25);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     transform: scale(1.08);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 28px rgba(22, 24, 31, 0.3);
   }
 }
 

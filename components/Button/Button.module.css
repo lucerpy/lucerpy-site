@@ -1,13 +1,15 @@
+/* Botão pílula: UM componente para o site todo. Altura 48, respiro lateral 28. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 24px;
-  border-radius: var(--radius-sm);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-pad);
+  border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 1rem;
+  line-height: 1;
   font-family: var(--font-outfit, var(--font-body, sans-serif));
   text-decoration: none;
   cursor: pointer;
@@ -16,60 +18,71 @@
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* 1. Primary: lima cheio, texto escuro. Hover acende (brilho), sem sombra dura. */
+/* Principal: lima cheio, texto grafite */
 .primary {
   background-color: var(--color-primary);
-  color: var(--color-bg);
-  border: 1px solid var(--color-primary);
+  color: var(--color-on-primary);
+  border: 2px solid var(--color-primary);
+}
+
+/* Escuro: grafite cheio, texto branco (convite sobre a inundação lima) */
+.dark {
+  background-color: var(--color-ink);
+  color: #FFFFFF;
+  border: 2px solid var(--color-ink);
+}
+
+/* Secundário: contorno grafite */
+.secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
 }
 
 @media (hover: hover) {
   .primary:hover {
     background-color: var(--color-primary-hover);
-    box-shadow: 0 0 0 4px var(--color-primary-soft), 0 8px 32px rgba(204, 236, 123, 0.25);
-    transform: translateY(-1px);
+    border-color: var(--color-primary-hover);
+    box-shadow: 0 10px 24px -8px rgba(22, 24, 31, 0.35);
+    transform: translateY(-2px);
   }
-}
-
-.primary:active {
-  transform: translateY(0);
-}
-
-/* 2. Secondary: contorno na borda do sistema */
-.secondary {
-  background-color: transparent;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-}
-
-@media (hover: hover) {
+  .dark:hover {
+    background-color: #000000;
+    box-shadow: 0 10px 24px -8px rgba(22, 24, 31, 0.5);
+    transform: translateY(-2px);
+  }
   .secondary:hover {
-    background-color: var(--color-bg-light);
-    border-color: var(--color-primary-line);
-    transform: translateY(-1px);
+    background-color: var(--color-ink);
+    color: #FFFFFF;
+    transform: translateY(-2px);
   }
 }
 
+.primary:active,
+.dark:active,
 .secondary:active {
   transform: translateY(0);
 }
 
-/* 3. Link: Somente o link (texto sem fundo nem borda) */
+/* Link: texto grafite sublinhado, mesma altura de toque */
 .link {
   background-color: transparent;
-  color: var(--color-text);
-  border: none;
-  padding: 10px 12px;
+  color: var(--color-ink);
+  border: 2px solid transparent;
+  padding: 0 12px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--color-primary-line);
 }
 
 @media (hover: hover) {
   .link:hover {
-    color: var(--color-text-muted);
-    transform: translateX(2px);
+    text-decoration-color: var(--color-ink);
   }
 }
 
@@ -77,11 +90,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease-out;
-}
-
-.btn:hover .icon {
-  transform: translateX(2px);
 }
 
 @media (prefers-reduced-motion: reduce) {

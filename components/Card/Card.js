@@ -45,7 +45,7 @@ export default function Card({
                onLoad={() => setLoaded(true)}
              />
            ) : (
-             <div className={styles.imagePlaceholder} style={{ background: imagePlaceholder || 'linear-gradient(to bottom right, #16181F, #0C0D11)' }}></div>
+             <div className={styles.imagePlaceholder} style={{ background: imagePlaceholder || 'var(--color-bg-lighter)' }}></div>
            )}
         </div>
       )}

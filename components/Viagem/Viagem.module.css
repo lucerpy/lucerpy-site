@@ -1,0 +1,249 @@
+/* ---------- base (sem 3D: faixas de tela cheia, uma por cena) ---------- */
+.viagem {
+  position: relative;
+  /* sobe por baixo do cabeçalho transparente (80px) */
+  margin-top: -80px;
+  background: var(--color-bg);
+}
+
+.palco {
+  position: relative;
+}
+
+.cena {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.arte {
+  position: absolute;
+  inset: 0;
+}
+
+.arte > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Logo gigante (arquivo real da marca) quando não há 3D */
+.logoGigante {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: min(86vw, 1500px);
+  height: auto !important;
+  max-height: 46%;
+  object-fit: contain !important;
+  transform: translateX(-50%);
+}
+
+/* Protege o texto: branco embaixo e à esquerda; nunca texto sobre a bola ou sobre as telas */
+.protecao {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0) 52%);
+}
+
+.texto {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 160px;
+  padding-bottom: 64px;
+}
+
+.titulo {
+  max-width: min(56%, 1100px);
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.apoio {
+  max-width: 480px;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .texto { padding-bottom: 80px; }
+}
+
+@media (max-width: 767px) {
+  .protecao {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 40%, rgba(255, 255, 255, 0) 72%);
+  }
+  .texto { gap: 16px; padding-top: 96px; padding-bottom: 40px; }
+  .titulo { max-width: none; font-size: clamp(2rem, 8.2vw, 2.5rem); }
+  .logoGigante { width: 150vw; top: 16%; max-height: 40%; }
+}
+
+/* ---------- atalhos e marcadores ---------- */
+.atalhos {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  pointer-events: none;
+}
+
+.atalho {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(22, 24, 31, 0.3);
+}
+.atalho:hover { color: var(--color-text); }
+
+.marcadores {
+  position: absolute;
+  top: 50%;
+  right: max(8px, calc(var(--gutter) / 2 - 16px));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateY(-50%);
+}
+
+.marcador {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.marcadorNome {
+  font-size: 0.875rem;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.marcador:hover .marcadorNome,
+.marcador:focus-visible .marcadorNome,
+.marcador[aria-current='true'] .marcadorNome {
+  opacity: 1;
+  transform: none;
+  color: var(--color-text);
+}
+
+.marcadorPonto {
+  width: 14px;
+  height: 14px;
+  margin-right: 15px;
+  border-radius: var(--radius-full);
+  background: #FFFFFF;
+  border: 2px solid var(--color-ink);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.marcador[aria-current='true'] .marcadorPonto {
+  background: var(--color-primary);
+  box-shadow: 0 4px 8px rgba(22, 24, 31, 0.3);
+}
+
+@media (max-width: 767px) {
+  .marcadorNome { display: none; }
+  .marcadores { right: 0; }
+  .marcador { min-width: 32px; min-height: 44px; justify-content: center; }
+  .marcadorPonto { margin-right: 0; }
+}
+
+/* ---------- viagem (rolagem guiada, com 3D por trás) ---------- */
+.viagem[data-modo='viagem'] {
+  /* 100svh de palco + 150svh por cena que sobra */
+  height: calc(100svh + (var(--n) - 1) * 150svh);
+}
+
+.viagem[data-modo='viagem'] .palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.viagem[data-modo='viagem'] .cena {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  /* cada cena aparece perto do seu número e some ao se afastar */
+  opacity: clamp(0, calc(1 - abs(var(--cena) - var(--i)) * 2.5), 1);
+  pointer-events: none;
+}
+.viagem[data-modo='viagem'] .cena[inert] { visibility: hidden; }
+.viagem[data-modo='viagem'] .cena .texto { pointer-events: auto; }
+
+/* sem 3D e sem rolagem guiada não há o que marcar */
+.viagem[data-modo='faixas'] .marcadores { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marcadorNome, .marcadorPonto { transition: none; }
+}
+
+/* Cena 2 sem 3D: tela real do cliente como objeto de pé no estúdio */
+.estudio {
+  background: linear-gradient(to bottom, var(--color-bg) 0%, var(--color-bg-light) 100%);
+}
+.objeto {
+  position: absolute;
+  top: 18%;
+  right: var(--gutter);
+  width: min(46vw, 900px);
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-bg-lighter);
+  box-shadow: 0 40px 60px -20px rgba(22, 24, 31, 0.35), 0 0 0 1px rgba(22, 24, 31, 0.08);
+}
+.objeto > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 767px) {
+  .objeto { top: 14%; left: var(--gutter); right: var(--gutter); width: auto; }
+}
