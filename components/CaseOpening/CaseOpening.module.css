@@ -1,5 +1,6 @@
 .opening {
   --g: 0;
+  --start: 0.9;
   position: relative;
   height: 280svh;
   background: var(--color-bg);
@@ -70,7 +71,6 @@
 /* Tela do cliente: objeto grande de pé, nítido, sem véu. Na largura das margens
    (--start, calculado em JS), cresce até a janela toda. */
 .frame {
-  --start: 0.86;
   --vis: 58svh;
   --s: calc(var(--start) + (1 - var(--start)) * var(--g));
   --top: calc(var(--vis) / var(--start));
@@ -113,8 +113,11 @@
   .onlyMobile {
     display: none;
   }
+  /* corta a tira branca da barra de rolagem na borda direita da captura (12 px de 1440) */
   .onlyDesktop {
     display: block;
+    width: calc(100% * 1440 / 1428);
+    max-width: none;
   }
 }
 

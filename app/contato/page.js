@@ -2,9 +2,6 @@ import styles from './page.module.css';
 import base from '../internas.module.css';
 import ContactForm from './ContactForm';
 import { Mail, MessageCircle, AtSign, MapPin, Clock } from 'lucide-react';
-import PageHero from '@/components/PageHero/PageHero';
-import SectionHeader from '@/components/SectionHeader/SectionHeader';
-import Lit from '@/components/Lit/Lit';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export const metadata = {
@@ -31,41 +28,42 @@ const info = [
 export default function Contato() {
   return (
     <>
-      <PageHero
-        title="Vamos tirar seu projeto do papel."
-        description="Conta pra gente o que você precisa. A primeira conversa é por nossa conta, sem compromisso."
-      />
+      <section className={styles.opening}>
+        <div className="container">
+          <h1 className={styles.question}>Qual é o seu projeto?</h1>
+          <p className={styles.lead}>Conta pra gente o que você precisa. A primeira conversa é por nossa conta, sem compromisso.</p>
+        </div>
+      </section>
+
+      <section className={styles.formSection}>
+        <div className="container">
+          <ContactForm />
+        </div>
+      </section>
 
       <section className={base.section}>
         <div className="container">
-          <Lit className={styles.contactGrid}>
-            <div className={styles.formPanel}>
-              <SectionHeader title="Escreva para nós" />
-              <ContactForm />
-            </div>
-
-            <ul className={styles.contactInfo}>
-              {info.map(({ label, Icon, text, href, external }) => (
-                <li key={label} className={styles.infoItem}>
-                  <span className={styles.infoIcon}><Icon size={20} aria-hidden="true" /></span>
-                  <div>
-                    <span className={styles.infoLabel}>{label}</span>
-                    {href ? (
-                      <a
-                        href={href}
-                        className={styles.infoLink}
-                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      >
-                        {text}
-                      </a>
-                    ) : (
-                      <p>{text}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Lit>
+          <ul className={styles.contactInfo}>
+            {info.map(({ label, Icon, text, href, external }) => (
+              <li key={label} className={styles.infoItem}>
+                <span className={styles.infoIcon}><Icon size={20} aria-hidden="true" /></span>
+                <div>
+                  <span className={styles.infoLabel}>{label}</span>
+                  {href ? (
+                    <a
+                      href={href}
+                      className={styles.infoLink}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {text}
+                    </a>
+                  ) : (
+                    <p>{text}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

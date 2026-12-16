@@ -54,44 +54,41 @@ export default function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <div className={styles.field}>
-        <label htmlFor="name">Nome</label>
+      <p className={styles.sentence}>
+        <label htmlFor="name">Oi, eu sou</label>
         <input
           id="name"
           name="name"
           type="text"
-          placeholder="Seu nome"
+          autoComplete="name"
+          placeholder="seu nome"
           value={form.name}
           onChange={handleChange}
           required
         />
-      </div>
-
-      <div className={styles.field}>
-        <label htmlFor="email">E-mail</label>
+        <label htmlFor="email">e meu e-mail é</label>
         <input
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
           placeholder="seu@email.com"
           value={form.email}
           onChange={handleChange}
           required
         />
-      </div>
-
-      <div className={styles.field}>
-        <label htmlFor="message">Mensagem</label>
-        <textarea
-          id="message"
-          name="message"
-          rows={5}
-          placeholder="Conte um pouco sobre o seu projeto"
-          value={form.message}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <label htmlFor="message">e preciso de</label>
+      </p>
+      <textarea
+        id="message"
+        name="message"
+        rows={4}
+        placeholder="conte um pouco sobre o seu projeto"
+        value={form.message}
+        onChange={handleChange}
+        required
+        className={styles.sentenceArea}
+      />
 
       <input
         type="text"

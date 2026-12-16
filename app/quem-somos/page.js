@@ -3,16 +3,8 @@ import Link from 'next/link';
 import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
-import Card from '@/components/Card/Card';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import CtaBand from '@/components/CtaBand/CtaBand';
-
-// Telas reais dos projetos, em tamanho que não borra
-const SCREENS = [
-  { src: '/cases/cavent/tela1.jpeg', alt: 'Cavent Engenharia: página inicial' },
-  { src: '/cases/nk3it/tela1.jpg', alt: 'NK3IT: página inicial' },
-  { src: '/cases/torqx/torqx-top.jpg', alt: 'Torqx: página inicial' },
-];
 
 export const metadata = {
   title: 'Quem Somos',
@@ -35,12 +27,14 @@ export default function QuemSomos() {
           <h1 className={styles.title}>Nascemos para fazer diferente</h1>
           <p className={styles.lead}>Uma agência que une estratégia, design e tecnologia para transformar negócios em experiências memoráveis.</p>
 
-          <div className={styles.team}>
-            <article className={styles.member}>
-              <div className={styles.photo}>
-                <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" width={928} height={928} sizes="(max-width: 992px) 100vw, 50vw" priority className={styles.photoImg} />
-              </div>
-              <h2 className={styles.teamName}>Eduardo Serpa</h2>
+        </div>
+      </section>
+
+      <section className={`${styles.person} ${styles.person0}`} aria-labelledby="pessoa-0">
+        <div className="container">
+          <h2 id="pessoa-0" className={styles.bigName}>Eduardo Serpa</h2>
+          <div className={styles.personGrid}>
+            <div className={styles.personText}>
               <p className={styles.teamRole}>Especialista em e-commerce e lojas virtuais</p>
               <p className={styles.teamBio}>Mais de cinco anos dedicados ao e-commerce, implantando, migrando e redesenhando lojas virtuais em Shopify e Loja Integrada. Cuida da loja de ponta a ponta: escolha da plataforma, migração sem perder SEO, tema sob medida, catálogo, página de produto, checkout, frete e meios de pagamento, sempre com foco em UX/UI e conversão. Na Shopify, já projetou painéis administrativos completos dentro do Shopify Admin; na Loja Integrada, refaz o tema inteiro sem mudar uma URL nem tirar a loja do ar.</p>
               <ul className={styles.teamStack}>
@@ -55,12 +49,19 @@ export default function QuemSomos() {
                 <li>GraphQL</li>
                 <li>SEO</li>
               </ul>
-            </article>
-            <article className={styles.member}>
-              <div className={styles.photo}>
-                <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 992px) 100vw, 50vw" priority className={`${styles.photoImg} ${styles.photoRound}`} />
-              </div>
-              <h2 className={styles.teamName}>Lucas Pereira</h2>
+            </div>
+            <div className={styles.photo}>
+              <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" width={928} height={928} sizes="(max-width: 992px) 100vw, 40vw" className={styles.photoImg} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.person} ${styles.person1}`} aria-labelledby="pessoa-1">
+        <div className="container">
+          <h2 id="pessoa-1" className={styles.bigName}>Lucas Pereira</h2>
+          <div className={styles.personGrid}>
+            <div className={styles.personText}>
               <p className={styles.teamRole}>Especialista em automação e dados</p>
               <p className={styles.teamBio}>Automação de processos com n8n e Python, aplicando IA a fluxos reais de dados. Cursando MBA em AI, Data Science e Big Data pela PUCRS.</p>
               <ul className={styles.teamStack}>
@@ -73,7 +74,10 @@ export default function QuemSomos() {
                 <li>PostgreSQL</li>
                 <li>JavaScript</li>
               </ul>
-            </article>
+            </div>
+            <div className={styles.photo}>
+              <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 992px) 100vw, 40vw" className={`${styles.photoImg} ${styles.photoRound}`} />
+            </div>
           </div>
         </div>
       </section>
@@ -99,36 +103,21 @@ export default function QuemSomos() {
 
       <section className={base.section}>
         <div className="container">
-          <div className={styles.screens}>
-            {SCREENS.map((s) => (
-              <div key={s.src} className={styles.screen}>
-                <Image src={s.src} alt={s.alt} width={1200} height={750} sizes="(max-width: 768px) 100vw, 33vw" className={styles.screenImg} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={base.section}>
-        <div className="container">
           <SectionHeader title="Nossos valores" />
-          <div className={styles.cardsGrid}>
-            <Card
-              type="service"
-              title="Resultado"
-              description="Não entregamos apenas design bonito. Entregamos impacto mensurável — mais leads, mais vendas, mais crescimento real para o seu negócio."
-            />
-            <Card
-              type="service"
-              title="Transparência"
-              description="Sem bla-bla-bla. Comunicação direta, prazos claros e relatórios que você realmente entenda e consiga usar para tomar decisões."
-            />
-            <Card
-              type="service"
-              title="Parceria"
-              description="Não somos fornecedores. Somos parceiros. O sucesso do seu projeto é tão importante para nós quanto para você — do início ao fim."
-            />
-          </div>
+          <dl className={styles.values}>
+            <div>
+              <dt>Resultado</dt>
+              <dd>Não entregamos apenas design bonito. Entregamos impacto mensurável: mais leads, mais vendas, mais crescimento real para o seu negócio.</dd>
+            </div>
+            <div>
+              <dt>Transparência</dt>
+              <dd>Sem bla-bla-bla. Comunicação direta, prazos claros e relatórios que você realmente entenda e consiga usar para tomar decisões.</dd>
+            </div>
+            <div>
+              <dt>Parceria</dt>
+              <dd>Não somos fornecedores. Somos parceiros. O sucesso do seu projeto é tão importante para nós quanto para você, do início ao fim.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
