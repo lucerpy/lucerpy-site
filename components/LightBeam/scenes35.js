@@ -51,7 +51,7 @@ export function createScenes35({ renderer, host, root, small }) {
   sun.shadow.radius = 14; sun.shadow.blurSamples = small ? 10 : 20; sun.shadow.bias = -0.0004;
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 2, far: 70 });
   scene.add(sun, sun.target);
-  const floor = new Mesh(new PlaneGeometry(400, 400), new ShadowMaterial({ color: 0x16181f, opacity: 0.16 }));
+  const floor = new Mesh(new PlaneGeometry(36, 18), new ShadowMaterial({ color: 0x16181f, opacity: 0.16 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   // tela: placa clara com espessura de verdade, cantos arredondados; a captura é a face da frente
@@ -104,10 +104,10 @@ export function createScenes35({ renderer, host, root, small }) {
     t.paginas[i] = tex; renderer.initTexture(tex);
     if (t.atual < 0) mostrar(t, i);
   };
-  const cobrir = (tex, prop, u) => { // prop = largura / altura da tela
+  const cobrir = (tex, prop, u, oculto = 0) => { // prop = largura / altura da tela; a página começa onde a tela fica visível
     const r = tex.image.width / tex.image.height / prop;
     tex.repeat.set(Math.min(1, 1 / r), Math.min(1, r));
-    tex.offset.set((1 - tex.repeat.x) / 2, (1 - tex.repeat.y) * (1 - u));
+    tex.offset.set((1 - tex.repeat.x) / 2, (1 - tex.repeat.y * (1 - oculto)) * (1 - u));
   };
   async function carregar(t) {
     const largura = t.alta ? Math.min(W, 720) : W;
@@ -164,9 +164,23 @@ export function createScenes35({ renderer, host, root, small }) {
       if (cena !== nova) { cena = nova; suave.f = a.k; }
       suave.f += (a.k - suave.f) * (1 - Math.exp(-dt * 9)); // só a passagem de um projeto para o outro é suave
       const auge = ease((a.t - 0.42) / 0.1) * ease((0.98 - a.t) / 0.1); // no auge nada fica na frente nem ao lado
-      const t = telas[a.k], x = suave.f * GAP, larg = Math.max(a.w, 50);
-      const porPx = t.w / larg, alt = a.h * porPx, dist = (porPx * H_) / (2 * tan);
-      camera.setViewOffset(W_, H_, W_ / 2 - a.x, H_ / 2 - a.y, W_, H_);
+      const t = telas[a.k], x = suave.f * GAP;
+      let ax = a.x, ay = a.y, aw = a.w, ah = a.h;
+      if (innerWidth <= 767) {
+        const hr = host.getBoundingClientRect(), it = a.itens[a.k];
+        const m = it.querySelector("[data-moldura]")?.getBoundingClientRect(), leg = it.lastElementChild?.getBoundingClientRect();
+        // captura deitada: fica na largura útil (crescer até a janela cortaria o texto nas laterais)
+        if (!t.alta && m) { aw = m.width; ah = (aw * 10) / 16; ax = m.left - hr.left + m.width / 2; ay = m.top - hr.top + m.height / 2; }
+        if (leg && aw < W_ * 0.99) { // em repouso: nunca encostar no nome
+          const lim = leg.top - hr.top - 24, sobra = ay + ah / 2 - lim;
+          if (sobra > 0) { const e = (ah - sobra) / ah; aw *= e; ah -= sobra; ay -= sobra / 2; }
+        }
+      }
+      const larg = Math.max(aw, 50);
+      const topoVisivel = document.querySelector("header")?.getBoundingClientRect().bottom || 80;
+      const oculto = clamp((topoVisivel - (ay - ah / 2)) / Math.max(ah, 1), 0, 0.5); // parte da tela por baixo do cabeçalho
+      const porPx = t.w / larg, alt = ah * porPx, dist = (porPx * H_) / (2 * tan);
+      camera.setViewOffset(W_, H_, W_ / 2 - ax, H_ / 2 - ay, W_, H_);
       camera.position.set(x, 0, dist); look.set(x, 0, 0); camera.lookAt(look);
       telas.forEach((tl, i) => {
         const foco_ = i === a.k;
@@ -176,22 +190,22 @@ export function createScenes35({ renderer, host, root, small }) {
         const u = i < a.k ? 1 : i > a.k ? 0 : clamp((a.t - 0.3) / 0.62), n = tl.urls.length;
         if (n > 1) mostrar(tl, Math.min(n - 1, Math.floor(u * n))); // corte limpo entre páginas
         const tex = tl.paginas[Math.max(0, tl.atual)];
-        if (tex) cobrir(tex, tl.w / (tl.h * tl.g.scale.y), n > 1 ? 0 : ease(u)); // página longa rola
+        if (tex) cobrir(tex, tl.w / (tl.h * tl.g.scale.y), n > 1 ? 0 : ease(u), foco_ ? oculto : 0); // página longa rola
       });
       for (const l of camadas) l.g.visible = false;
       // bola: encostada ao lado da base, fora da captura e dentro da janela
-      const rpx = Math.max(0, Math.min(26, (a.x - a.w / 2 - 4) / 2)) * (1 - ease((a.t - 0.4) / 0.08) * ease((1 - a.t) / 0.08));
+      const rpx = Math.max(0, Math.min(26, (ax - aw / 2 - 4) / 2)) * (1 - ease((a.t - 0.4) / 0.08) * ease((1 - a.t) / 0.08));
       raio = rpx * porPx; by = -alt / 2 + raio; bz = 0;
       const meta = x - t.w / 2 - raio - 0.02;
       bx = Math.abs(meta - bx) > GAP ? meta : bx + (meta - bx) * (1 - Math.exp(-dt * 12));
       bx = Math.min(bx, meta); // nunca por cima da captura
-      floor.position.y = -alt / 2 - 0.001;
+      floor.position.set(x, -alt / 2 - 0.001, 0);
       sun.position.set(x - 3, 15, 12); sun.target.position.set(x, -alt / 2, 0);
     } else {
       if (cena !== nova) { cena = nova; Object.assign(suave, { x: a.x, y: a.y, w: a.w, f: a.k }); bx = XL - SW * 0.5 - R; } // troca seca
-      suave.x += (a.x - suave.x) * k; suave.y += (a.y - suave.y) * k; suave.w += (a.w - suave.w) * k;
+      const mo = innerWidth <= 767 && a.itens[a.k].querySelector("[data-moldura]")?.getBoundingClientRect();
+      suave.x += (a.x - suave.x) * k; suave.y += (a.y - suave.y) * k; suave.w += ((mo ? mo.width * 0.86 : a.w) - suave.w) * k;
       camera.setViewOffset(W_, H_, W_ / 2 - suave.x, H_ / 2 - suave.y, W_, H_);
-      for (const el of legendas) legenda(el, 1);
       const p = clamp((c - 3) / 0.75), abre = ease(p / 0.2) * ease((1 - p) / 0.12); // abre em três camadas e fecha
       const yaw = 0.55 * abre, dist = ((SW * H_) / (Math.max(suave.w, 50) * 2 * tan)) * (1 + 0.45 * abre);
       camera.position.set(XL + Math.sin(yaw) * dist, SH / 2 + dist * 0.14 * abre, Math.cos(yaw) * dist);
@@ -203,7 +217,7 @@ export function createScenes35({ renderer, host, root, small }) {
       });
       for (const t of telas) t.g.visible = false;
       bx += (XL - SW * 0.5 - R - bx) * k;
-      floor.position.y = 0;
+      floor.position.set(XL, 0, 0);
       sun.position.set(XL - 3, 18, 12); sun.target.position.set(XL, 0, 0);
     }
     bola.position.set(bx, by, bz); bola.scale.setScalar(Math.max(0.0001, raio)); if (raio > 0.01) bola.rotation.z -= (bx - giroDe) / raio;
@@ -211,6 +225,9 @@ export function createScenes35({ renderer, host, root, small }) {
     // cena 5: a bola vem para a câmera até a janela virar lima
     const i = ease((c - FLOOD) / 0.25);
     flood.visible = i > 0;
+    // na inundação a legenda do serviço sai (o botão lima sumiria no fundo lima)
+    const leg = caixas()[1]?.querySelectorAll("[data-tela]");
+    if (leg) for (const tela of leg) { const el = tela.closest("[data-moldura]")?.parentElement.lastElementChild; if (el) { el.style.opacity = i > 0 ? String(1 - clamp(i * 2.5)) : ""; } }
     if (i > 0) {
       camera.updateMatrixWorld();
       camera.getWorldDirection(frente);
@@ -233,6 +250,7 @@ export function createScenes35({ renderer, host, root, small }) {
     dispose() {
       alive = false;
       delete root.dataset.cenas3d;
+      root.querySelectorAll("[data-moldura] + *").forEach((el) => { el.style.opacity = ""; });
       for (const t of [...telas, ...camadas]) for (const tex of t.paginas) tex?.dispose();
       scene.traverse((o) => { o.geometry?.dispose?.(); o.material?.dispose?.(); });
     },
