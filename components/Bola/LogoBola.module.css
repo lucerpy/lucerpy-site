@@ -19,6 +19,9 @@
   /* primeira visita: o preloader cobre a tela por 2,8 s */
   :global(html[data-preloader='show']) .queda,
   :global(html[data-preloader='show']) .bola { animation-delay: 2.7s; }
+  /* já quicou nesta visita: parada no ponto */
+  :global(html[data-quicou]) .queda,
+  :global(html[data-quicou]) .bola { animation: none; }
 }
 
 @keyframes quica {
