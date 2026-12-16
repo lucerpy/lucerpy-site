@@ -302,7 +302,7 @@ export default function LogoScene() {
       const fs = parseFloat(getComputedStyle(d).fontSize) || q.height, rr0 = fs * 0.09;
       const base = q.top + (q.height - 1.26 * fs) / 2 + fs; // linha de base da frase (Outfit: ascendente 1,0 em, descendente 0,26 em)
       const cx = q.left + q.width / 2 - hr.left, cy = base - rr0 - hr.top; // bola encostada na linha de base, no lugar do ponto
-      const sx = -0.15 * hr.width, sy = cy;
+      const sx = 1.15 * hr.width, sy = cy;
       const px = sx + (cx - sx) * e, py = sy + (cy - sy) * e;
       const dd = 7, wpp = (2 * dd * Math.tan((camera.fov * Math.PI) / 360)) / hr.height; // metros por pixel a essa distância
       const rr = Math.max(0.05, rr0) * wpp;
@@ -408,8 +408,9 @@ export default function LogoScene() {
       camPos.copy(camStart); camLook.copy(lookStart);
       let fov = baseFov;
       if (!still && scroll > 0) {
-        const h = world.hole, sc = world.scr, c1 = easeIO(scroll / 0.45), c2 = easeIO((scroll - 0.45) / 0.3), c3 = easeIO((scroll - 0.75) / 0.25);
-        A.set(h.c.x * 0.9 + camStart.x * 0.1, h.c.y + 0.3, world.depth + 6);
+        // celular: não atravessa a letra (a janela estreita virava um paredão grafite); chega perto com branco em volta até o corte para a frase
+        const h = world.hole, sc = world.scr, c1 = easeIO(scroll / (portrait ? 0.58 : 0.45)), c2 = portrait ? (rawCena() >= 0.6 ? 1 : 0) : easeIO((scroll - 0.45) / 0.3), c3 = easeIO((scroll - 0.75) / 0.25);
+        A.set(h.c.x * 0.9 + camStart.x * 0.1, h.c.y + 0.3, world.depth + (portrait ? 24 : 6));
         camPos.lerp(A, c1); camPos.lerp(B.set(h.c.x, h.c.y, -1.5), c2);
         camLook.lerp(A.set(h.c.x, h.c.y, 0), c1).lerp(B.set(h.c.x, h.c.y, -30), c2);
         // saída: a câmera atravessa a letra e vê a primeira tela de cliente de pé no estúdio
