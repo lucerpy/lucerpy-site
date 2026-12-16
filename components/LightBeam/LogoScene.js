@@ -21,14 +21,25 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 const BG = 0xffffff; // igual ao fundo da página
 const LIME = 0xccec7b, GRAFITE = 0x0e1015;
 // contorno do SVG tem poucos pontos: reamostra (segmentos curtos) e suaviza, mantendo as quinas de verdade
-function smoothPts(pts, seg = 8, iters = 8) {
+function smoothPts(pts, seg = 8, iters = 14) {
   pts = pts.map((p) => p.clone());
   if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-3) pts.pop();
+  for (let pass = 0; pass < 3; pass++) { // pontos colados e espinhos (volta de ~180 graus) do traçado viram ruído: sai tudo
+    const keep = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = keep.length ? keep[keep.length - 1] : pts[(i + pts.length - 1) % pts.length], b = pts[i], c = pts[(i + 1) % pts.length];
+      if (a.distanceTo(b) < 6) continue;
+      const v1 = b.clone().sub(a), v2 = c.clone().sub(b), l = v1.length() * v2.length();
+      if (l > 0 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 2.5) continue;
+      keep.push(b);
+    }
+    if (keep.length < 3) break; pts = keep;
+  }
   const n = pts.length, corner = [];
   for (let i = 0; i < n; i++) {
     const a = pts[(i + n - 1) % n], b = pts[i], c = pts[(i + 1) % n];
     const v1 = b.clone().sub(a), v2 = c.clone().sub(b), l = v1.length() * v2.length();
-    corner.push(l > 0 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 0.8);
+    corner.push(l > 0 && v1.length() > 22 && v2.length() > 22 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 0.8);
   }
   let out = [], fl = [];
   for (let i = 0; i < n; i++) {
@@ -208,7 +219,7 @@ export default function LogoScene() {
         hole.c.set((cx - x0) * s + L.off, (y0 - cy) * s - minY, depth / 2); }
       ball.r = dotR * s * 1.2;
       Object.assign(world, { depth, s, LB, WORLD_W, hole, home: new Vector3(Math.max(0, (() => { const lo = Math.min(...cyv), hi = Math.max(...cyv); return Math.max(...letters.filter((l, i) => cyv[i] < lo + (hi - lo) / 6).map((l) => l.bx + l.hw)); })() + ball.r * 1.2), ball.r, depth + ball.r + (portrait ? 1.0 : 0.2)) });
-      ball.p.set(world.home.x - 1.5, 24, world.home.z + 1);
+      ball.p.set(world.home.x - 0.4, 22, world.home.z);
       // chão: tampa invisível que esconde o que passa de y=0, com um recorte onde p e y descem; plano de sombra igual
       { const big = new Shape(); big.moveTo(-300, -300); big.lineTo(300, -300); big.lineTo(300, 300); big.lineTo(-300, 300); big.closePath();
         for (const L of letters) if (L.below) { const x1 = L.bx - L.hw - 0.2, x2 = L.bx + L.hw + 0.2, z1 = -(depth + 0.5), z2 = 0.5; // y da forma vira -z
@@ -309,10 +320,17 @@ export default function LogoScene() {
         }
         ptr.tap = false;
         const onFloor = ball.p.y <= r + 0.02;
-        if (onFloor && t > 3 && now - ptr.at > 5000 && now - lastKick > 5500 && Math.hypot(ball.v.x, ball.v.z) < 1.2) { // sem mouse: dá um pulinho de vez em quando
-          lastKick = now; ball.v.y = 8; ball.v.x -= 0.5 + Math.random() * 1.5; ball.v.z += (Math.random() - 0.5) * 2;
+        if (onFloor && t > 3 && now - ptr.at > 6000 && now - lastKick > 6000 && Math.hypot(ball.v.x, ball.v.z) < 0.6) { // parada: um pulinho no lugar de vez em quando
+          lastKick = now; ball.v.y = 6;
         }
-        if (onFloor && now - ptr.at > 4000 && now - lastKick > 2500 && t > 4) { ball.v.x += (world.home.x - ball.p.x) * 2.2 * dt; ball.v.z += (world.home.z - ball.p.z) * 2.2 * dt; }
+        // depois de ~1,2 s sem ninguém mexer, ela volta ao lugar do ponto (à direita do y) e descansa
+        if (now - ptr.at > 1200 && now - lastKick > 700 && t > 1.2) {
+          if (onFloor) {
+            ball.v.x += (world.home.x - ball.p.x) * 14 * dt; ball.v.z += (world.home.z - ball.p.z) * 14 * dt;
+            const f = Math.exp(-dt * 5); ball.v.x *= f; ball.v.z *= f;
+            if (Math.hypot(ball.p.x - world.home.x, ball.p.z - world.home.z) < 0.04 && Math.hypot(ball.v.x, ball.v.z) < 0.25) { ball.p.x = world.home.x; ball.p.z = world.home.z; ball.v.x = ball.v.z = 0; }
+          } else { ball.v.x += (world.home.x - ball.p.x) * 3 * dt; ball.v.z += (world.home.z - ball.p.z) * 3 * dt; }
+        }
         ball.p.addScaledVector(ball.v, dt);
         if (ball.p.y < r) { ball.p.y = r; if (ball.v.y < -1) ball.v.y *= -0.58; else ball.v.y = 0; }
         if (ball.p.y <= r + 0.02) { const f = Math.exp(-dt * 0.9); ball.v.x *= f; ball.v.z *= f; }
