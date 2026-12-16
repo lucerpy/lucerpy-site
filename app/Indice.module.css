@@ -1,0 +1,34 @@
+.indice {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .indice {
+    display: block;
+  }
+}
+
+.titulo {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.indice ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.indice a {
+  display: block;
+  padding-block: 6px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.indice a:hover {
+  text-decoration: underline;
+}

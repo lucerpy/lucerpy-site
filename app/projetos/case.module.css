@@ -201,7 +201,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  max-width: 900px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -216,8 +215,8 @@
   border-radius: var(--radius-md);
   background: var(--color-bg-light);
   font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
-  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 768px) {
@@ -226,6 +225,11 @@
     align-items: center;
     gap: 16px;
   }
+}
+
+.migrationOld,
+.migrationNew {
+  min-width: 0;
 }
 
 .migrationOld {

@@ -1,10 +1,57 @@
 .page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px var(--col-gap);
+  align-items: start;
+  padding-block: var(--section-y);
+}
+
+.message {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
   gap: 32px;
-  padding-block: var(--section-y);
+}
+
+.shortcuts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.shortcuts li {
+  border-top: 1px solid var(--color-border);
+}
+
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 24px;
+  color: var(--color-text-muted);
+}
+
+.shortcuts strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-ink);
+}
+
+.shortcuts a:hover strong {
+  text-decoration: underline;
+}
+
+.shortcuts svg {
+  flex-shrink: 0;
+  color: var(--color-ink);
+}
+
+@media (min-width: 992px) {
+  .page {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
 }
 
 .code {
@@ -16,7 +63,7 @@
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: var(--text-title);
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.04em;
   color: var(--color-ink);
 }

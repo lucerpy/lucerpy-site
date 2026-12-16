@@ -3,6 +3,7 @@ import styles from './post.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import ShareButtons from './ShareButtons';
+import Indice from '@/app/Indice';
 import { OG } from '@/lib/og';
 
 const AUTHOR = {
@@ -108,11 +109,12 @@ export default async function Post({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.main}>
       <header className={styles.header}>
-        <div className="container">
+          <h1 className={styles.title}>{postData.title}</h1>
           <Link href="/blog" className={styles.backLink}>Voltar para o blog</Link>
           <p className={styles.meta}>{formatTag(postData.tag || 'Artigo')}</p>
-          <h1 className={styles.title}>{postData.title}</h1>
           <p className={styles.description}>{postData.description}</p>
           <div className={styles.authorRow}>
             <Image src={AUTHOR.photo} alt={AUTHOR.name} width={40} height={40} className={styles.authorAvatar} />
@@ -127,42 +129,43 @@ export default async function Post({ params }) {
             </div>
           </div>
           <ShareButtons title={postData.title} url={`https://lucerpy.com.br/blog/${slug}`} />
-        </div>
       </header>
 
       {postData.image && (
-        <div className={`container ${styles.coverWrap}`}>
-          <div className={styles.cover}>
-            <Image 
-              src={postData.image} 
-              alt={postData.title} 
-              width={1200}
-              height={800}
-              priority
-              sizes="(max-width: 991px) 100vw, 960px"
-              className={styles.coverImg}
-            />
-          </div>
+        <div className={`${styles.cover} ${styles.coverWrap}`}>
+          <Image
+            src={postData.image}
+            alt={postData.title}
+            width={1200}
+            height={800}
+            priority
+            sizes="(max-width: 991px) 100vw, 800px"
+            className={styles.coverImg}
+          />
         </div>
       )}
 
-      <div className="container">
-        <div className={styles.layout}>
-          <div className={styles.content} dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
+          <div className={styles.content} data-indice="artigo" dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
+        </div>
 
+        <aside className={styles.side}>
+          <Indice key={slug} alvo="artigo" />
           {recentPosts.length > 0 && (
-            <aside className={styles.more} aria-label="Outros artigos">
+            <nav className={styles.more} aria-label="Outros artigos">
               <h2 className={styles.moreTitle}>Leia também</h2>
               <ul className={styles.moreList}>
                 {recentPosts.map((post) => (
                   <li key={post.slug}>
-                    <Link href={`/blog/${post.slug}`} className={styles.moreItem}>{post.title}</Link>
+                    <Link href={`/blog/${post.slug}`} className={styles.moreItem}>
+                      {post.image && <Image src={post.image} alt="" width={96} height={64} sizes="96px" />}
+                      <span>{post.title}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </aside>
+            </nav>
           )}
-        </div>
+        </aside>
       </div>
     </article>
   );

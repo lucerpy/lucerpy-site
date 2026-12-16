@@ -2,10 +2,13 @@ import styles from '../case.module.css';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
+import { Fragment } from 'react';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 import { OG } from '@/lib/og';
 
 const IMG = '/cases/conceito-metais/antes-depois';
+
+const quebra = (url) => url.split(/(?<=.\/)/).map((parte, i) => <Fragment key={i}>{parte}<wbr /></Fragment>);
 
 const DESCRIPTION = 'Migração de WordPress para Shopify com nova identidade visual: o case da Conceito Metais, loja de acessibilidade, torneiras e itens hospitalares com a linha NBR 9050 em destaque.';
 
@@ -153,9 +156,9 @@ export default function ConceitoMetais() {
           <ul className={styles.migrationList}>
             {URL_MAP.map(([from, to]) => (
               <li key={from} className={styles.migrationRow}>
-                <span className={styles.migrationOld}>{from}</span>
+                <span className={styles.migrationOld}>{quebra(from)}</span>
                 <span className={styles.migrationArrow} aria-hidden="true">→</span>
-                <span className={styles.migrationNew}>{to}</span>
+                <span className={styles.migrationNew}>{quebra(to)}</span>
               </li>
             ))}
           </ul>

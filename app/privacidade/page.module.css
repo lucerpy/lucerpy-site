@@ -2,14 +2,23 @@
   padding-block: var(--section-y);
 }
 
-.container > * {
-  max-width: 800px;
+@media (min-width: 992px) {
+  .container {
+    display: grid;
+    grid-template-columns: minmax(0, 800px) minmax(260px, 1fr);
+    gap: var(--col-gap);
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: 104px;
+  }
 }
 
 .title {
-  margin-top: 24px;
   margin-bottom: 16px;
-  line-height: 1.2;
+  font-size: var(--text-title);
+  line-height: 1;
 }
 
 .date {
@@ -21,6 +30,7 @@
 .content {
   color: var(--color-text-muted);
   font-size: var(--text-body);
+  max-width: 40em;
   line-height: 1.8;
   display: flex;
   flex-direction: column;
@@ -30,6 +40,8 @@
 .content h2 {
   color: var(--color-text);
   margin-top: 16px;
+  text-wrap: balance;
+  scroll-margin-top: 104px;
 }
 
 .content p {

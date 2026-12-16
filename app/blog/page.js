@@ -1,10 +1,8 @@
 import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
-import SectionHeader from '@/components/SectionHeader/SectionHeader';
-import Lit from '@/components/Lit/Lit';
+import CtaBand from '@/components/CtaBand/CtaBand';
 import BlogPostsSection from './BlogPostsSection';
-import NewsletterForm from './NewsletterForm';
 import { getSortedPostsData } from '@/lib/blog';
 import { OG } from '@/lib/og';
 
@@ -32,7 +30,7 @@ export default function Blog() {
           <h1 className={styles.title}>Conteúdo que realmente agrega</h1>
           <p className={styles.lead}>Design, tecnologia e estratégia digital para quem quer crescer no ambiente online.</p>
           <div className={styles.actions}>
-            <Button href="#newsletter" variant="primary">Receber novidades</Button>
+            <Button href="/contato" variant="primary">Falar com a equipe</Button>
             <Button href="#artigos" variant="secondary">Ver todos</Button>
           </div>
         </div>
@@ -48,17 +46,11 @@ export default function Blog() {
         </div>
       </section>
 
-      <section className={`${base.section} ${base.surface}`} id="newsletter">
-        <div className="container">
-          <Lit className={styles.newsletterBand}>
-            <SectionHeader
-              title="Quer receber conteúdo toda semana?"
-              description="Assine a newsletter e receba insights exclusivos sobre design e digital."
-            />
-            <NewsletterForm />
-          </Lit>
-        </div>
-      </section>
+      <CtaBand
+        title="Qual é o seu projeto?"
+        description="Conta pra gente o que você precisa. A primeira conversa é por nossa conta, sem compromisso."
+        primary={{ href: '/contato', label: 'Falar com a equipe' }}
+      />
     </>
   );
 }

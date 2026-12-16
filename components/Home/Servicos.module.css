@@ -49,6 +49,7 @@
   font-size: clamp(2.25rem, 4.6vw, 6rem);
   line-height: 1;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .line {
@@ -118,8 +119,9 @@
 }
 
 .case {
-  display: inline-block;
-  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 600;
   text-decoration: underline;
 }

@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--col-gap);
-  align-items: center;
+  align-items: start; /* h1 na mesma altura das outras páginas */
 }
 
 /* duas telas em degrau */
@@ -44,7 +44,7 @@
   max-width: 14ch;
   font-size: var(--text-title);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.04em;
   color: var(--color-ink);
   text-wrap: balance;

@@ -3,6 +3,7 @@ import styles from './page.module.css';
 import PolicyContent from './PolicyContent';
 import { getLastCommitDate } from '@/lib/lastModified';
 import { OG } from '@/lib/og';
+import Indice from '../Indice';
 
 const MONTHS = [
   'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
@@ -36,12 +37,20 @@ export default function Privacidade() {
 
   return (
     <main className={`container ${styles.container}`}>
-      <h1 className={styles.title}>Política de Privacidade</h1>
-      <div className={styles.date}>
-        Última atualização: {lastModified ? formatLongDate(lastModified) : '14 de agosto de 2026'}
+      <div>
+        <h1 className={styles.title}>Política de Privacidade</h1>
+        <div className={styles.date}>
+          Última atualização: {lastModified ? formatLongDate(lastModified) : '14 de agosto de 2026'}
+        </div>
+
+        <div data-indice="politica">
+          <PolicyContent />
+        </div>
       </div>
 
-      <PolicyContent />
+      <aside className={styles.side}>
+        <Indice alvo="politica" />
+      </aside>
     </main>
   );
 }
