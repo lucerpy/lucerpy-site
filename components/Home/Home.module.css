@@ -72,6 +72,8 @@
 .pessoas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
 .foto { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--color-primary); }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
+/* a foto do Lucas já vem recortada em círculo: ampliada, o quadrado fica cheio como a do Eduardo */
+.recortada img { transform: scale(1.42); }
 .pessoas h3 { margin-top: 12px; font-size: 1.25rem; }
 .pessoas p { font-size: 0.9375rem; color: var(--color-text-muted); }
 

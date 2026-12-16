@@ -61,9 +61,9 @@ export default function Navbar() {
   // Esc fecha e devolve o foco a quem abriu; o menu do celular trava a rolagem
   useEffect(() => {
     if (!aberto && !painel) return;
-    const anterior = document.body.style.overflow;
+    const anterior = document.documentElement.style.overflow;
     if (aberto) {
-      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
       menu.current?.querySelector('a')?.focus();
     }
     const onKey = (e) => {
@@ -75,7 +75,7 @@ export default function Navbar() {
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = anterior;
+      document.documentElement.style.overflow = anterior;
       window.removeEventListener('keydown', onKey);
     };
   }, [aberto, painel]);

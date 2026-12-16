@@ -4,7 +4,7 @@ import styles from './Home.module.css';
 
 const PESSOAS = [
   { nome: 'Eduardo Serpa', papel: 'Especialista em e-commerce e lojas virtuais', foto: '/team/eduardo-serpa-v2.png', lado: 928 },
-  { nome: 'Lucas Pereira', papel: 'Especialista em automação e dados', foto: '/team/lucas-pereira.png', lado: 800 },
+  { nome: 'Lucas Pereira', papel: 'Especialista em automação e dados', foto: '/team/lucas-pereira.png', lado: 800, circulo: true },
 ];
 
 // Bloco 2: a frase junto de quem faz. Textos de /quem-somos.
@@ -20,7 +20,7 @@ export default function Quem() {
         <ul className={styles.pessoas}>
           {PESSOAS.map((p) => (
             <li key={p.nome}>
-              <div className={styles.foto}>
+              <div className={`${styles.foto} ${p.circulo ? styles.recortada : ''}`}>
                 <Image src={p.foto} alt={p.nome} width={p.lado} height={p.lado} sizes="(max-width: 899px) 50vw, 28vw" />
               </div>
               <h3>{p.nome}</h3>

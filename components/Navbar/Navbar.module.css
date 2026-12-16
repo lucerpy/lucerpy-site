@@ -121,6 +121,7 @@
 }
 .itens { display: grid; gap: 4px; margin: 0 0 16px -16px; list-style: none; }
 .duas { grid-template-columns: 1fr 1fr; }
+.itens + a { margin-left: -14px; } /* o texto do link na mesma vertical dos itens */
 .item {
   display: flex;
   flex-direction: column;
