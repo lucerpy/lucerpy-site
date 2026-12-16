@@ -1,7 +1,6 @@
 import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
-import PageHero from '@/components/PageHero/PageHero';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import Lit from '@/components/Lit/Lit';
 import BlogPostsSection from './BlogPostsSection';
@@ -26,15 +25,18 @@ export default function Blog() {
 
   return (
     <>
-      <PageHero
-        title="Conteúdo que realmente agrega"
-        description="Design, tecnologia e estratégia digital para quem quer crescer no ambiente online."
-      >
-        <Button href="#newsletter" variant="primary">Receber novidades</Button>
-        <Button href="#artigos" variant="secondary">Ver todos</Button>
-      </PageHero>
+      <section className={styles.opening}>
+        <div className="container">
+          <h1 className={styles.title}>Conteúdo que realmente agrega</h1>
+          <p className={styles.lead}>Design, tecnologia e estratégia digital para quem quer crescer no ambiente online.</p>
+          <div className={styles.actions}>
+            <Button href="#newsletter" variant="primary">Receber novidades</Button>
+            <Button href="#artigos" variant="secondary">Ver todos</Button>
+          </div>
+        </div>
+      </section>
 
-      <section className={base.section} id="artigos">
+      <section className={`${base.section} ${styles.articles}`} id="artigos">
         <div className="container">
           {posts.length === 0 ? (
             <p className={styles.empty}>Nenhum artigo publicado ainda.</p>

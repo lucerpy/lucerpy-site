@@ -29,21 +29,23 @@ export default function BlogPostsSection({ posts }) {
         onChange={setActiveTag}
       />
 
-      {/* um artigo por vez: capa grande e título, sem grade */}
+      {/* grade de três colunas; só o primeiro tem destaque */}
       <ul className={styles.list}>
         {filteredPosts.map((post, i) => (
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className={styles.post}>
               {post.image && (
                 <div className={styles.cover}>
-                  <Image src={post.image} alt="" fill sizes="100vw" priority={i === 0} />
+                  <Image src={post.image} alt="" fill sizes={i === 0 ? '(max-width: 991px) 100vw, 60vw' : '(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw'} priority={i === 0} />
                 </div>
               )}
+              <div>
               <p className={styles.postMeta}>
                 {toTitleCase(post.tag || 'Artigo')}, {new Date(post.date).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
               </p>
               <h2 className={styles.postTitle}>{post.title}</h2>
               <p className={styles.postText}>{post.description}</p>
+              </div>
             </Link>
           </li>
         ))}

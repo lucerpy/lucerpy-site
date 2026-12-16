@@ -1,10 +1,42 @@
+/* abertura na mesma régua das outras internas */
+.opening {
+  padding-top: var(--section-y);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 70ch;
+  margin-top: 8px;
+  font-size: var(--text-lead);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.articles {
+  scroll-margin-top: 80px;
+}
+
 .list {
   list-style: none;
-  margin: 48px 0 0;
+  margin: 32px 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(64px, 6vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px var(--col-gap);
 }
 
 .post {
@@ -13,7 +45,7 @@
 
 .cover {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -22,37 +54,59 @@
 
 .cover img {
   object-fit: cover;
-}
-
-@media (min-width: 768px) {
-  .cover {
-    aspect-ratio: 21 / 9;
-  }
+  object-position: top;
 }
 
 .postMeta {
-  margin-top: 24px;
-  font-size: 0.875rem;
+  margin-top: 16px;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
 .postTitle {
-  max-width: 20ch;
-  margin-block: 8px 16px;
-  font-size: var(--text-title);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  margin-block: 8px;
+  font-size: clamp(1.375rem, 1.6vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .post:hover .postTitle {
   text-decoration: underline;
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 2px;
 }
 
 .postText {
-  max-width: 60ch;
-  font-size: clamp(1.125rem, 1.1vw, 2rem);
+  font-size: 1rem;
   color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .list li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .list li:first-child .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--col-gap);
+    align-items: center;
+  }
+  .list li:first-child .postMeta {
+    margin-top: 0;
+  }
+  .list li:first-child .postTitle {
+    font-size: clamp(1.75rem, 2.8vw, 3.5rem);
+    line-height: 1.05;
+  }
 }
 
 .empty {

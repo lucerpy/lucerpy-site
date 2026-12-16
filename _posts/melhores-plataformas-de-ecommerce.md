@@ -3,7 +3,7 @@ title: "Melhores plataformas de e-commerce em 2026: comparativo para escolher a 
 description: "Shopify, Loja Integrada, Nuvemshop, Tray, VTEX, WooCommerce e mais: veja para quem cada plataforma de e-commerce serve, pontos fortes e cuidados antes de criar sua loja virtual."
 date: "2026-11-19"
 tag: "E-COMMERCE"
-image: "/blog/melhores-plataformas-de-ecommerce.jpg"
+image: "/cases/conceito-metais/antes-depois/depois-inicio.jpg"
 gradient: "linear-gradient(45deg, #14321f, #0a2540)"
 ---
 
