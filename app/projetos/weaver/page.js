@@ -40,6 +40,7 @@ export default function Weaver() {
       size={[1200,750]}
       edge={0}
       cuts={{"tela2.jpg":[13,9],"tela3.jpg":[14,6],"tela4.jpg":[22,0],"tela5.jpg":[20,0]}}
+      zoom={{"tela3.jpg":[51,17,45,75],"tela4.jpg":[2,28,40,70],"tela5.jpg":[1,25,40,74]}}
       screens={[
         ["tela1.jpg","página inicial"],
         ["tela2.jpg","a voz das ruas"],

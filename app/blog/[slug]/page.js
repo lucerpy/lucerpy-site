@@ -108,7 +108,7 @@ export default async function Post({ params }) {
       />
       <header className={styles.header}>
         <div className="container">
-          <Link href="/blog" className={styles.backLink}>← Voltar para o blog</Link>
+          <Link href="/blog" className={styles.backLink}>Voltar para o blog</Link>
           <p className={styles.meta}>{formatTag(postData.tag || 'Artigo')}</p>
           <h1 className={styles.title}>{postData.title}</h1>
           <p className={styles.description}>{postData.description}</p>
@@ -136,7 +136,7 @@ export default async function Post({ params }) {
               alt={postData.title} 
               fill 
               priority 
-              sizes="(max-width: 1200px) 100vw, 1200px" 
+              sizes="100vw" 
               className={styles.coverImg}
             />
           </div>
@@ -148,26 +148,12 @@ export default async function Post({ params }) {
           <div className={styles.content} dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
 
           {recentPosts.length > 0 && (
-            <aside className={styles.sidebar} aria-label="Outros artigos">
-              <h2 className={styles.sidebarTitle}>Leia também</h2>
-              <ul className={styles.sidebarList}>
+            <aside className={styles.more} aria-label="Outros artigos">
+              <h2 className={styles.moreTitle}>Leia também</h2>
+              <ul className={styles.moreList}>
                 {recentPosts.map((post) => (
                   <li key={post.slug}>
-                    <Link href={`/blog/${post.slug}`} className={styles.sidebarItem}>
-                      <div className={styles.sidebarThumb}>
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          sizes="88px"
-                          style={{ objectFit: 'cover' }}
-                        />
-                      </div>
-                      <div>
-                        <span className={styles.sidebarTag}>{post.tag || 'ARTIGO'}</span>
-                        <p className={styles.sidebarItemTitle}>{post.title}</p>
-                      </div>
-                    </Link>
+                    <Link href={`/blog/${post.slug}`} className={styles.moreItem}>{post.title}</Link>
                   </li>
                 ))}
               </ul>

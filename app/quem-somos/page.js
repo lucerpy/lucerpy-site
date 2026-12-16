@@ -33,7 +33,7 @@ export default function QuemSomos() {
       <section className={`${styles.person} ${styles.person0}`} aria-labelledby="pessoa-0">
         <h2 id="pessoa-0" className={styles.bigName}>Eduardo<br />Serpa</h2>
         <div className={styles.photo}>
-          <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" fill sizes="(max-width: 992px) 100vw, 50vw" priority className={styles.photoImg} />
+          <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" width={800} height={800} sizes="(max-width: 992px) 100vw, 50vw" priority className={styles.face} />
         </div>
         <div className={styles.personText}>
           <p className={styles.teamRole}>Especialista em e-commerce e lojas virtuais</p>
@@ -44,8 +44,8 @@ export default function QuemSomos() {
 
       <section className={`${styles.person} ${styles.person1}`} aria-labelledby="pessoa-1">
         <h2 id="pessoa-1" className={styles.bigName}>Lucas<br />Pereira</h2>
-        <div className={`${styles.photo} ${styles.photoCircleWrap}`}>
-          <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" fill sizes="(max-width: 992px) 100vw, 50vw" className={styles.photoCircle} />
+        <div className={styles.photo}>
+          <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 992px) 100vw, 50vw" className={styles.face} />
         </div>
         <div className={styles.personText}>
           <p className={styles.teamRole}>Especialista em automação e dados</p>

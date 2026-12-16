@@ -38,6 +38,7 @@ export default function InventarioTI() {
       ]}
       dir="/cases/inventario"
       size={[1200,750]}
+      zoom={{"tela3.jpg":[10,8,34,55],"tela4.jpg":[51,71,29,28],"tela5.jpg":[21,4,28,72]}}
       screens={[
         ["tela1.jpg","painel geral"],
         ["tela2.jpg","gestão de ativos"],

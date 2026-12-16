@@ -298,3 +298,33 @@
 .galleryHeader p {
   font-size: 1.25rem;
 }
+
+.narrowOnly {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .wideOnly {
+    display: none;
+  }
+  .narrowOnly {
+    display: block;
+  }
+}
+
+/* o título fica colado na própria captura e longe da anterior */
+.presentationItem {
+  gap: 24px;
+}
+
+.itemInfo p {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  max-width: 60ch;
+}
+
+/* telas grandes: o texto de apoio cresce junto com os títulos */
+.galleryHeader p,
+.itemInfo p {
+  font-size: clamp(1.25rem, 1.1vw, 2rem);
+}

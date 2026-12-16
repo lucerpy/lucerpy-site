@@ -34,6 +34,7 @@ export default function GuiaLMS() {
       size={[1200,750]}
       edge={0}
       cuts={{"guialms-home.jpg":[0,23],"guialms-article.jpg":[0,8],"guialms-content.jpg":[25,11]}}
+      zoom={{"guialms-article.jpg":[26,40,37,50],"guialms-content.jpg":[25,26,39,60]}}
       screens={[
         ["guialms-home.jpg","página inicial"],
         ["guialms-categories.jpg","categorias e newsletter"],

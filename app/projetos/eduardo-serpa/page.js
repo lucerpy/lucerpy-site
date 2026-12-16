@@ -41,6 +41,7 @@ export default function EduardoSerpa() {
       size={[1440,900]}
       edge={1}
       cuts={{"stack.jpeg":[30,0],"projetos.jpeg":[0,17],"contato.jpeg":[30,0]}}
+      zoom={{"experiencia.jpeg":[18,36,40,60],"projetos.jpeg":[62,43,24,40],"automacoes.jpeg":[62,41,25,33],"contato.jpeg":[12,35,52,28]}}
       screens={[
         ["hero.jpeg","página inicial"],
         ["stack.jpeg","stack técnica"],

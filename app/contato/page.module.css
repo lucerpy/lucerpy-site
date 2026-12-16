@@ -63,7 +63,8 @@
 .sentenceArea {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.55em;
+  font-size: max(1rem, 0.55em);
+  min-height: 48px;
   letter-spacing: 0;
   color: var(--color-ink);
   background: var(--color-bg);

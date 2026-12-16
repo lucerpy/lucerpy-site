@@ -116,17 +116,17 @@ export default function LorenMetais() {
           <div className={styles.presentationGallery}>
             {COMPARISONS.map((item, index) => (
               <div key={item.slug} className={styles.presentationItem}>
+                <div className={styles.itemInfo}>
+                  <span className={styles.itemLabel}>{item.label}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
                 <div className={styles.compareWrap}>
                   <BeforeAfter
                     before={`${IMG}/antes-${item.slug}.jpg`}
                     after={`${IMG}/depois-${item.slug}.jpg`}
                     alt={`Loren Metais, ${item.label.toLowerCase()}`}
                   />
-                </div>
-                <div className={styles.itemInfo}>
-                  <span className={styles.itemLabel}>{item.label}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
                 </div>
               </div>
             ))}

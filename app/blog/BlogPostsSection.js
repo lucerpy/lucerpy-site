@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Card from '@/components/Card/Card';
+import Image from 'next/image';
+import Link from 'next/link';
 import FilterBar from '@/components/FilterBar/FilterBar';
 import styles from './page.module.css';
 
@@ -28,24 +29,29 @@ export default function BlogPostsSection({ posts }) {
         onChange={setActiveTag}
       />
 
-      <div className={styles.cardsGrid}>
-        {filteredPosts.map((post) => (
-          <Card
-            key={post.slug}
-            type="post"
-            tag={toTitleCase(post.tag || "Artigo")}
-            title={post.title}
-            description={post.description}
-            href={`/blog/${post.slug}`}
-            image={post.image}
-            date={post.date}
-          />
+      {/* um artigo por vez: capa grande e título, sem grade */}
+      <ul className={styles.list}>
+        {filteredPosts.map((post, i) => (
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}`} className={styles.post}>
+              {post.image && (
+                <div className={styles.cover}>
+                  <Image src={post.image} alt="" fill sizes="100vw" priority={i === 0} />
+                </div>
+              )}
+              <p className={styles.postMeta}>
+                {toTitleCase(post.tag || 'Artigo')}, {new Date(post.date).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+              </p>
+              <h2 className={styles.postTitle}>{post.title}</h2>
+              <p className={styles.postText}>{post.description}</p>
+            </Link>
+          </li>
         ))}
+      </ul>
 
-        {filteredPosts.length === 0 && (
-          <p className={styles.empty}>Nenhum artigo encontrado nessa categoria.</p>
-        )}
-      </div>
+      {filteredPosts.length === 0 && (
+        <p className={styles.empty}>Nenhum artigo encontrado nessa categoria.</p>
+      )}
     </>
   );
 }

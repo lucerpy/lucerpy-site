@@ -40,6 +40,7 @@ export default function CaventEngenharia() {
       size={[1830,1144]}
       edge={1}
       cuts={{"tela2.jpeg":[17,0],"tela3.jpeg":[18,5],"tela4.jpeg":[26,4],"tela5.jpeg":[0,13]}}
+      zoom={{"tela3.jpeg":[27,22,46,68],"tela4.jpeg":[27,28,46,63],"tela5.jpeg":[50,20,34,66]}}
       screens={[
         ["tela1.jpeg","página inicial"],
         ["tela2.jpeg","comparativo entre mercado comum e Cavent"],

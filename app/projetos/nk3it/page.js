@@ -40,6 +40,7 @@ export default function NK3IT() {
       size={[1830,1144]}
       edge={0}
       cuts={{"tela1.jpg":[0,22],"tela2.jpg":[5,50],"tela3.jpg":[0,12],"tela4.jpg":[12,22],"tela5.jpg":[3,0]}}
+      zoom={{"tela3.jpg":[14,22,32,64],"tela4.jpg":[13,14,48,58],"tela5.jpg":[23,4,54,32]}}
       screens={[
         ["tela1.jpg","página inicial"],
         ["tela2.jpg","resultados e estatísticas"],
