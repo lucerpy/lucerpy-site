@@ -194,8 +194,7 @@
   position: absolute;
   inset: 0;
   min-height: 0;
-  /* cada cena aparece perto do seu número e some ao se afastar */
-  opacity: clamp(0, calc(1 - abs(var(--cena) - var(--i)) * 2.5), 1);
+  /* troca seca: a Viagem deixa só uma cena sem inert; as outras ficam invisíveis */
   pointer-events: none;
 }
 .viagem[data-modo='viagem'] .cena[inert] { visibility: hidden; }
@@ -206,31 +205,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marcadorNome, .marcadorPonto { transition: none; }
-}
-
-/* Cena 2 sem 3D: tela real do cliente como objeto de pé no estúdio */
-.estudio {
-  background: linear-gradient(to bottom, var(--color-bg) 0%, var(--color-bg-light) 100%);
-}
-.objeto {
-  position: absolute;
-  top: 18%;
-  right: var(--gutter);
-  width: min(46vw, 900px);
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--color-bg-lighter);
-  box-shadow: 0 40px 60px -20px rgba(22, 24, 31, 0.35), 0 0 0 1px rgba(22, 24, 31, 0.08);
-}
-.objeto > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-@media (max-width: 767px) {
-  .objeto { top: 14%; left: var(--gutter); right: var(--gutter); width: auto; }
 }
 
 /* ---------- cena 1: a palavra é o espetáculo ---------- */
@@ -382,34 +356,67 @@
 .frase .texto a { margin-left: -12px; }
 
 /* =====================================================================
-   Cenas 3 a 5 (HTML para a cena 3D encaixar depois)
-   --de / --ate = faixa de --cena em que a cena está de pé (plateau); fora dela esmaece.
-   Dentro da faixa, p = (--cena - --de) / (--ate - --de) escolhe qual item aparece.
+   Cenas 3 a 5. Cada item é uma coluna: a tela ocupa o que sobra, a legenda fica embaixo.
+   Nada é posicionado por cima de nada, em nenhuma largura.
    ===================================================================== */
 .cenaHtml .protecao { display: none; }
-.cenaHtml .texto { padding: 0; }
-
+.cenaHtml .texto { padding: 0; align-items: stretch; }
 .itens { width: 100%; }
 
-/* Sem 3D / sem rolagem guiada: cada item é uma faixa de tela cheia, uma embaixo da outra */
 .item {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
   gap: 24px;
-  min-height: 100svh;
-  padding: 120px var(--gutter) 80px;
+  height: 100svh;
+  padding: 104px var(--gutter) 40px;
 }
 
-.itemMeta {
-  font-size: 1rem;
-  color: var(--color-text-muted);
+.moldura {
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+/* a tela cresce com a rolagem até ocupar todo o espaço (--t vem da Viagem) */
+.objeto {
+  position: relative;
+  width: min(100cqw, 160cqh);
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-bg-lighter);
+  box-shadow: 0 30px 50px -20px rgba(22, 24, 31, 0.35), 0 0 0 1px rgba(22, 24, 31, 0.08);
+}
+.viagem[data-modo='viagem'] .objeto { transform: scale(calc(0.62 + 0.38 * min(1, var(--t, 0) * 1.7))); }
+.objeto > img { object-fit: cover; object-position: top; }
+
+/* Serviços: a tela com duas camadas atrás, que se abrem com a rolagem */
+.camadas {
+  width: min(94cqw, 150cqh);
+  box-shadow:
+    calc(var(--t, 1) * 14px) calc(var(--t, 1) * -14px) 0 0 var(--color-primary),
+    calc(var(--t, 1) * 28px) calc(var(--t, 1) * -28px) 0 0 var(--color-ink);
+}
+
+/* a cena 3D, quando desenha as telas, marca data-cenas3d="3 4": o HTML só guarda o lugar */
+.viagem[data-cenas3d~='3'] [data-itens][data-de='1.45'] .objeto,
+.viagem[data-cenas3d~='4'] [data-itens][data-de='3'] .objeto { visibility: hidden; }
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.itemMeta { font-size: 1rem; color: var(--color-text-muted); }
 
 .itemNome {
-  font-size: clamp(2.5rem, 7.2vw, 8rem);
+  font-size: clamp(2rem, 4.4vw, 5rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
   font-weight: 800;
@@ -424,19 +431,11 @@
 }
 .itemAcoes a:last-child:not(:first-child) { margin-left: -12px; }
 
-/* Serviços: a palavra de cada camada em tamanho de frase */
-.palavraGigante {
-  font-size: calc((100vw - 2 * var(--gutter)) / 5.4);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  font-weight: 800;
-}
 .itemLinha { max-width: 560px; font-size: 1.125rem; color: var(--color-text-muted); }
 
 /* Final: a inundação lima, texto grafite */
 .cenaFinal { background: var(--color-primary); }
-.cenaFinal .texto { align-items: flex-start; justify-content: center; }
-.cenaFinal .item { min-height: 100svh; justify-content: center; }
+.cenaFinal .item { justify-content: center; align-items: flex-start; }
 .finalTitulo {
   font-size: calc((100vw - 2 * var(--gutter)) / 9);
   line-height: 1.04;
@@ -445,35 +444,23 @@
 }
 .cenaFinal .itemLinha { color: var(--color-ink); }
 
+:global(body:has(#stcm-banner)) .item { padding-bottom: 104px; }
+
 @media (max-width: 767px) {
-  .item { padding: 96px var(--gutter) 40px; }
+  .item { padding: 96px var(--gutter) 24px; gap: 16px; }
   .finalTitulo { font-size: calc((100vw - 2 * var(--gutter)) / 4.4); }
+  .itemLinha { font-size: 1rem; }
+  :global(body:has(#stcm-banner)) .item { padding-bottom: 188px; }
 }
 
-/* ---- com rolagem guiada: os itens ficam empilhados no palco e trocam pela rolagem ---- */
-.viagem[data-modo='viagem'] .cenaHtml {
-  opacity: clamp(0, min(calc((var(--cena) - var(--de) + 0.17) * 6), calc((var(--ate) + 0.17 - var(--cena)) * 6)), 1);
-}
-.viagem[data-modo='viagem'] .cenaFinal {
-  opacity: clamp(0, calc((var(--cena) - 3.9) * 10), 1);
-}
-.viagem[data-modo='viagem'] .cenaHtml .texto { position: absolute; inset: 0; }
-.viagem[data-modo='viagem'] .cenaHtml .itens { position: absolute; inset: 0; }
-.viagem[data-modo='viagem'] .cenaHtml .item {
-  position: absolute;
-  inset: 0;
-  min-height: 0;
-  /* p vai de 0 a 1; cada item brilha em torno de (j + 0,5) / n */
-  opacity: clamp(0, calc(1 - abs((var(--cena) - var(--de)) / (var(--ate) - var(--de)) - (var(--j) + 0.5) / var(--n)) * var(--n) * 1.4), 1);
-}
-.viagem[data-modo='viagem'] .cenaFinal .item { opacity: 1; }
+/* ---- com rolagem guiada os itens ficam empilhados no palco ---- */
+.viagem[data-modo='viagem'] .cenaHtml .texto,
+.viagem[data-modo='viagem'] .cenaHtml .itens,
+.viagem[data-modo='viagem'] .cenaHtml .item { position: absolute; inset: 0; height: auto; }
+.viagem .item[inert] { visibility: hidden; }
 .viagem[data-3d='true'] .cenaFinal { background: var(--color-primary); }
 
 /* O título da abertura some logo no começo do mergulho (sem fantasma atrás das letras) */
 .viagem[data-modo='viagem'] .abertura {
   opacity: clamp(0, calc(1 - var(--cena) * 6), 1);
 }
-
-/* Sem as cenas 3 a 5 a frase é a última cena: o rodapé sobe sobre a parte vazia da janela
-   (o rodapé fica por cima: tem fundo e z-index). */
-.viagem[data-recolher='true'] { margin-bottom: -16svh; }

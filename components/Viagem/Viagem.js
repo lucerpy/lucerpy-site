@@ -41,7 +41,7 @@ function cenaDe(cenas, pos) {
 }
 const CHAVE = 'lucerpy-sem-animacao';
 
-export default function Viagem({ children, cenas, recolher = false }) {
+export default function Viagem({ children, cenas }) {
   const CENAS = cenas;
   const raiz = useRef(null);
   const [modo, setModo] = useState('faixas'); // 'faixas' = sem 3D e sem rolagem guiada (padrão do servidor)
@@ -76,7 +76,18 @@ export default function Viagem({ children, cenas, recolher = false }) {
   useEffect(() => {
     const el = raiz.current;
     if (!el) return;
+    // Dentro de Projetos e Serviços, um item por vez; --t (0 a 1) é o andamento do item
+    const itens = (c) => el.querySelectorAll('[data-itens]').forEach((caixa) => {
+      const n = caixa.children.length;
+      const p = ((c - caixa.dataset.de) / (caixa.dataset.ate - caixa.dataset.de)) * n;
+      const j = Math.min(n - 1, Math.max(0, Math.floor(p)));
+      Array.from(caixa.children).forEach((item, k) => {
+        item.inert = c !== null && k !== j;
+        item.style.setProperty('--t', c === null ? 1 : Math.min(1, Math.max(0, p - k)).toFixed(3));
+      });
+    });
     if (modo !== 'viagem') {
+      itens(null);
       el.style.setProperty('--cena', '0');
       el.dataset.cena = '0';
       return;
@@ -90,6 +101,7 @@ export default function Viagem({ children, cenas, recolher = false }) {
       CENAS.forEach((x, k) => { if (c >= x.inicio) i = k; });
       el.style.setProperty('--cena', c.toFixed(3));
       el.dataset.cena = String(i);
+      itens(c);
       setAtiva((anterior) => (anterior === i ? anterior : i));
     };
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(atualizar); };
@@ -164,7 +176,6 @@ export default function Viagem({ children, cenas, recolher = false }) {
       className={styles.viagem}
       data-modo={modo}
       data-3d={tresD ? 'true' : undefined}
-      data-recolher={recolher ? 'true' : undefined}
       data-cena="0"
       style={{ '--cena': 0, '--rolagem': CENAS.slice(0, -1).reduce((t, x) => t + x.peso, 0) }}
       aria-label="Lucerpy"
@@ -196,11 +207,11 @@ export default function Viagem({ children, cenas, recolher = false }) {
 }
 
 // Uma cena = fundo (arte parada, usada sem 3D) + texto em HTML.
-export function Cena({ indice, arte, children, className = '', de, ate }) {
+export function Cena({ indice, arte, children, className = '' }) {
   return (
     <article
       className={`${styles.cena} ${className}`}
-      style={{ '--i': indice, '--de': de, '--ate': ate }}
+      style={{ '--i': indice }}
       data-cena-bloco
     >
       <div className={styles.arte} aria-hidden="true">{arte}</div>
