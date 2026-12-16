@@ -66,6 +66,7 @@
 /* campo e botão do formulário existente, em pílula, lado a lado quando couber */
 .news form {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
   width: 100%;
@@ -74,7 +75,7 @@
 .news input[type='email'] {
   flex: 1 1 200px;
   min-width: 0;
-  min-height: var(--btn-h);
+  height: var(--btn-h);
   padding: 0 24px;
   background: var(--color-bg);
   color: var(--color-ink);
@@ -92,11 +93,11 @@
   color: var(--color-text-muted);
 }
 
-/* O chão: a palavra, de margem a margem, cortada pela borda de baixo */
+/* O chão: a palavra inteira, de margem a margem (cortada, o y virava v) */
 .chao {
   margin-top: 24px;
-  height: calc((100vw - 2 * var(--gutter)) * 0.14);
-  overflow: hidden;
+  /* espaço do botão do WhatsApp: ele não cobre a palavra */
+  padding-bottom: 88px;
 }
 
 .palavra {
