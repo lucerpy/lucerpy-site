@@ -1,7 +1,6 @@
 import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
-import PageHero from '@/components/PageHero/PageHero';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import Stat from '@/components/Stat/Stat';
 import Lit from '@/components/Lit/Lit';
@@ -13,7 +12,6 @@ import ServiceBands from '@/components/ServiceBands/ServiceBands';
 // Cada serviço mostra uma tela real. Nome do projeto só onde o case comprova o serviço.
 const SERVICES = [
   {
-    size: 'xl',
     title: 'UX/UI Design',
     description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
     image: '/cases/conceito-metais/antes-depois/depois-inicio.jpg',
@@ -21,7 +19,6 @@ const SERVICES = [
     href: '/projetos/conceito-metais',
   },
   {
-    size: 'md',
     title: 'Sites & Landing Pages',
     description: 'Do portfólio institucional à landing de alta conversão. Rápidos, responsivos e otimizados para SEO desde o primeiro deploy.',
     image: '/cases/nk3it/tela1.jpg',
@@ -29,13 +26,11 @@ const SERVICES = [
     href: '/projetos/nk3it',
   },
   {
-    size: 'sm',
     title: 'Integrações',
     description: 'Conectamos seu site a qualquer plataforma: CRM, ERP, APIs de pagamento, e-mail marketing e ferramentas customizadas.',
     image: '/cases/torqx/torqx-form.jpg',
   },
   {
-    size: 'xl',
     title: 'Automações',
     description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que economizam horas da sua equipe todo mês sem aumentar headcount.',
     image: '/cases/eduardo-serpa/automacoes.jpeg',
@@ -43,13 +38,11 @@ const SERVICES = [
     href: '/projetos/eduardo-serpa',
   },
   {
-    size: 'sm',
     title: 'Consultoria Digital',
     description: 'Não sabe por onde começar? Mapeamos o melhor caminho para o seu digital com estratégia clara e orientada a resultado.',
     image: '/cases/loren-metais/antes-depois/depois-inicio.jpg',
   },
   {
-    size: 'md',
     title: 'Manutenção & Suporte',
     description: 'Planos de suporte contínuo para manter tudo sempre atualizado e funcionando com excelência e segurança.',
     image: '/cases/guialms/guialms-home.jpg',
@@ -72,19 +65,18 @@ export const metadata = {
 export default function Servicos() {
   return (
     <>
-      <PageHero
-        title="Soluções digitais que entregam resultado"
-        description="UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio."
-      >
-        <Button href="/contato" variant="primary">Fale conosco</Button>
-        <Button href="/projetos" variant="secondary">Ver projetos</Button>
-      </PageHero>
-
-      <section className={base.section}>
+      <section className={styles.opening}>
         <div className="container">
-          <ServiceBands items={SERVICES} priorityFirst />
+          <h1 className={styles.heroTitle}>Soluções digitais que entregam resultado</h1>
+          <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio.</p>
+          <div className={styles.heroActions}>
+            <Button href="/contato" variant="primary">Fale conosco</Button>
+            <Button href="/projetos" variant="secondary">Ver projetos</Button>
+          </div>
         </div>
       </section>
+
+      <ServiceBands items={SERVICES} priorityFirst />
 
       <section className={`${base.section} ${base.surface}`}>
         <div className="container">

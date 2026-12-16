@@ -1,3 +1,31 @@
+.opening {
+  padding: 120px 0 56px;
+}
+
+.heroTitle {
+  max-width: 14ch;
+  font-size: clamp(3rem, 9vw, 11rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.heroLead {
+  margin-top: 24px;
+  max-width: 40ch;
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
 .processGrid {
   display: grid;
   grid-template-columns: 1fr;
