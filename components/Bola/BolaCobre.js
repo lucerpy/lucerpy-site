@@ -3,9 +3,10 @@
 import { useEffect, useRef } from 'react';
 import styles from './BolaCobre.module.css';
 
-// Transição para o fim: a bola lima cresce com a rolagem até cobrir a janela e vira o fundo desta seção.
-// A altura é a do conteúdo (sem mínimo de janela, sem rolagem presa). Sem JavaScript ou com movimento
-// reduzido é uma seção lima comum. O que vier depois (rodapé) nunca é coberto.
+// Transição para o fim: dentro deste bloco uma bola lima cresce com a rolagem até virar o fundo dele, e
+// fecha quando o topo do bloco chega ao cabeçalho (ou a página acaba). O conteúdo está sempre no lugar:
+// nunca há lima vazio acima do título. Sem rolagem presa. Sem JavaScript ou com movimento reduzido é
+// um bloco lima comum.
 export default function BolaCobre({ children, className = '', ...resto }) {
   const secao = useRef(null);
   const tinta = useRef(null);
@@ -17,21 +18,16 @@ export default function BolaCobre({ children, className = '', ...resto }) {
 
     const desenhar = () => {
       quadro = 0;
-      const r = el.getBoundingClientRect(), vh = window.innerHeight, w = window.innerWidth;
-      // 0: a seção ainda não entrou; 1: o topo dela já andou 35% da janela (rápida), ou a página acabou
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      // p = 0 quando o bloco entra pela base da janela; p = 1 na posição de chegada
+      const cabecalho = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
       const resta = document.documentElement.scrollHeight - vh - window.scrollY;
-      const curso = Math.min(vh * 0.35, vh - r.top + Math.max(0, resta));
-      const p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, curso)));
-      const cheia = p >= 1;
-      el.style.setProperty('--p', p.toFixed(3));
-      bola.style.visibility = p > 0 && r.bottom > 0 ? 'visible' : 'hidden';
-      if (p <= 0 || r.bottom <= 0) return;
-      const base = Math.max(0, vh - r.bottom); // não passa do fim da seção
-      const x = w * 0.18, y = vh * 0.72;
-      const alcance = Math.hypot(Math.max(x, w - x), Math.max(y, vh - y));
+      const chegada = Math.max(cabecalho, r.top - Math.max(0, resta));
+      const p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh - chegada)));
+      const x = r.width * 0.18, y = r.height * 0.72;
+      const alcance = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
       const raio = 14 + (alcance - 14) * p * p; // começa pequena e "vem para a frente"
-      bola.style.bottom = `${base}px`;
-      bola.style.clipPath = cheia ? 'none' : `circle(${raio.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+      bola.style.clipPath = p >= 1 ? 'none' : `circle(${raio.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
     };
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(desenhar); };
     const ligar = () => {

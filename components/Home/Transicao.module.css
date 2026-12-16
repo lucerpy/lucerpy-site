@@ -25,3 +25,8 @@
   .titulo { font-size: calc((100vw - 2 * var(--gutter)) / 4.9); white-space: normal; }
   .linha { flex-direction: column; align-items: flex-start; }
 }
+
+/* janela alta: título em duas linhas, para o fim em lima ocupar a tela junto com o rodapé */
+@media (min-width: 768px) and (min-height: 900px) {
+  .titulo { font-size: min(calc((100vw - 2 * var(--gutter)) / 4.9), 20vh); white-space: normal; max-width: 6em; }
+}
