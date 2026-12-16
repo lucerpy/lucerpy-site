@@ -42,3 +42,15 @@ Todas abrem com a mesma peça: título gigante grafite sobre branco, apoio curto
 
 ## Regras que continuam
 Só Lucide, fotos e telas reais, sem arte desenhada. Margem única `--gutter` (24 a 390, 172 a 3440). Texto cresce acima de 1920 (16 a 26 px). Rótulos em texto normal, nunca em maiúsculas espaçadas. Nada de preço, número ou depoimento inventado. "Pular para o conteúdo", teclado e `prefers-reduced-motion` obrigatórios.
+
+## Onde parou (15/12/2026)
+- Cenas 1 (Lucerpy. gigante com a bola) e 2 (frase gigante, bola para no ponto final) e o rodapé "chão de estúdio" estão prontas e aprovadas pelo dono. Com as cenas 3 a 5 desligadas, o rodapé sobe 16svh sobre o vão (prop `recolher` em `Viagem`).
+- As cenas 3 a 5 (Projetos, Serviços, final lima) já têm o HTML pronto em `app/page.js`, desligadas por `MOSTRAR_CENAS_3_A_5 = false`. Esperam a opinião do dono.
+- Bola do ponto final aparece cortada num quadro da cena 2: está com a Faísca.
+- O 404 de `/_vercel/speed-insights/script.js` no servidor local é esperado (só existe na Vercel). Manter o SpeedInsights.
+
+## Próximo passo
+1. Com o aval do dono, ligar `MOSTRAR_CENAS_3_A_5` e pedir à Faísca o 3D das cenas 3 a 5.
+2. Conferir cenas 3 a 5 a 390, 1920 e 3440, o aviso de cookies aberto, o modal Preferências, a página 404 e o teclado.
+3. Andaime: passar as páginas internas para os tokens claros e botões pílula, e pôr as Perguntas frequentes em `/servicos#perguntas` com `app/faq-data.js`.
+4. Rodar build e lint antes de qualquer entrega.
