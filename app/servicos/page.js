@@ -6,6 +6,8 @@ import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import Stat from '@/components/Stat/Stat';
 import Lit from '@/components/Lit/Lit';
 import CtaBand from '@/components/CtaBand/CtaBand';
+import { Plus } from 'lucide-react';
+import { faqs, faqJsonLd } from '../faq-data';
 import ServiceBands from '@/components/ServiceBands/ServiceBands';
 
 // Cada serviço mostra uma tela real. Nome do projeto só onde o case comprova o serviço.
@@ -128,6 +130,32 @@ export default function Servicos() {
             <Stat value="Limpo" label="Código enxuto, organizado e fácil de evoluir" />
             <Stat value="SEO" label="Otimizado desde a primeira linha de código" />
           </Lit>
+        </div>
+      </section>
+
+      <section id="perguntas" className={base.section}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+        <div className="container">
+          <div className={styles.faqLayout}>
+            <div className={styles.faqIntro}>
+              <h2>Perguntas frequentes</h2>
+              <p>Tudo o que você precisa saber antes de iniciar seu projeto com a gente.</p>
+            </div>
+            <div className={styles.faqList}>
+              {faqs.map((faq) => (
+                <details key={faq.question} className={styles.faqItem}>
+                  <summary className={styles.faqQuestion}>
+                    <h3>{faq.question}</h3>
+                    <Plus size={20} className={styles.faqIcon} aria-hidden="true" />
+                  </summary>
+                  <p className={styles.faqAnswer}>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

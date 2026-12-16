@@ -1,0 +1,55 @@
+.dot-transition {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 40px var(--color-primary-line);
+  pointer-events: none;
+}
+
+::view-transition-group(dot) {
+  animation-duration: 640ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 10;
+}
+
+::view-transition-image-pair(dot) {
+  animation: dot-pulse 640ms linear both;
+}
+
+@keyframes dot-pulse {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.4); }
+  40% { transform: scale(var(--dot-scale, 40)); }
+  60% { transform: scale(var(--dot-scale, 40)); animation-timing-function: cubic-bezier(0.1, 0.6, 0.45, 1); }
+  100% { transform: scale(1); }
+}
+
+/* A página troca de uma vez, escondida pelo ponto (metade da animação = 320 ms) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 640ms;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: root-old;
+}
+
+::view-transition-new(root) {
+  animation-name: root-new;
+}
+
+@keyframes root-old {
+  0%, 49.99% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes root-new {
+  0%, 49.99% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}

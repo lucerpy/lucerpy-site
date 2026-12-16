@@ -1,6 +1,6 @@
 import styles from '../case.module.css';
 import Link from 'next/link';
-import ScreenReveal from '@/components/ScreenReveal/ScreenReveal';
+import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 
@@ -85,11 +85,18 @@ const URL_MAP = [
 export default function ConceitoMetais() {
   return (
     <article className={styles.caseArticle}>
-      <header className={styles.hero}>
+      <CaseOpening
+        src="/cases/conceito-metais/home-full.jpeg"
+        alt="Conceito Metais: página inicial da loja nova"
+        width={1425}
+        height={8130}
+        title="Conceito Metais"
+        words={['Do WordPress à Shopify']}
+      />
+
+      <section className={styles.intro}>
         <div className="container">
-          <Link href="/projetos" className={styles.backLink}>← Voltar para projetos</Link>
           <p className={styles.meta}>E-commerce · Shopify · Rebranding</p>
-          <h1 className={styles.heroTitle}>Conceito Metais</h1>
           <p className={styles.heroDescription}>
             A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar. Migramos tudo para a Shopify com uma nova identidade visual, redesenhamos cada página e mapeamos cada URL antiga para o novo endereço, para a loja não perder o que já tinha conquistado no Google.
           </p>
@@ -107,9 +114,8 @@ export default function ConceitoMetais() {
               <span>Linha de acessibilidade em destaque</span>
             </div>
           </div>
-          <ScreenReveal src="/cases/conceito-metais/antes-depois/depois-inicio.jpg" alt="Conceito Metais - Página inicial depois do redesign" priority />
         </div>
-      </header>
+      </section>
 
       <section className={styles.gallerySection}>
         <div className="container">
