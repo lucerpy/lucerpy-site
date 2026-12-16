@@ -9,7 +9,7 @@
 
 import { useEffect, useRef } from "react";
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Color, AmbientLight, HemisphereLight, DirectionalLight, Mesh,
+  SpotLight, WebGLRenderer, Scene, PerspectiveCamera, Color, AmbientLight, HemisphereLight, DirectionalLight, Mesh,
   MeshStandardMaterial, ShadowMaterial, SphereGeometry, PlaneGeometry, ExtrudeGeometry, Group,
   Vector3, Plane, Raycaster, Vector2, VSMShadowMap, Box3, MeshPhysicalMaterial, MeshBasicMaterial, BoxGeometry,
   Shape, Path, ShapeGeometry, PMREMGenerator, Texture, SRGBColorSpace,
@@ -20,6 +20,27 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 
 const BG = 0xffffff; // igual ao fundo da página
 const LIME = 0xccec7b, GRAFITE = 0x0e1015;
+// contorno do SVG tem poucos pontos: reamostra (segmentos curtos) e suaviza, mantendo as quinas de verdade
+function smoothPts(pts, seg = 8, iters = 8) {
+  pts = pts.map((p) => p.clone());
+  if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-3) pts.pop();
+  const n = pts.length, corner = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[(i + n - 1) % n], b = pts[i], c = pts[(i + 1) % n];
+    const v1 = b.clone().sub(a), v2 = c.clone().sub(b), l = v1.length() * v2.length();
+    corner.push(l > 0 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 0.8);
+  }
+  let out = [], fl = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % n], k = Math.max(1, Math.ceil(a.distanceTo(b) / seg));
+    for (let j = 0; j < k; j++) { out.push(a.clone().lerp(b, j / k)); fl.push(j === 0 && corner[i]); }
+  }
+  for (let it = 0; it < iters; it++) {
+    const m = out.length, nx = out.map((p, i) => fl[i] ? p : out[(i + m - 1) % m].clone().multiplyScalar(0.25).addScaledVector(p, 0.5).addScaledVector(out[(i + 1) % m], 0.25));
+    out = nx;
+  }
+  return out;
+}
 const A_ = new Vector3(), B_ = new Vector3(), C_ = new Vector3();
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeIO = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -52,8 +73,8 @@ export default function LogoScene() {
     const small = Math.min(innerWidth, innerHeight) < 700 || matchMedia("(pointer: coarse)").matches;
 
     let renderer;
-    try { renderer = new WebGLRenderer({ antialias: !small, powerPreference: "high-performance" }); } catch { return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
+    try { renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" }); } catch { return; }
+    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio || 1, small ? 1 : 1.5), 2)); // desktop: nunca abaixo de 1,5 (serrilhado)
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = VSMShadowMap;
     const el = renderer.domElement;
@@ -63,7 +84,7 @@ export default function LogoScene() {
 
     const scene = new Scene();
     scene.background = new Color(BG);
-    const baseFov = portrait ? 34 : 26; // lente longa: a bola não estica nas bordas
+    const baseFov = portrait ? 28 : 16; // lente longa: a bola não estica nas bordas
     const camera = new PerspectiveCamera(baseFov, 1, 0.1, 300);
     { const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.16; pm.dispose(); } // reflexo de estúdio
     scene.add(new HemisphereLight(0xffffff, 0xdfe2e8, 0.22));
@@ -74,6 +95,8 @@ export default function LogoScene() {
     sun.shadow.radius = small ? 5 : 9; sun.shadow.blurSamples = small ? 8 : 16; sun.shadow.bias = -0.0004;
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 22, bottom: -22, near: 2, far: 60 });
     scene.add(sun, sun.target);
+    const glint = new SpotLight(0xffffff, 0, 0, 0.55, 1, 2); // reflexo largo e macio que varre as letras
+    glint.position.set(-10, 8, 30); glint.target.position.set(0, 3, 0); scene.add(glint, glint.target);
     const fill = new DirectionalLight(0xffffff, 0.12); fill.position.set(4, 6, 20); scene.add(fill);
 
     let alive = true, raf = 0, visible = true, ready = false;
@@ -83,7 +106,7 @@ export default function LogoScene() {
     let t0 = performance.now(), last = t0, scroll = 0, lastDraw = 0, lastKick = 0;
     const letters = []; // { mesh, bx, hw, a:{x,z}, w:{x,z} }
 
-    const ballMesh = new Mesh(new SphereGeometry(1, 56, 40), new MeshStandardMaterial({ color: 0xccec7b, roughness: 0.45, metalness: 0, emissive: 0xccec7b, emissiveIntensity: 0.3 }));
+    const ballMesh = new Mesh(new SphereGeometry(1, 56, 40), new MeshStandardMaterial({ color: 0xccec7b, roughness: 0.45, metalness: 0, emissive: 0xccec7b, emissiveIntensity: 0.55 }));
     ballMesh.castShadow = true; ballMesh.receiveShadow = true;
     scene.add(ballMesh);
 
@@ -93,7 +116,11 @@ export default function LogoScene() {
       const svg = await (await fetch(url)).text();
       if (!alive) return;
       const data = new SVGLoader().parse(svg);
-      const shapes = SVGLoader.createShapes(data.paths[0]);
+      const shapes = SVGLoader.createShapes(data.paths[0]).map((sh) => {
+        const o = new Shape(smoothPts(sh.getPoints(6)));
+        o.holes = sh.holes.map((h) => new Path(smoothPts(h.getPoints(6))));
+        return o;
+      });
       const dotShapes = SVGLoader.createShapes(data.paths[1]);
       const bb = new Box3(), db = new Box3();
       for (const sh of shapes) for (const p of sh.getPoints(4)) bb.expandByPoint(new Vector3(p.x, p.y, 0));
@@ -101,12 +128,12 @@ export default function LogoScene() {
       const WORLD_W = portrait ? 11 : 20, s = WORLD_W / (bb.max.x - bb.min.x);
       const dotCx = (db.min.x + db.max.x) / 2, dotR = (db.max.x - db.min.x) / 2;
       const x0 = (bb.min.x + bb.max.x) / 2, y0 = bb.min.y; // y do SVG cresce para baixo: min.y = topo
-      const depth = 1.5;
+      const depth = 0.75;
       const mat = small
         ? new MeshStandardMaterial({ color: GRAFITE, roughness: 0.5, metalness: 0.1, envMapIntensity: 0.04 })
         : new MeshPhysicalMaterial({ color: GRAFITE, roughness: 0.55, metalness: 0.1, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 1 }); // grafite acetinado
       const geos = shapes.map((sh) => {
-        const g = new ExtrudeGeometry(sh, { depth: depth / s, bevelEnabled: true, bevelThickness: 6, bevelSize: 4, bevelSegments: 8, curveSegments: 28 });
+        const g = new ExtrudeGeometry(sh, { depth: depth / s, bevelEnabled: true, bevelThickness: 4, bevelSize: 2.5, bevelSegments: 6, curveSegments: 10 });
         g.translate(-x0, -y0, 0); g.scale(s, -s, s); flipWinding(g);
         const g2 = toCreasedNormals(g, 0.75); g.dispose();
         { // as tampas (frente e trás) ficam planas: sem isso a normal do bisel borra a tampa
@@ -125,13 +152,21 @@ export default function LogoScene() {
       const minY = portrait ? mins[0] : mins[Math.floor(mins.length / 2)]; // linha de base: as letras pisam no chão (y=0); p e y descem por um recorte
       const LB = new Box3();
       const grp = new Group(); scene.add(grp);
+      // posição de cada letra na sua linha (celular: 3 linhas; PC: 1) para abrir o espaço entre letras
+      const cyv = geos.map((g) => (g.boundingBox.min.y + g.boundingBox.max.y) / 2);
+      const rowOf = geos.map(() => 0);
+      if (portrait) { const so = cyv.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); const gaps = so.slice(1).map((e, k) => [so[k][0] - e[0], k]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((e) => e[1]).sort((a, b) => a - b);
+        so.forEach(([, i], k) => { rowOf[i] = gaps.filter((g) => g < k).length; }); }
+      const rank = (i) => geos.filter((g, j) => rowOf[j] === rowOf[i] && g.boundingBox.min.x < geos[i].boundingBox.min.x).length;
+      const order = { indexOf: rank };
+      const GAP = portrait ? 0.14 : 0.2;
       geos.forEach((g, i) => {
         g.translate(0, -minY, 0);
-        const b = g.boundingBox, bx = (b.min.x + b.max.x) / 2;
-        g.translate(-bx, 0, 0); g.computeBoundingBox();
+        const b = g.boundingBox, off = order.indexOf(i) * GAP, bx = (b.min.x + b.max.x) / 2 + off;
+        g.translate(-(bx - off), 0, 0); g.computeBoundingBox();
         const m = new Mesh(g, mat); m.position.x = bx; m.castShadow = true; m.receiveShadow = true;
         grp.add(m);
-        letters.push({ mesh: m, bx, hw: (b.max.x - b.min.x) / 2, h: b.max.y - b.min.y, below: !portrait && b.min.y < -0.3, a: { x: 0, z: 0 }, w: { x: 0, z: 0 }, fall: null, cool: 0 });
+        letters.push({ mesh: m, bx, hw: (b.max.x - b.min.x) / 2, h: b.max.y - b.min.y, off, below: !portrait && b.min.y < -0.3, a: { x: 0, z: 0 }, w: { x: 0, z: 0 }, fall: null, cool: 0 });
         LB.expandByPoint(new Vector3(0, g.boundingBox.min.y, 0)); LB.expandByPoint(new Vector3(0, g.boundingBox.max.y, 0));
       });
       LB.min.x = Math.min(...letters.map((l) => l.bx - l.hw)); LB.max.x = Math.max(...letters.map((l) => l.bx + l.hw));
@@ -151,9 +186,9 @@ export default function LogoScene() {
       { const L = letters[hole.letter]; const sh = shapes[hole.letter]; let best = null, ba = 0;
         for (const h of sh.holes) { const ar = Math.abs(polyArea(h.getPoints(6))); if (ar > ba) { ba = ar; best = h; } }
         const pts = best.getPoints(6); let cx = 0, cy = 0; for (const p of pts) { cx += p.x; cy += p.y; } cx /= pts.length; cy /= pts.length;
-        hole.c.set((cx - x0) * s, (y0 - cy) * s - minY, depth / 2); }
+        hole.c.set((cx - x0) * s + L.off, (y0 - cy) * s - minY, depth / 2); }
       ball.r = dotR * s * 1.2;
-      Object.assign(world, { depth, s, LB, WORLD_W, hole, home: new Vector3((dotCx - x0) * s, ball.r, depth + ball.r + (portrait ? 1.0 : 0.2)) });
+      Object.assign(world, { depth, s, LB, WORLD_W, hole, home: new Vector3(Math.max((dotCx - x0) * s + (shapes.length - 1) * GAP, (() => { const lo = Math.min(...cyv), hi = Math.max(...cyv); return Math.max(...letters.filter((l, i) => cyv[i] < lo + (hi - lo) / 6).map((l) => l.bx + l.hw)); })() + ball.r * 1.2), ball.r, depth + ball.r + (portrait ? 1.0 : 0.2)) });
       ball.p.set(world.home.x - 1.5, 24, world.home.z + 1);
       // chão: tampa invisível que esconde o que passa de y=0, com um recorte onde p e y descem; plano de sombra igual
       { const big = new Shape(); big.moveTo(-300, -300); big.lineTo(300, -300); big.lineTo(300, 300); big.lineTo(-300, 300); big.closePath();
@@ -161,7 +196,7 @@ export default function LogoScene() {
           const h = new Path(); h.moveTo(x1, z1); h.lineTo(x1, z2); h.lineTo(x2, z2); h.lineTo(x2, z1); h.closePath(); big.holes.push(h); }
         const fg = new ShapeGeometry(big);
         const cap = new Mesh(fg, new MeshBasicMaterial({ colorWrite: false })); cap.rotation.x = -Math.PI / 2; cap.renderOrder = -2; scene.add(cap);
-        const sh = new Mesh(fg, new ShadowMaterial({ color: 0x16181f, opacity: 0.3 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; sh.receiveShadow = true; scene.add(sh); }
+        const sh = new Mesh(fg, new ShadowMaterial({ color: 0x16181f, opacity: 0.3 })); world.sh = sh; sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; sh.receiveShadow = true; scene.add(sh); }
       // primeira tela de cliente, de pé atrás das letras: aparece na saída do mergulho
       { const sw = portrait ? 2.2 : 8, sh2 = sw / 1.6, sz = portrait ? -8 : -10;
         const dark = new MeshStandardMaterial({ color: GRAFITE, roughness: 0.5 });
@@ -175,19 +210,33 @@ export default function LogoScene() {
     };
 
     const camStart = new Vector3(), lookStart = new Vector3(), camPos = new Vector3(), camLook = new Vector3();
+    let frameN = 0, vo = { x: 0, y: 0 }, voK = 1, lastRect = "";
+    const areaRect = () => {
+      const e = document.querySelector("[data-area-palavra]"); if (!e) return null;
+      const hr = host.getBoundingClientRect(), r = e.getBoundingClientRect();
+      return r.width < 10 || r.height < 10 ? null : { x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height };
+    };
     function fit() {
       if (!world.LB) return;
       const w = host.clientWidth || 1, h = host.clientHeight || 1;
       camera.fov = baseFov; camera.aspect = w / h;
       const xMax = Math.max(world.LB.max.x, world.home.x + ball.r * 1.05), xMin = world.LB.min.x, xc = (xMin + xMax) / 2;
-      const gut = portrait ? 0.03 * w : Math.max(24, Math.min(w * 0.05, 200)); // margem lateral = a do site, clamp(24px,5vw,200px)
       const vf = (camera.fov * Math.PI) / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-      const dist = ((xMax - xMin) * w / (w - 2 * gut)) / (2 * Math.tan(hf / 2));
-      const H = world.LB.max.y;
-      camStart.set(xc, H * 0.35, world.depth + dist); lookStart.set(xc, H * 0.5, 0); // câmera baixa: letras enormes
-      camera.clearViewOffset(); camera.position.copy(camStart); camera.lookAt(lookStart); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-      const pt = new Vector3(xc, world.LB.min.y, world.depth).project(camera), px = ((1 - pt.y) / 2) * h;
-      camera.setViewOffset(w, h, 0, px - (portrait ? 0.8 * h : h - 34), w, h); // pé do p/y a 34px do fim da janela; topo livre para o título
+      const Wb = xMax - xMin, y0b = world.LB.min.y, y1b = world.LB.max.y, Hb = y1b - y0b, yc = (y0b + y1b) / 2;
+      const R = areaRect(); lastRect = R ? `${R.x|0},${R.y|0},${R.w|0},${R.h|0}` : "";
+      let dist, tx, ty;
+      if (R) { // a palavra mora só no retângulo [data-area-palavra]
+        const pxw = Math.min(R.w / Wb, R.h / Hb); // pixels por unidade do mundo
+        dist = (h / pxw) / (2 * Math.tan(vf / 2));
+        tx = R.x + R.w / 2; ty = portrait ? R.y + R.h / 2 : R.y + R.h - (Hb * pxw) / 2;
+      } else {
+        const gut = portrait ? 0.03 * w : Math.max(24, Math.min(w * 0.05, 200));
+        dist = ((Wb * w) / (w - 2 * gut)) / (2 * Math.tan(hf / 2));
+        tx = w / 2; ty = h - 34 - (Hb * (w - 2 * gut)) / Wb / 2;
+      }
+      camStart.set(xc, yc, world.depth + dist); lookStart.set(xc, yc, 0); // de frente, lente longa
+      vo = { x: w / 2 - tx, y: h / 2 - ty }; voK = 1;
+      camera.setViewOffset(w, h, vo.x, vo.y, w, h);
       camera.updateProjectionMatrix();
     }
     const resize = () => { renderer.setSize(host.clientWidth || 1, host.clientHeight || 1, false); fit(); };
@@ -200,11 +249,13 @@ export default function LogoScene() {
       const d = dot(), hr = host.getBoundingClientRect();
       if (!d) { ballScale = 0; return; }
       const q = d.getBoundingClientRect(), e = easeIO((scroll - 0.6) / 0.4);
-      const cx = q.left + q.width / 2 - hr.left, cy = q.top + q.height * 0.62 - hr.top; // ponto fica na linha de base
+      const fs = parseFloat(getComputedStyle(d).fontSize) || q.height, rr0 = fs * 0.09;
+      const base = q.top + (q.height - 1.26 * fs) / 2 + fs; // linha de base da frase (Outfit: ascendente 1,0 em, descendente 0,26 em)
+      const cx = q.left + q.width / 2 - hr.left, cy = base - rr0 - hr.top; // bola encostada na linha de base, no lugar do ponto
       const sx = -0.15 * hr.width, sy = cy;
       const px = sx + (cx - sx) * e, py = sy + (cy - sy) * e;
       const dd = 7, wpp = (2 * dd * Math.tan((camera.fov * Math.PI) / 360)) / hr.height; // metros por pixel a essa distância
-      const rr = Math.max(0.05, q.height * 0.2) * wpp;
+      const rr = Math.max(0.05, rr0) * wpp;
       A.set((px / hr.width) * 2 - 1, -((py / hr.height) * 2 - 1), 0.5).unproject(camera);
       B.copy(A).sub(camera.position).normalize();
       const prev = ball.p.clone(); ball.p.copy(camera.position).addScaledVector(B, dd);
@@ -217,6 +268,8 @@ export default function LogoScene() {
       const t = (now - t0) / 1000;
       scroll += ((still ? 0 : readCena()) - scroll) * (1 - Math.exp(-dt * 8));
       const r = ball.r;
+      if (world.LB && (++frameN & 7) === 0) { const R = areaRect(), k = R ? `${R.x|0},${R.y|0},${R.w|0},${R.h|0}` : ""; if (k !== lastRect) fit(); }
+      { const k = 1 - clamp(scroll / 0.3); if (Math.abs(k - voK) > 0.002) { voK = k; camera.setViewOffset(host.clientWidth, host.clientHeight, vo.x * k, vo.y * k, host.clientWidth, host.clientHeight); camera.updateProjectionMatrix(); } }
 
       if (!still && scroll < 0.01) {
         ball.v.y -= 36 * dt;
@@ -281,6 +334,8 @@ export default function LogoScene() {
         for (const k of ["x", "z"]) { L.w[k] += -L.a[k] * 26 * dt - L.w[k] * 3.2 * dt; L.a[k] += L.w[k] * dt; L.a[k] = clamp(L.a[k], -0.16, 0.16); }
         L.mesh.rotation.x = L.a.x; L.mesh.rotation.z = L.a.z;
       }
+      { const k = (now - t0) / 1000; glint.intensity = still ? 0 : 520 * (scroll < 0.3 ? 1 : 0); glint.position.x = (world.LB ? (world.LB.min.x + world.LB.max.x) / 2 : 0) + Math.sin(k * 0.45) * 12; glint.target.position.x = glint.position.x * 0.4; }
+      ballMesh.castShadow = scroll < 0.3; if (world.sh) world.sh.visible = scroll < 0.5 || (world.scr && world.scr.mesh.visible);
       ballMesh.position.copy(ball.p); ballMesh.scale.setScalar(Math.max(0.0001, r * (scroll < 0.01 || still ? 1 : ballScale)));
       const sp = Math.hypot(ball.v.x, ball.v.z); // rola de verdade (a bola é lisa, o rolo aparece na sombra e no brilho)
       if (sp > 0.01) { ballMesh.rotation.z -= (ball.v.x * dt) / r; ballMesh.rotation.x += (ball.v.z * dt) / r; }
