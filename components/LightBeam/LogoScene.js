@@ -21,16 +21,26 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 const BG = 0xffffff; // igual ao fundo da página
 const LIME = 0xccec7b, GRAFITE = 0x0e1015;
 // contorno do SVG tem poucos pontos: reamostra (segmentos curtos) e suaviza, mantendo as quinas de verdade
-function smoothPts(pts, seg = 8, iters = 14) {
+function smoothPts(pts, seg = 8, iters = 2) {
   pts = pts.map((p) => p.clone());
   if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-3) pts.pop();
   for (let pass = 0; pass < 3; pass++) { // pontos colados e espinhos (volta de ~180 graus) do traçado viram ruído: sai tudo
     const keep = [];
     for (let i = 0; i < pts.length; i++) {
       const a = keep.length ? keep[keep.length - 1] : pts[(i + pts.length - 1) % pts.length], b = pts[i], c = pts[(i + 1) % pts.length];
-      if (a.distanceTo(b) < 6) continue;
+      if (a.distanceTo(b) < 2.5) continue;
       const v1 = b.clone().sub(a), v2 = c.clone().sub(b), l = v1.length() * v2.length();
-      if (l > 0 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 2.5) continue;
+      if (l > 0 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 2.4) continue;
+      keep.push(b);
+    }
+    if (keep.length < 3) break; pts = keep;
+  }
+  for (let pass = 0; pass < 3; pass++) { // trecho reto com um vértice fora do alinhamento (ruído do traçado): sai
+    const keep = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = keep.length ? keep[keep.length - 1] : pts[(i + pts.length - 1) % pts.length], b = pts[i], c = pts[(i + 1) % pts.length];
+      const ac = c.clone().sub(a), L = ac.length();
+      if (L > 0 && a.distanceTo(b) > 12 && b.distanceTo(c) > 12 && Math.abs(ac.x * (b.y - a.y) - ac.y * (b.x - a.x)) / L < 3.2) continue;
       keep.push(b);
     }
     if (keep.length < 3) break; pts = keep;
@@ -39,7 +49,7 @@ function smoothPts(pts, seg = 8, iters = 14) {
   for (let i = 0; i < n; i++) {
     const a = pts[(i + n - 1) % n], b = pts[i], c = pts[(i + 1) % n];
     const v1 = b.clone().sub(a), v2 = c.clone().sub(b), l = v1.length() * v2.length();
-    corner.push(l > 0 && v1.length() > 22 && v2.length() > 22 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 0.8);
+    corner.push(l > 0 && Math.acos(clamp(v1.dot(v2) / l, -1, 1)) > 0.55);
   }
   let out = [], fl = [];
   for (let i = 0; i < n; i++) {
@@ -225,7 +235,7 @@ export default function LogoScene() {
         for (const L of letters) if (L.below) { const x1 = L.bx - L.hw - 0.2, x2 = L.bx + L.hw + 0.2, z1 = -(depth + 0.5), z2 = 0.5; // y da forma vira -z
           const h = new Path(); h.moveTo(x1, z1); h.lineTo(x1, z2); h.lineTo(x2, z2); h.lineTo(x2, z1); h.closePath(); big.holes.push(h); }
         const fg = new ShapeGeometry(big);
-        const cap = new Mesh(fg, new MeshBasicMaterial({ colorWrite: false })); cap.rotation.x = -Math.PI / 2; cap.renderOrder = -2; scene.add(cap);
+        const cap = new Mesh(fg, new MeshBasicMaterial({ colorWrite: false })); world.cap = cap; cap.rotation.x = -Math.PI / 2; cap.renderOrder = -2; scene.add(cap);
         const sh = new Mesh(fg, new ShadowMaterial({ color: 0x16181f, opacity: 0.3 })); world.sh = sh; sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; sh.receiveShadow = true; scene.add(sh); }
       // primeira tela de cliente, de pé atrás das letras: aparece na saída do mergulho
       { const sw = portrait ? 2.2 : 8, sh2 = sw / 1.6, sz = portrait ? -8 : -10;
@@ -376,7 +386,8 @@ export default function LogoScene() {
         L.mesh.rotation.x = L.a.x; L.mesh.rotation.z = L.a.z;
       }
       { const k = (now - t0) / 1000; glint.intensity = still ? 0 : 520 * (scroll < 0.3 ? 1 : 0); glint.position.x = (world.LB ? (world.LB.min.x + world.LB.max.x) / 2 : 0) + Math.sin(k * 0.45) * 12; glint.target.position.x = glint.position.x * 0.4; }
-      ballMesh.castShadow = scroll < 0.3; if (world.sh) world.sh.visible = scroll < 0.5 || (world.scr && world.scr.mesh.visible);
+      ballMesh.castShadow = scroll < 0.3; if (world.cap) world.cap.visible = scroll < 0.5; // a tampa do chão corta o que passa de y=0: na cena 2 ela cortaria a bola ao meio
+      if (world.sh) world.sh.visible = scroll < 0.5 || (world.scr && world.scr.mesh.visible);
       ballMesh.position.copy(ball.p); ballMesh.scale.setScalar(Math.max(0.0001, r * (scroll < 0.01 || still ? 1 : ballScale)));
       const sp = Math.hypot(ball.v.x, ball.v.z); // rola de verdade (a bola é lisa, o rolo aparece na sombra e no brilho)
       if (sp > 0.01) { ballMesh.rotation.z -= (ball.v.x * dt) / r; ballMesh.rotation.x += (ball.v.z * dt) / r; }
