@@ -115,7 +115,7 @@
 }
 
 a.row:hover .rowTitle {
-  color: var(--color-primary);
+  color: var(--color-text-muted);
 }
 
 .thumb {

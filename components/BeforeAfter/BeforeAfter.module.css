@@ -3,9 +3,9 @@
   width: 100%;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
   background: var(--color-bg);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 40px rgba(22, 24, 31, 0.12);
   cursor: ew-resize;
   touch-action: pan-y;
   user-select: none;
@@ -39,14 +39,14 @@
 
 .labelBefore {
   left: 12px;
-  background: rgba(12, 13, 17, 0.75);
-  color: #ffffff;
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 
 .labelAfter {
   right: 12px;
   background: var(--color-primary);
-  color: #0c0d11;
+  color: var(--color-on-primary);
 }
 
 .divider {
@@ -57,8 +57,8 @@
   z-index: 3;
   width: 2px;
   transform: translateX(-1px);
-  background: var(--color-primary);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  background: var(--color-ink);
+  box-shadow: 0 0 12px rgba(22, 24, 31, 0.3);
   pointer-events: none;
 }
 
@@ -74,8 +74,8 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: var(--color-primary);
-  color: #0c0d11;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  color: var(--color-on-primary);
+  box-shadow: 0 4px 16px rgba(22, 24, 31, 0.3);
 }
 
 /* Visually hidden but focusable - keyboard users move the divider with the
@@ -93,7 +93,7 @@
 }
 
 .range:focus-visible ~ .divider .handle {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 

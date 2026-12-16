@@ -52,7 +52,7 @@
 }
 
 .bandLink:hover {
-  color: var(--color-primary);
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 992px) {

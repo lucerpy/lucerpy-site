@@ -91,7 +91,6 @@ export default function ConceitoMetais() {
         width={1425}
         height={8130}
         title="Conceito Metais"
-        words={['Do WordPress à Shopify']}
       />
 
       <section className={styles.intro}>

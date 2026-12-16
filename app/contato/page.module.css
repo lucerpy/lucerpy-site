@@ -64,14 +64,14 @@
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--color-primary);
+  border-color: var(--color-ink);
   box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .formSuccess {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .formError {
@@ -116,8 +116,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .infoLabel {
@@ -135,7 +135,7 @@
 }
 
 .infoLink:hover {
-  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 .infoItem p {

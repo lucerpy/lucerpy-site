@@ -15,12 +15,11 @@
 .processStep::before {
   content: '';
   position: absolute;
-  top: -1px;
+  top: -2px;
   left: 0;
   width: 0;
-  height: 1px;
+  height: 3px;
   background: var(--color-primary);
-  box-shadow: 0 0 8px var(--color-primary);
   transition: width 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
