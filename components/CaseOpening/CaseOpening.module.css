@@ -118,12 +118,6 @@
   }
 }
 
-.shot {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @keyframes auto-scroll {
   0%, 12% { transform: translateY(0); }
   100% { transform: translateY(min(0px, calc(-100% + 100svh))); }

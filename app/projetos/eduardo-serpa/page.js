@@ -39,6 +39,8 @@ export default function EduardoSerpa() {
       ]}
       dir="/cases/eduardo-serpa"
       size={[1440,900]}
+      edge={1}
+      cuts={{"stack.jpeg":[30,0],"projetos.jpeg":[0,17],"contato.jpeg":[30,0]}}
       screens={[
         ["hero.jpeg","página inicial"],
         ["stack.jpeg","stack técnica"],

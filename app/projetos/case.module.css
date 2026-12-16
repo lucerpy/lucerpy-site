@@ -257,3 +257,44 @@
   line-height: 1.4;
   max-width: 40ch;
 }
+
+/* Miolo em escala: frase grande de margem a margem, números do tamanho de antes */
+.intro .heroDescription {
+  max-width: none;
+  font-size: clamp(1.5rem, 3.2vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.intro .metricsRow {
+  max-width: none;
+  justify-content: space-between;
+}
+
+.galleryHeader {
+  max-width: none;
+}
+
+.galleryHeader h2,
+.itemInfo h3 {
+  font-size: clamp(2.25rem, 5.5vw, 6rem);
+  line-height: 1;
+}
+
+.itemInfo {
+  max-width: none;
+}
+
+.galleryHeader p,
+.itemInfo p {
+  max-width: 60ch;
+}
+
+.presentationGallery {
+  gap: 120px;
+}
+
+.galleryHeader p {
+  font-size: 1.25rem;
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
+import Shot from './Shot';
 import Link from 'next/link';
 import styles from './CaseOpening.module.css';
 
@@ -11,6 +11,7 @@ import styles from './CaseOpening.module.css';
 // Celular: nome em linhas (uma palavra por linha) e a captura de celular da loja.
 // Nunca texto nosso sobre texto do cliente.
 // uma captura {src,alt,width,height,crop?} ou várias empilhadas {stack:[{src,width,height}], alt, width}
+// cada captura aceita cut (ver Shot.js)
 // sem `mobile`, o celular mostra as mesmas telas paradas, empilhadas, sem rolagem presa
 // crop = pixels da borda direita a cortar (tira branca da barra de rolagem)
 function Shots({ shot, className }) {
@@ -18,7 +19,7 @@ function Shots({ shot, className }) {
   return (
     <div className={className} style={shot.crop ? { width: `${(100 * shot.width) / (shot.width - shot.crop)}%` } : undefined}>
       {list.map((s, i) => (
-        <Image key={s.src} src={s.src} alt={i === 0 ? shot.alt : ''} width={s.width} height={s.height} sizes="100vw" quality={75} fetchPriority={i === 0 ? 'high' : 'auto'} className={styles.shot} />
+        <Shot key={s.src} src={s.src} alt={i === 0 ? shot.alt : ''} width={s.width} height={s.height} cut={s.cut} sizes="100vw" quality={75} fetchPriority={i === 0 ? 'high' : 'auto'} />
       ))}
     </div>
   );

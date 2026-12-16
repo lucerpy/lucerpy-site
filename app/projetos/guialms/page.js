@@ -32,6 +32,8 @@ export default function GuiaLMS() {
       ]}
       dir="/cases/guialms"
       size={[1200,750]}
+      edge={0}
+      cuts={{"guialms-home.jpg":[0,23],"guialms-article.jpg":[0,8],"guialms-content.jpg":[25,11]}}
       screens={[
         ["guialms-home.jpg","página inicial"],
         ["guialms-categories.jpg","categorias e newsletter"],

@@ -38,6 +38,8 @@ export default function Torqx() {
       ]}
       dir="/cases/torqx"
       size={[1200,750]}
+      edge={0}
+      cuts={{"torqx-top.jpg":[0,23],"torqx-mid.jpg":[3,9],"torqx-check.jpg":[4,3],"torqx-form.jpg":[5,0],"torqx-bottom.jpg":[0,8]}}
       screens={[
         ["torqx-top.jpg","página inicial"],
         ["torqx-mid.jpg","logos de clientes e conteúdo técnico"],
