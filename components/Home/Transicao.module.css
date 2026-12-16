@@ -1,0 +1,27 @@
+/* A altura vem do conteúdo. Título de margem a margem; embaixo, texto na margem esquerda e botão na direita. */
+.lima { padding-block: 80px; background: var(--color-primary); color: var(--color-ink); }
+.titulo {
+  margin-left: -0.03em; /* compensa o recuo da letra gigante: o V começa na linha do texto */
+  font-size: calc((100vw - 2 * var(--gutter)) / 8.1);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 2px solid var(--color-ink);
+}
+.linha p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; }
+
+@media (max-width: 767px) {
+  .lima { padding-block: 64px; }
+  .titulo { font-size: calc((100vw - 2 * var(--gutter)) / 4.9); white-space: normal; }
+  .linha { flex-direction: column; align-items: flex-start; }
+}

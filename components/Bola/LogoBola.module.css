@@ -1,0 +1,40 @@
+.logo { position: relative; width: 100%; color: var(--color-ink); }
+.logo svg { display: block; width: 100%; height: 100%; }
+.queda { position: absolute; top: 0; }
+.bola {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* quem anda é a caixa (translateY em % da altura da logo); a bola só amassa ao bater */
+  .queda { animation: quica 1.5s 0.25s both; }
+  .bola { animation: amassa 1.5s 0.25s both; }
+  /* primeira visita: o preloader cobre a tela por 2,8 s */
+  :global(html[data-preloader='show']) .queda,
+  :global(html[data-preloader='show']) .bola { animation-delay: 2.7s; }
+}
+
+@keyframes quica {
+  0% { transform: translate(-260%, -130%); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  6% { opacity: 1; }
+  34% { transform: translate(-150%, 0); animation-timing-function: cubic-bezier(0, 0.4, 0.5, 1); }
+  52% { transform: translate(-85%, -48%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  68% { transform: translate(-38%, 0); animation-timing-function: cubic-bezier(0, 0.4, 0.5, 1); }
+  78% { transform: translate(-20%, -17%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  88% { transform: translate(-6%, 0); animation-timing-function: cubic-bezier(0, 0.4, 0.5, 1); }
+  94% { transform: translate(-2%, -4%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes amassa {
+  0%, 30%, 40%, 64%, 74%, 84%, 100% { transform: scale(1, 1); }
+  34% { transform: scale(1.22, 0.78); }
+  68% { transform: scale(1.13, 0.87); }
+  88% { transform: scale(1.06, 0.94); }
+}

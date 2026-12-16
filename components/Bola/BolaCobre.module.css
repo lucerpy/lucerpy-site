@@ -1,0 +1,20 @@
+.cobre { position: relative; background: var(--color-primary); color: var(--color-ink); }
+.tinta { display: none; }
+.conteudo { position: relative; }
+
+/* com movimento: o fundo da seção é a própria bola (fixa na janela, por cima do que veio antes) */
+.cobre[data-anima] { background: transparent; }
+.cobre[data-anima] .tinta {
+  display: block;
+  visibility: hidden;
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* acima da página, abaixo do cabeçalho (100) e do WhatsApp (90) */
+  background: var(--color-primary);
+  pointer-events: none;
+}
+.cobre[data-anima] .conteudo {
+  z-index: 61;
+  opacity: clamp(0, calc((var(--p, 0) - 0.6) * 3), 1);
+}
+.cobre[data-anima] .conteudo:focus-within { opacity: 1; }
