@@ -17,6 +17,7 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
+import { fitLoopTol } from "./fitCurve";
 
 const BG = 0xffffff; // igual ao fundo da página
 const LIME = 0xccec7b, GRAFITE = 0x0e1015;
@@ -138,8 +139,11 @@ export default function LogoScene() {
       if (!alive) return;
       const data = new SVGLoader().parse(svg);
       const shapes = SVGLoader.createShapes(data.paths[0]).map((sh) => {
-        const o = new Shape(smoothPts(sh.getPoints(6)));
-        o.holes = sh.holes.map((h) => new Path(smoothPts(h.getPoints(6))));
+        // vetor oficial é facetado: curvas de Bézier ajustadas aos pontos, só as quinas reais ficam; desvio máx. 0,5% da altura da letra
+        const raw = sh.getPoints(6), ys = raw.map((p) => p.y), tol = 0.005 * (Math.max(...ys) - Math.min(...ys));
+        const toV = (r) => r.points.map((p) => new Vector2(p.x, p.y));
+        const o = new Shape(toV(fitLoopTol(raw, tol)));
+        o.holes = sh.holes.map((h) => new Path(toV(fitLoopTol(h.getPoints(6), tol))));
         return o;
       });
       const dotShapes = SVGLoader.createShapes(data.paths[1]);
