@@ -17,7 +17,6 @@ export default function ScreenReveal({ src, alt, priority = false }) {
           priority={priority}
           className={styles.image}
         />
-        <span className={styles.beam} aria-hidden="true" />
       </div>
     </Lit>
   );

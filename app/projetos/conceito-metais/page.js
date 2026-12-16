@@ -34,43 +34,43 @@ const COMPARISONS = [
     slug: 'inicio',
     label: 'Página inicial',
     title: 'Uma primeira dobra que diz o que a loja vende',
-    text: 'Antes, a home abria com uma faixa de ícones e cards repetidos de "Soluções para...". Agora, o banner fala com cada segmento (banheiros acessíveis, clínicas, hospitais), a faixa de benefícios deixa claro que é representante de fábrica com entrega para todo o Brasil, e os produtos em destaque já aparecem na primeira rolagem.',
+    text: 'O banner fala com cada segmento e os produtos já aparecem na primeira rolagem.',
   },
   {
     slug: 'categoria',
     label: 'Categoria',
     title: 'Categoria que ajuda a decidir, não só a listar',
-    text: 'Filtros por tipo de produto e faixa de preço, contagem de itens e ordenação. O texto introdutório, importante para o SEO, foi mantido, mas recolhido em um "Ler mais" para não empurrar os produtos para baixo. Logo no topo ficam os selos que tiram dúvida: venda para pessoa física e jurídica, envio rápido e garantia de fábrica.',
+    text: 'Filtros por tipo e faixa de preço, e o texto de SEO recolhido em “Ler mais”.',
   },
   {
     slug: 'produto',
     label: 'Página de produto',
     title: 'Produto técnico com um caminho claro até a cotação',
-    text: 'A descrição corrida deu lugar a uma página organizada: título com o código do produto, selo da linha NBR 9050 com link para a norma, botão de "Solicitar cotação" em destaque e as garantias que pesam na decisão (garantia de fábrica, retirada agendada, venda para PF e PJ). As especificações técnicas ficam em um bloco próprio, logo abaixo.',
+    text: 'Código do produto, selo NBR 9050 e “Solicitar cotação” em destaque.',
   },
   {
     slug: 'obras',
     label: 'Obras entregues',
     title: 'Obras entregues viraram prova social filtrável',
-    text: 'Quem especifica acessibilidade para uma obra quer ver quem já confiou na empresa. A página de obras ganhou um hero com fotos reais e filtros por segmento (esportivo, educação, saúde, varejo, industrial e serviço público), para o visitante achar rápido uma referência parecida com o próprio projeto.',
+    text: 'Obras entregues com filtro por segmento, para achar uma referência parecida.',
   },
   {
     slug: 'blog-post',
     label: 'Artigo do blog',
     title: 'Conteúdo técnico com cara de editorial',
-    text: 'Os artigos que já traziam tráfego orgânico foram migrados com o mesmo conteúdo, agora com imagem de capa, autor, data, tempo de leitura e uma lateral de posts recentes que mantém o leitor navegando pela loja em vez de sair depois de ler.',
+    text: 'Os mesmos artigos, agora com capa, autor, data e posts recentes ao lado.',
   },
   {
     slug: 'quem-somos',
     label: 'Quem somos',
     title: 'Página institucional que reforça a confiança',
-    text: 'Numa categoria em que o cliente está, no fundo, confiando a segurança de alguém a um produto, a página institucional ficou objetiva: o que a empresa faz, para quem vende, selos de entrega e garantia, e dois caminhos claros: falar com a equipe ou conhecer as obras.',
+    text: 'Objetiva: o que a empresa faz, para quem vende e dois caminhos claros.',
   },
   {
     slug: 'carrinho',
     label: 'Carrinho',
     title: 'Até o carrinho vazio ajuda a vender',
-    text: 'Em vez de uma tela sem saída, o carrinho vazio sugere categorias, explica como criar a conta em um minuto e mostra produtos relacionados logo abaixo. É um detalhe pequeno, mas evita que o visitante vá embora no último passo.',
+    text: 'Até o carrinho vazio sugere categorias e produtos relacionados.',
   },
 ];
 
@@ -86,16 +86,14 @@ export default function ConceitoMetais() {
   return (
     <article className={styles.caseArticle}>
       <CaseOpening
-        src="/cases/conceito-metais/home-full.jpeg"
-        alt="Conceito Metais: página inicial da loja nova"
-        width={1425}
-        height={8130}
         title="Conceito Metais"
+        desktop={{ src: '/cases/conceito-metais/home-desktop.jpeg', alt: 'Conceito Metais: página inicial da loja nova', width: 1440, height: 5300 }}
+        mobile={{ src: '/cases/conceito-metais/home-mobile.jpeg', alt: 'Conceito Metais: página inicial da loja nova no celular', width: 780, height: 4600 }}
       />
 
       <section className={styles.intro}>
         <div className="container">
-          <p className={styles.meta}>E-commerce · Shopify · Rebranding</p>
+          <p className={styles.meta}>E-commerce, Shopify, rebranding</p>
           <p className={styles.heroDescription}>
             A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar. Migramos tudo para a Shopify com uma nova identidade visual, redesenhamos cada página e mapeamos cada URL antiga para o novo endereço, para a loja não perder o que já tinha conquistado no Google.
           </p>
@@ -119,9 +117,8 @@ export default function ConceitoMetais() {
       <section className={styles.gallerySection}>
         <div className="container">
           <div className={styles.galleryHeader}>
-            <h2>Antes e depois, página por página</h2>
-            <p>Barra de apoio é item de segurança, muitas vezes comprado num momento delicado: para um familiar, um paciente, uma obra que precisa estar em conformidade. A nova loja transmite confiança técnica sem perder a clareza para quem só quer comprar.</p>
-            <p className={styles.dragHint}>↔ Arraste a barra sobre cada imagem para comparar</p>
+            <h2>Antes e depois</h2>
+            <p className={styles.dragHint}>Arraste a bola lima para comparar</p>
           </div>
 
           <div className={styles.presentationGallery}>

@@ -16,7 +16,7 @@ export default function BeforeAfter({
   alt,
   width = 1440,
   height = 900,
-  sizes = '(max-width: 768px) 100vw, 800px',
+  sizes = '100vw',
   priority = false,
   initial = 50,
 }) {
@@ -93,7 +93,7 @@ export default function BeforeAfter({
 
       <div className={styles.divider} aria-hidden="true">
         <span className={styles.handle}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
           </svg>
         </span>
