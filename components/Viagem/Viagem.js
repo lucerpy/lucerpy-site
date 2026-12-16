@@ -11,7 +11,8 @@ import styles from './Viagem.module.css';
 //   data-cena   inteiro mais próximo
 // A rolagem é a do navegador; só lemos a posição. Texto é HTML real.
 // Cena 3D (Faísca): só carrega depois do primeiro quadro; o HTML e o pôster aparecem antes
-const LogoScene = dynamic(() => import('@/components/LightBeam/LogoScene'), { ssr: false });
+const Falhou = () => <span ref={(e) => { e?.dispatchEvent(new CustomEvent('lucerpy:3d-falhou', { bubbles: true })); }} />;
+const LogoScene = dynamic(() => import('@/components/LightBeam/LogoScene').catch(() => Falhou), { ssr: false });
 
 function temWebGL() {
   try {
@@ -40,6 +41,21 @@ function cenaDe(cenas, pos) {
   return cenas.length - 1;
 }
 const CHAVE = 'lucerpy-sem-animacao';
+const FALHOU = 'lucerpy-3d-falhou'; // 3D quebrou ou engasgou nesta aba: fica nas faixas
+const LIGADO = 'lucerpy-3d-ligado'; // marcado com o 3D no ar; se sobrar, a aba caiu com ele
+
+const guardar = (k, v) => { try { if (v) sessionStorage.setItem(k, '1'); else sessionStorage.removeItem(k); } catch {} };
+const lido = (k) => { try { return sessionStorage.getItem(k) === '1'; } catch { return false; } };
+
+// Faixas (sem 3D): escolha da pessoa, movimento reduzido, conexão lenta, aparelho fraco, sem WebGL ou falha anterior
+function escolherModo() {
+  let pref = false;
+  try { pref = localStorage.getItem(CHAVE) === '1'; } catch {}
+  const fraco = navigator.deviceMemory < 4 || navigator.hardwareConcurrency < 4;
+  return pref || matchMedia('(prefers-reduced-motion: reduce)').matches || isSlowConnection() || fraco || lido(FALHOU) || !temWebGL()
+    ? 'faixas'
+    : 'viagem';
+}
 
 export default function Viagem({ children, cenas }) {
   const CENAS = cenas;
@@ -48,9 +64,9 @@ export default function Viagem({ children, cenas }) {
   const [ativa, setAtiva] = useState(0);
   const [tresD, setTresD] = useState(false);
 
-  // 3D só no modo viagem, com WebGL, depois que o título pintou
+  // 3D só no modo viagem, depois que o título pintou
   useEffect(() => {
-    if (modo !== 'viagem' || !temWebGL()) return;
+    if (modo !== 'viagem') return;
     const ligar = () => setTresD(true);
     const id = window.requestIdleCallback ? requestIdleCallback(ligar, { timeout: 800 }) : setTimeout(ligar, 300);
     return () => {
@@ -59,18 +75,66 @@ export default function Viagem({ children, cenas }) {
     };
   }, [modo]);
 
-  // Escolhe o modo: movimento reduzido, conexão lenta ou escolha da pessoa => faixas
+  // Escolhe o modo
   useEffect(() => {
+    if (lido(LIGADO)) { console.warn('3D desligado: a aba caiu com ele ligado'); guardar(FALHOU, true); guardar(LIGADO, false); }
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    const decidir = () => {
-      let pref = false;
-      try { pref = localStorage.getItem(CHAVE) === '1'; } catch {}
-      setModo(mq.matches || pref || isSlowConnection() ? 'faixas' : 'viagem');
-    };
+    const decidir = () => setModo(escolherModo());
     decidir();
     mq.addEventListener('change', decidir);
     return () => mq.removeEventListener('change', decidir);
   }, []);
+
+  // Queda para as faixas no meio do passeio: contexto WebGL perdido, erro avisado pela cena 3D
+  // (evento lucerpy:3d-falhou) ou menos de 15 quadros por segundo por 6 s seguidos
+  useEffect(() => {
+    if (!tresD) return;
+    const el = raiz.current;
+    let quadro = 0, inicio = 0, antes = 0, quadros = 0, ruins = 0;
+    const cair = (motivo) => {
+      console.warn('3D desligado:', motivo?.type || motivo);
+      guardar(FALHOU, true);
+      const i = Number(el.dataset.cena);
+      setModo('faixas');
+      // volta para a mesma cena, já em faixas
+      if (i) requestAnimationFrame(() => el.querySelectorAll('[data-cena-bloco]')[i]?.scrollIntoView({ behavior: 'instant' }));
+    };
+    const medir = (agora) => {
+      if (!inicio || agora - antes > 1000) { inicio = agora; quadros = 0; } // aba voltou do fundo: recomeça
+      antes = agora;
+      quadros++;
+      if (agora - inicio >= 2000) {
+        const fps = (quadros * 1000) / (agora - inicio);
+        ruins = fps < 15 ? ruins + 1 : 0;
+        inicio = agora;
+        quadros = 0;
+        if (ruins >= 3) { cair(`lento (${fps.toFixed(0)} qps)`); return; }
+      }
+      quadro = requestAnimationFrame(medir);
+    };
+    const espera = setTimeout(() => { quadro = requestAnimationFrame(medir); }, 3000); // deixa carregar
+    // ao sair, há navegador que ainda dispara visibilitychange "visible": depois do pagehide não marca mais
+    let saiu = false;
+    const marcar = () => guardar(LIGADO, !saiu && document.visibilityState === 'visible');
+    const sair = () => { saiu = true; guardar(LIGADO, false); };
+    marcar();
+    document.addEventListener('visibilitychange', marcar);
+    window.addEventListener('pagehide', sair);
+    const voltar = () => { saiu = false; marcar(); }; // volta pelo botão "voltar" (bfcache)
+    window.addEventListener('pageshow', voltar);
+    el.addEventListener('webglcontextlost', cair, true); // não borbulha: captura
+    el.addEventListener('lucerpy:3d-falhou', cair);
+    return () => {
+      clearTimeout(espera);
+      cancelAnimationFrame(quadro);
+      document.removeEventListener('visibilitychange', marcar);
+      window.removeEventListener('pagehide', sair);
+      window.removeEventListener('pageshow', voltar);
+      el.removeEventListener('webglcontextlost', cair, true);
+      el.removeEventListener('lucerpy:3d-falhou', cair);
+      sair();
+    };
+  }, [tresD]);
 
   // Progresso da rolagem => --cena
   useEffect(() => {
@@ -160,9 +224,8 @@ export default function Viagem({ children, cenas }) {
   // "Ver sem animação" mora no Menu (Navbar): ele guarda a escolha e avisa por evento
   useEffect(() => {
     const aoMudar = () => {
-      let pref = false;
-      try { pref = localStorage.getItem(CHAVE) === '1'; } catch {}
-      setModo(pref || matchMedia('(prefers-reduced-motion: reduce)').matches || isSlowConnection() ? 'faixas' : 'viagem');
+      guardar(FALHOU, false); // a pessoa pediu: tenta de novo
+      setModo(escolherModo());
     };
     window.addEventListener('lucerpy:animacao', aoMudar);
     return () => window.removeEventListener('lucerpy:animacao', aoMudar);

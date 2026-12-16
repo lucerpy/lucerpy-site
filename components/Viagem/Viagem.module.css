@@ -464,7 +464,7 @@
 :global(body:has(#stcm-banner)) .item { padding-bottom: 104px; }
 
 @media (max-width: 767px) {
-  .item { padding: 96px var(--gutter) 88px; gap: 16px; }
+  .item { padding: 96px var(--gutter) 96px; gap: 16px; }
   .legenda { padding-right: 0; }
   .finalTitulo { font-size: calc((100vw - 2 * var(--gutter)) / 5.1); }
   .itemLinha { font-size: 1rem; }
