@@ -103,6 +103,10 @@
   }
 
   body {
+    /* página curta: o rodapé encosta no fim da janela */
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -360,6 +364,8 @@
 .skip-link:focus {
   transform: none;
 }
+
+#conteudo { flex: 1 0 auto; }
 
 main:focus {
   outline: none;
