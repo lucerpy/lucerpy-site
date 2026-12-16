@@ -54,7 +54,7 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
       const max = (window.innerHeight * 0.66 - h1.offsetTop) / 0.92;
       if (parseFloat(h1.style.fontSize) > max) h1.style.fontSize = `${max}px`;
       const room = window.innerHeight - h1.offsetTop - h1.offsetHeight - 24;
-      el.style.setProperty('--room', `min(${window.innerWidth >= 768 ? 54 : 58}svh, ${room}px)`);
+      el.style.setProperty('--room', `${room}px`);
       el.style.setProperty('--start', ((window.innerWidth - 2 * gutter) / window.innerWidth).toFixed(4));
     };
 

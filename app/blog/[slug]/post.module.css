@@ -3,18 +3,17 @@
 }
 
 .header {
-  padding-block: 140px 48px;
+  padding-block: var(--section-y) 48px;
 }
 
 @media (max-width: 767px) {
   .header {
-    padding-top: 100px;
+    padding-top: var(--section-y);
   }
 }
 
 .notFound {
-  padding-top: 120px;
-  min-height: 60vh;
+  padding-block: var(--section-y);
 }
 
 .coverWrap {

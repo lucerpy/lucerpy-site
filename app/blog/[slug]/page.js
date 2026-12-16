@@ -64,7 +64,7 @@ export default async function Post({ params }) {
     return (
       <div className={`container ${styles.notFound}`}>
         <h1>Post não encontrado</h1>
-        <Link href="/blog" className="text-primary">← Voltar para o blog</Link>
+        <Link href="/blog" className={styles.backLink}>← Voltar para o blog</Link>
       </div>
     );
   }

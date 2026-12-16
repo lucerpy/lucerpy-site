@@ -1,11 +1,10 @@
 .page {
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
   gap: 32px;
-  padding-block: 120px 80px;
+  padding-block: var(--section-y);
 }
 
 .code {

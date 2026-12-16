@@ -1,15 +1,9 @@
 .container {
-  padding-block: 104px 80px;
+  padding-block: var(--section-y);
 }
 
 .container > * {
   max-width: 800px;
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding-top: 160px;
-  }
 }
 
 .title {
