@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Button from '@/components/Button/Button';
-import { submitHubspotForm, HUBSPOT_FORMS } from '@/lib/hubspot';
+import { submitHubspotForm, HUBSPOT_FORMS, emailValido, semConexao } from '@/lib/hubspot';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './page.module.css';
 
@@ -11,15 +11,20 @@ const FORM_ERROR_WHATSAPP_MESSAGE = 'Olá! Tentei preencher o formulário do sit
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [honeypot, setHoneypot] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error | offline
+  const [erros, setErros] = useState({});
+  const enviando = useRef(false); // o estado só muda no próximo desenho: a trava contra envio duplo é a ref
 
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    setErros((prev) => ({ ...prev, [name]: undefined }));
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (enviando.current) return;
+    const formulario = event.currentTarget;
 
     // Bots tend to auto-fill every field, including ones a real visitor
     // never sees - if this one has a value, silently drop the submission.
@@ -28,6 +33,20 @@ export default function ContactForm() {
       return;
     }
 
+    const faltas = {};
+    if (!form.name.trim()) faltas.name = 'Escreva o seu nome.';
+    if (!form.email.trim()) faltas.email = 'Escreva o seu e-mail.';
+    else if (!emailValido(form.email)) faltas.email = 'E-mail incompleto. Exemplo: nome@empresa.com.br';
+    if (!form.message.trim()) faltas.message = 'Escreva a sua mensagem.';
+    setErros(faltas);
+    const primeiro = Object.keys(faltas)[0];
+    if (primeiro) {
+      setStatus('idle');
+      formulario.elements[primeiro].focus();
+      return;
+    }
+
+    enviando.current = true;
     setStatus('sending');
     try {
       await submitHubspotForm(HUBSPOT_FORMS.contact, {
@@ -37,15 +56,29 @@ export default function ContactForm() {
       });
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
-    } catch {
-      setStatus('error');
+    } catch (erro) {
+      setStatus(semConexao(erro) ? 'offline' : 'error');
+    } finally {
+      enviando.current = false;
     }
   }
+
+  const campo = (nome) => ({
+    name: nome,
+    id: nome,
+    value: form[nome],
+    onChange: handleChange,
+    readOnly: status === 'sending',
+    required: true,
+    'aria-invalid': erros[nome] ? true : undefined,
+    'aria-describedby': erros[nome] ? `erro-${nome}` : undefined,
+  });
+  const erro = (nome) => erros[nome] && <p id={`erro-${nome}`} className={styles.fieldError}>{erros[nome]}</p>;
 
   if (status === 'sent') {
     return (
       <div className={styles.form}>
-        <p className={styles.formSuccess}>
+        <p className={styles.formSuccess} role="status" tabIndex={-1} ref={(el) => el?.focus()}>
           Mensagem enviada! Entraremos em contato em breve.
         </p>
       </div>
@@ -53,45 +86,36 @@ export default function ContactForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.pair}>
         <div className={styles.field}>
           <label htmlFor="name">Nome</label>
           <input
-            id="name"
-            name="name"
+            {...campo('name')}
             type="text"
             autoComplete="name"
             placeholder="seu nome"
-            value={form.name}
-            onChange={handleChange}
-            required
           />
+          {erro('name')}
         </div>
         <div className={styles.field}>
           <label htmlFor="email">E-mail</label>
           <input
-            id="email"
-            name="email"
+            {...campo('email')}
             type="email"
             autoComplete="email"
             placeholder="seu@email.com"
-            value={form.email}
-            onChange={handleChange}
-            required
           />
+          {erro('email')}
         </div>
       </div>
       <div className={styles.field}>
         <label htmlFor="message">Mensagem</label>
         <textarea
-          id="message"
-          name="message"
+          {...campo('message')}
           placeholder="conte um pouco sobre o seu projeto"
-          value={form.message}
-          onChange={handleChange}
-          required
         />
+        {erro('message')}
       </div>
 
       <input
@@ -105,16 +129,22 @@ export default function ContactForm() {
         style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
       />
 
-      <Button type="submit" variant="primary" className={styles.send} disabled={status === 'sending'}>
+      <Button type="submit" variant="primary" className={styles.send} aria-disabled={status === 'sending'}>
         {status === 'sending' ? 'Enviando...' : 'Enviar mensagem'}
       </Button>
 
-      {status === 'error' && (
-        <p className={styles.formError}>
-          Não foi possível enviar sua mensagem. Tente novamente ou fale pelo{' '}
-          <a href={buildWhatsAppUrl(FORM_ERROR_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-        </p>
-      )}
+      {/* sempre no HTML: o leitor de tela só anuncia o que muda dentro de uma região que já existia */}
+      <div role="status">
+        {status === 'sending' && <p className="sr-only">Enviando a mensagem.</p>}
+        {(status === 'error' || status === 'offline') && (
+          <p className={styles.formError}>
+            {status === 'offline'
+              ? 'Sem conexão com a internet. O que você escreveu continua aqui: confira a rede e envie de novo. Se preferir, fale pelo '
+              : 'Não foi possível enviar agora. O que você escreveu continua aqui: tente de novo ou fale pelo '}
+            <a href={buildWhatsAppUrl(FORM_ERROR_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+          </p>
+        )}
+      </div>
     </form>
   );
 }

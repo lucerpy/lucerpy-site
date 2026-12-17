@@ -126,6 +126,15 @@
   color: var(--color-ink);
 }
 
+.fieldError {
+  font-size: 1rem;
+  color: var(--color-error);
+}
+
+.field [aria-invalid='true'] {
+  border: 2px solid var(--color-error);
+}
+
 .formError {
   font-size: 1rem;
   color: var(--color-error);

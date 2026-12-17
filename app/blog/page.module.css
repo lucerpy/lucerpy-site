@@ -170,6 +170,14 @@
   color: var(--color-ink);
 }
 
+.newsletterStatus {
+  flex-basis: 100%;
+}
+
+.input[aria-invalid='true'] {
+  border-width: 2px;
+}
+
 .newsletterError {
   flex-basis: 100%;
   font-size: var(--text-label);
