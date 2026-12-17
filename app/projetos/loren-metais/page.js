@@ -8,7 +8,7 @@ import { OG } from '@/lib/og';
 
 const IMG = '/cases/loren-metais/antes-depois';
 
-const DESCRIPTION = 'Redesign completo de loja na Loja Integrada: o case da Loren Metais, fabricante de torneiras, barras de apoio e itens hospitalares, com tema novo e todas as URLs preservadas.';
+const DESCRIPTION = 'Redesign completo de loja na Loja Integrada: o case da Loren Metais, fabricante de torneiras, barras de apoio e itens hospitalares, com tema novo na mesma plataforma.';
 
 export const metadata = {
   title: 'Case Loren Metais: redesign na Loja Integrada',
@@ -90,7 +90,7 @@ export default function LorenMetais() {
         <div className="container">
           <p className={styles.meta}>E-commerce, Loja Integrada, redesign</p>
           <p className={styles.heroDescription}>
-            A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído. Refizemos o tema por completo, do cabeçalho à página de erro, sem trocar de plataforma e sem mexer em nenhuma URL, preservando catálogo, pedidos e o histórico de SEO da loja.
+            A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído. Refizemos o tema por completo, do cabeçalho à página de erro, sem trocar de plataforma.
           </p>
           <Fatos
             feito={["Tema refeito, do cabeçalho à página de erro", "Desktop e celular", "Texto de SEO recolhido, produtos primeiro", "Busca que separa compra de cotação"]}

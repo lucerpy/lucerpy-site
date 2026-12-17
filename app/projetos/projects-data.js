@@ -11,7 +11,7 @@ export const SHOWCASE = [
     href: '/projetos/loren-metais',
     title: 'Loren Metais',
     meta: 'E-commerce · Loja Integrada',
-    description: 'Redesign completo da loja na Loja Integrada para fabricante de torneiras, barras de apoio e itens hospitalares, sem trocar de plataforma e sem mudar nenhuma URL.',
+    description: 'Redesign completo da loja na Loja Integrada para fabricante de torneiras, barras de apoio e itens hospitalares, sem trocar de plataforma.',
     image: '/cases/loren-metais/antes-depois/depois-inicio.jpg',
   },
   {
