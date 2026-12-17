@@ -55,6 +55,20 @@
   color: var(--color-text);
 }
 
+/* voltar e assunto numa linha só */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  margin-bottom: 8px;
+}
+
+.crumbs a,
+.crumbs p {
+  margin-bottom: 0;
+}
+
 .title {
   margin-bottom: 24px;
   max-width: 24ch;

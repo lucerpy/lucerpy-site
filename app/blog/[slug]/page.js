@@ -113,8 +113,10 @@ export default async function Post({ params }) {
         <div className={styles.main}>
       <header className={styles.header}>
           <h1 className={styles.title}>{postData.title}</h1>
-          <Link href="/blog" className={styles.backLink}>Voltar para o blog</Link>
-          <p className={styles.meta}>{formatTag(postData.tag || 'Artigo')}</p>
+          <div className={styles.crumbs}>
+            <Link href="/blog" className={styles.backLink}>Voltar para o blog</Link>
+            <p className={styles.meta}>{formatTag(postData.tag || 'Artigo')}</p>
+          </div>
           <p className={styles.description}>{postData.description}</p>
           <div className={styles.authorRow}>
             <Image src={AUTHOR.photo} alt={AUTHOR.name} width={40} height={40} className={styles.authorAvatar} />
