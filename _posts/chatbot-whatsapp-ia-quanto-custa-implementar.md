@@ -1,5 +1,6 @@
 ---
 title: "Chatbot de IA no WhatsApp: como funciona e quanto custa implementar"
+seoTitle: "Chatbot de IA no WhatsApp: como funciona e quanto custa"
 description: "Menu fixo, IA generativa ou os dois juntos? Entenda os modelos de chatbot para WhatsApp, o que muda o custo e como decidir o que faz sentido pro seu negócio."
 date: "2026-09-02"
 tag: "AUTOMAÇÃO"

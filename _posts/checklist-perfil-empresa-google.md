@@ -1,5 +1,6 @@
 ---
 title: "Checklist completo do Perfil da Empresa no Google para aparecer nas buscas locais"
+seoTitle: "Checklist do Perfil da Empresa no Google"
 description: "16 itens práticos para revisar hoje mesmo — categoria, fotos, horário, avaliações e o que a maioria das empresas deixa incompleto sem perceber."
 date: "2026-09-02"
 tag: "SEO"

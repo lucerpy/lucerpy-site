@@ -1,5 +1,6 @@
 ---
 title: "Como migrar seu site de WordPress para Next.js sem perder SEO"
+seoTitle: "Migrar de WordPress para Next.js sem perder SEO"
 description: "Redirecionamentos, dados estruturados, sitemap e o que checar antes de trocar de tecnologia sem jogar fora anos de posicionamento no Google."
 date: "2026-09-02"
 tag: "TECNOLOGIA"

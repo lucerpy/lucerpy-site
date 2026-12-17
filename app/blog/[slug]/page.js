@@ -21,8 +21,11 @@ export async function generateMetadata({ params }) {
 
   const postUrl = `https://lucerpy.com.br/blog/${slug}`;
 
+  // título curto só para a aba e o Google; a marca entra quando cabe em 60
+  const curto = postData.seoTitle || postData.title;
+
   return {
-    title: postData.title,
+    title: curto.length + ' | Lucerpy'.length > 60 ? { absolute: curto } : curto,
     description: postData.description,
     alternates: {
       canonical: postUrl,
