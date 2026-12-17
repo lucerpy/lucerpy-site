@@ -92,7 +92,7 @@ export default function QuemSomos() {
 
       <CtaBand
         title="Fazer o digital trabalhar para você"
-        description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito: estratégico, bonito e pensado para converter. A primeira conversa é por nossa conta."
+        description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito: estratégico, bonito e que converte. A primeira conversa é por nossa conta."
         primary={{ href: '/contato', label: 'Falar com a equipe' }}
         secondary={{ href: '/projetos', label: 'Ver projetos' }}
       />

@@ -16,7 +16,7 @@ const SERVICES = [
   {
     bloco: 'UX/UI Design',
     title: 'UX/UI Design',
-    description: 'Interfaces pensadas para converter. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
+    description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
     project: 'Conceito Metais',
     href: '/projetos/conceito-metais',
   },
@@ -71,7 +71,7 @@ export default function Servicos() {
       <section className={styles.opening}>
         <div className={`container ${styles.openingGrid}`}>
           <div>
-            <h1 className={styles.heroTitle}>Soluções digitais pensadas para dar resultado</h1>
+            <h1 className={styles.heroTitle}>Soluções digitais que entregam resultado</h1>
             <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio.</p>
             <div className={styles.heroActions}>
               <Button href="/contato" variant="primary">Fale conosco</Button>
