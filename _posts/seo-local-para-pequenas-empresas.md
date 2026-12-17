@@ -1,5 +1,6 @@
 ---
 title: "SEO local: como aparecer no Google quando alguém busca perto de você"
+seoTitle: "SEO local: como aparecer no Google perto de você"
 description: "Perfil da empresa, avaliações, dados consistentes: o guia prático de SEO local para negócios que precisam ser encontrados na própria região."
 date: "2026-08-12"
 tag: "SEO"

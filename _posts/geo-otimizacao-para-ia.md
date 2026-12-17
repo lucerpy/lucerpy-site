@@ -1,5 +1,6 @@
 ---
 title: "GEO: como aparecer nas respostas do ChatGPT, Perplexity e do Google AI Overviews"
+seoTitle: "GEO: como aparecer nas respostas do ChatGPT e Google"
 description: "A busca está mudando: cada vez mais gente pergunta pra uma IA em vez de digitar no Google. Entenda o que é GEO e como preparar seu site para ser citado."
 date: "2026-08-16"
 tag: "IA"

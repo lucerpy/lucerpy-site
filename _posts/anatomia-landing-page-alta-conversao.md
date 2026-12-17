@@ -1,5 +1,6 @@
 ---
 title: "Anatomia de uma landing page que converte: elemento por elemento"
+seoTitle: "Anatomia de uma landing page que converte"
 description: "Do título à prova social, cada seção de uma landing page tem um trabalho específico. Veja a estrutura testada que leva o visitante até o clique."
 date: "2026-08-15"
 tag: "CONVERSÃO"

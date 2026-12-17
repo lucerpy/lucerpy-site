@@ -1,5 +1,6 @@
 ---
 title: "Next.js vs WordPress: qual a melhor escolha para a sua empresa?"
+seoTitle: "Next.js vs WordPress: qual escolher para sua empresa?"
 description: "A escolha da tecnologia impacta diretamente em SEO, velocidade de carregamento, segurança e retenção de clientes. Analisamos os dois cenários."
 date: "2026-08-11"
 tag: "TECNOLOGIA"

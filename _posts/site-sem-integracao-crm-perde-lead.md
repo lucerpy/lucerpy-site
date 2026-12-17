@@ -1,5 +1,6 @@
 ---
 title: "Seu site gera lead, mas ele se perde depois? O problema é a integração"
+seoTitle: "Lead que se perde depois do site: falta integração"
 description: "Formulário respondido por e-mail avulso é lead que se perde. Veja como a integração entre site e CRM muda isso e o que configurar primeiro."
 date: "2026-09-03"
 tag: "AUTOMAÇÃO"

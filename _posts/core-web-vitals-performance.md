@@ -1,5 +1,6 @@
 ---
 title: "Core Web Vitals: o que são e por que sua nota no PageSpeed afeta vendas"
+seoTitle: "Core Web Vitals: o que são e por que afetam vendas"
 description: "LCP, INP e CLS explicados sem economês técnico: o que cada métrica mede, por que o Google se importa, e como isso afeta a conversão do seu site."
 date: "2026-08-14"
 tag: "PERFORMANCE"

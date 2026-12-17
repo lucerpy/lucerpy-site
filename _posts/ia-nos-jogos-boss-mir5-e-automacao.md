@@ -1,5 +1,6 @@
 ---
 title: "O boss de MIR5 controlado por IA e o que isso ensina sobre automação de verdade"
+seoTitle: "O boss de MIR5 com IA e a lição para automação"
 description: "Asterion, o primeiro boss de jogo movido por IA real, aprende com cada batalha e muda de estratégia. É o mesmo princípio que separa automação boa de chatbot decorado."
 date: "2026-09-05"
 tag: "IA"

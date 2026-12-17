@@ -1,5 +1,6 @@
 ---
 title: "Atendimento automatizado: como usar WhatsApp e IA sem parecer um robô chato"
+seoTitle: "Atendimento no WhatsApp com IA sem parecer robô"
 description: "Chatbot mal feito afasta cliente. Veja o que vale automatizar no primeiro atendimento, o que não vale, e como manter o toque humano no processo."
 date: "2026-08-13"
 tag: "AUTOMAÇÃO"
