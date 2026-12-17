@@ -14,6 +14,8 @@ export default function ContactForm() {
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error | offline
   const [erros, setErros] = useState({});
   const enviando = useRef(false); // o estado só muda no próximo desenho: a trava contra envio duplo é a ref
+  const [enviado, setEnviado] = useState(null); // o que foi escrito e a altura do formulário, para o bloco de sucesso
+  const voltou = useRef(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -28,7 +30,9 @@ export default function ContactForm() {
 
     // Bots tend to auto-fill every field, including ones a real visitor
     // never sees - if this one has a value, silently drop the submission.
+    const altura = formulario.offsetHeight;
     if (honeypot) {
+      setEnviado({ ...form, altura });
       setStatus('sent');
       return;
     }
@@ -54,6 +58,7 @@ export default function ContactForm() {
         email: form.email,
         message: form.message,
       });
+      setEnviado({ ...form, altura });
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
     } catch (erro) {
@@ -75,18 +80,55 @@ export default function ContactForm() {
   });
   const erro = (nome) => erros[nome] && <p id={`erro-${nome}`} className={styles.fieldError}>{erros[nome]}</p>;
 
+  // o bloco entra no lugar do formulário: aparece inteiro abaixo do cabeçalho e o leitor de tela começa por ele
+  function mostrar(bloco) {
+    if (!bloco) return;
+    bloco.focus({ preventScroll: true });
+    // no celular o bloco sobe até o cabeçalho, para os botões não ficarem sob o do WhatsApp
+    bloco.scrollIntoView({ block: window.innerWidth < 768 ? 'start' : 'nearest' });
+  }
+
+  function enviarOutra() {
+    voltou.current = true;
+    setStatus('idle');
+  }
+
   if (status === 'sent') {
     return (
-      <div className={styles.form}>
-        <p className={styles.formSuccess} role="status" tabIndex={-1} ref={(el) => el?.focus()}>
-          Mensagem enviada! Entraremos em contato em breve.
-        </p>
+      <div
+        className={`${styles.form} ${styles.sucesso}`}
+        style={{ minHeight: enviado.altura }}
+        ref={mostrar}
+        tabIndex={-1}
+        role="group"
+        aria-labelledby="sucesso-titulo"
+        aria-describedby="sucesso-frase"
+      >
+        <h2 id="sucesso-titulo" className={styles.sucessoTitulo}>Mensagem enviada</h2>
+        <p id="sucesso-frase" className={styles.sucessoFrase}>Entraremos em contato em breve.</p>
+        <dl className={styles.resumo}>
+          {/* nome e e-mail lado a lado, como no formulário: o bloco fica na mesma altura */}
+          <div className={styles.pair}>
+            <div><dt>Nome</dt><dd>{enviado.name}</dd></div>
+            <div><dt>E-mail</dt><dd>{enviado.email}</dd></div>
+          </div>
+          <div><dt>Mensagem</dt><dd className={styles.resumoTexto}>{enviado.message}</dd></div>
+        </dl>
+        <div className={styles.acoes}>
+          <Button href="/projetos" variant="primary">Ver projetos</Button>
+          <Button type="button" variant="secondary" onClick={enviarOutra}>Enviar outra</Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+      ref={(el) => { if (el && voltou.current) { voltou.current = false; el.elements.name.focus(); } }}
+    >
       <div className={styles.pair}>
         <div className={styles.field}>
           <label htmlFor="name">Nome</label>

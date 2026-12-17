@@ -120,10 +120,64 @@
   align-self: flex-start;
 }
 
-.formSuccess {
-  font-size: 1.125rem;
-  font-weight: 600;
+/* sucesso: ocupa a altura do formulário e para abaixo do cabeçalho fixo */
+.sucesso {
+  justify-content: flex-start;
+  scroll-margin-top: 6rem;
+  scroll-margin-bottom: 24px;
+}
+
+.sucesso:focus,
+.sucesso:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.sucessoTitulo {
+  font-size: 2rem;
+  line-height: 1.1;
   color: var(--color-ink);
+}
+
+.sucessoFrase {
+  font-size: var(--text-lead);
+  color: var(--color-text-muted);
+}
+
+.resumo .pair {
+  gap: 0 16px;
+}
+
+.resumo > div:not(.pair),
+.resumo .pair > div {
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.resumo dt {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.resumo dd {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+/* mensagem longa não estica o bloco: três linhas bastam para conferir */
+.resumoTexto {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-line;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
 }
 
 .fieldError {
