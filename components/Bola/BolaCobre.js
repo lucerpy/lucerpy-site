@@ -7,9 +7,11 @@ import styles from './BolaCobre.module.css';
 // fim do bloco anterior, já nos lugares finais (nunca há lima vazio nem título chegando depois).
 // A bola não acompanha a rolagem (parar no meio deixava o título cortado): ao passar do ponto de disparo
 // ela cobre a tela sozinha em DURACAO, e ao subir de volta recolhe igual. A rolagem da pessoa não é tocada.
-// O bloco anterior fica preso por CURSO de uma janela, e depois a rolagem é normal.
+// O bloco anterior fica preso enquanto a pessoa ainda lê o fim dele: a bola só dispara LEITURA de uma janela
+// de rolagem depois de ele ter aparecido inteiro, e depois disso a rolagem é normal.
 // Sem JavaScript ou com movimento reduzido: bloco lima comum, sem recorte e sem prender.
-const CURSO = 0.25;
+const LEITURA = 0.25;
+const FOLGA = 24; // px de rolagem entre o disparo e o lugar final
 const DURACAO = 600; // ms
 
 export default function BolaCobre({ children, className = '', ...resto }) {
@@ -28,7 +30,7 @@ export default function BolaCobre({ children, className = '', ...resto }) {
       const vh = window.innerHeight, w = window.innerWidth;
       const cabecalho = [...document.querySelectorAll('header')].reduce((m, h) => Math.max(m, h.offsetHeight), 0); // o do site
       const altRodape = rodape?.offsetHeight || 0;
-      const curso = Math.round(vh * CURSO);
+      const curso = Math.round(vh * LEITURA) + FOLGA;
       // o bloco divide a janela com o rodapé; se não couber, fica com a altura do conteúdo e o rodapé segue
       el.style.setProperty('--cabecalho', `${cabecalho}px`);
       caixa.style.minHeight = `${Math.max(0, vh - altRodape)}px`;
@@ -40,8 +42,8 @@ export default function BolaCobre({ children, className = '', ...resto }) {
 
       const falta = el.getBoundingClientRect().top; // rolagem que falta até os dois chegarem ao lugar
       // folga entre abrir e fechar, para não piscar em cima do ponto
-      if (falta < curso - 8) aberta = true;
-      else if (falta > curso + 40) aberta = false;
+      if (falta <= FOLGA) aberta = true;
+      else if (falta > FOLGA + 40) aberta = false;
       const alvo = aberta ? 1 : 0;
       const dt = antes ? Math.min(50, agora - antes) : 16;
       // na primeira medida (página recarregada no fim) já começa no estado certo
