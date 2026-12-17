@@ -179,7 +179,20 @@
   gap: 40px;
 }
 
-@media (min-width: 992px) {
+/* abaixo de 1200 a coluna do lado corta os títulos: tudo em uma coluna, "Leia também" no fim */
+@media (max-width: 1199px) {
+  .side > :not(.more) {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* capa na largura do título; a em pé encosta à esquerda, sem corte */
+  .coverImg {
+    width: 100%;
+    object-fit: contain;
+    object-position: left;
+  }
   .layout {
     grid-template-columns: minmax(0, 50rem) minmax(260px, 1fr);
     align-items: start;

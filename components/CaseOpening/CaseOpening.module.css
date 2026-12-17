@@ -137,7 +137,8 @@
   .scroller { animation: none; max-height: 80svh; overflow: hidden; }
 }
 
-@media (max-width: 767px) {
+/* tablet em pé: as capturas são mais baixas que a tela, então ficam paradas, sem sobra branca */
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait) {
   .noMobile { height: auto; }
   .noMobile .stage { position: static; height: auto; overflow: visible; }
   .noMobile .head { position: static; padding-bottom: 32px; transform: none; opacity: 1; }

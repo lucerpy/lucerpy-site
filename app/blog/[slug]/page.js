@@ -144,7 +144,7 @@ export default async function Post({ params }) {
             width={1200}
             height={800}
             priority
-            sizes="(max-width: 991px) 100vw, 800px"
+            sizes="(max-width: 1199px) 100vw, 1200px"
             className={styles.coverImg}
           />
         </div>
