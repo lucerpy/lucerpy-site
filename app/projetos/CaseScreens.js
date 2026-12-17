@@ -1,10 +1,11 @@
 import styles from './case.module.css';
+import Fatos from './Fatos';
 import Shot from '@/components/CaseOpening/Shot';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
 
 // Molde dos cases sem "antes": as duas primeiras telas abrem o case, as outras vêm abaixo com texto curto.
-export default function CaseScreens({ title, meta, description, metrics, dir, size: [width, height], screens, heading, lead, cta, cuts = {}, edge = 0, zoom = {} }) {
+export default function CaseScreens({ title, meta, description, metrics, feito, lado, dir, size: [width, height], screens, heading, lead, cta, cuts = {}, edge = 0, zoom = {} }) {
   const cut = (file) => { const [t, b] = cuts[file] || [0, 0]; return [t, edge, b]; };
   // zoom = [x, y, largura, altura] em %
   const closeUp = (file) => { const [x, y, w, h] = zoom[file] || [0, 0, 100, 100]; return [y, 100 - x - w, 100 - y - h, x]; };
@@ -20,14 +21,16 @@ export default function CaseScreens({ title, meta, description, metrics, dir, si
         <div className="container">
           <p className={styles.meta}>{meta}</p>
           <p className={styles.heroDescription}>{description}</p>
-          <div className={styles.metricsRow}>
-            {metrics.map(([value, label]) => (
-              <div key={value} className={styles.metric}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
+          {feito ? <Fatos feito={feito} lado={lado} /> : (
+            <div className={styles.metricsRow}>
+              {metrics.map(([value, label]) => (
+                <div key={value} className={styles.metric}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

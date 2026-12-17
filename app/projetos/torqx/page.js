@@ -33,11 +33,8 @@ export default function Torqx() {
           Loja Shopify para a Torqx, distribuidora exclusiva da AW Dynamometer na América Latina — equipamentos de teste para tratores e motores usados por marcas como John Deere, Case IH e New Holland. Um catálogo técnico que precisa vender para engenheiro, não para consumidor final.
         </>
       }
-      metrics={[
-        ["12 anos", "De know-how técnico traduzido em conteúdo"],
-        ["+15.000", "Unidades vendidas no mundo (Série AG.X)"],
-        ["B2B", "Captura de lead qualificado em cada página"],
-      ]}
+      feito={["Loja com catálogo técnico", "Cada característica do equipamento com a sua justificativa", "Formulário de orçamento que pede empresa e WhatsApp", "Página de produto com galeria e evolução do modelo"]}
+      lado={["Tecnologias", ["Shopify"]]}
       dir="/cases/torqx"
       size={[1200,750]}
       edge={0}
@@ -48,7 +45,7 @@ export default function Torqx() {
         ["torqx-mid.jpg","logos de clientes e conteúdo técnico"],
         ["torqx-check.jpg","benefícios e características do produto","Cada característica, com sua própria justificativa","Cada recurso do equipamento vem com o porquê ele importa para quem opera a máquina."],
         ["torqx-form.jpg","formulário de orçamento e equipe","O pedido de orçamento chega qualificado","O formulário pede empresa e WhatsApp junto com o e-mail."],
-        ["torqx-bottom.jpg","página de produto","Uma página de produto que também educa","Galeria, unidades vendidas e a evolução técnica do modelo."],
+        ["torqx-bottom.jpg","página de produto","Uma página de produto que também educa","Galeria e a evolução técnica do modelo."],
       ]}
       heading="Venda técnica não é venda de impulso"
       lead="Quem compra um dinamômetro industrial pesquisa, compara especificação e quer prova antes de pedir orçamento. Cada página da loja foi pensada para esse tipo de decisão."

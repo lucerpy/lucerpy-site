@@ -30,14 +30,11 @@ export default function NK3IT() {
       meta="Cliente, institucional"
       description={
         <>
-          Site institucional para a NK3IT, empresa de infraestrutura e suporte de TI: gestão de cloud, backup, segurança e Microsoft 365 para empresas que não podem parar. O desafio era transmitir a mesma confiabilidade que a NK3IT entrega há 21 anos no mercado.
+          Site institucional para a NK3IT, empresa de infraestrutura e suporte de TI: gestão de cloud, backup, segurança e Microsoft 365 para empresas que não podem parar. O desafio era transmitir a mesma confiabilidade que a NK3IT entrega no mercado.
         </>
       }
-      metrics={[
-        ["21 anos", "De experiência no mercado de TI"],
-        ["10+", "Empresas atendidas"],
-        ["80%", "Aumento médio de produtividade"],
-      ]}
+      feito={["Site institucional para geração de leads corporativos", "Processo de trabalho explicado em três cartões", "Avaliações de clientes com nome e nota", "Convite para agendar na seção final"]}
+      lado={["Serviços apresentados", ["Gestão de cloud", "Backup", "Segurança", "Microsoft 365"]]}
       dir="/cases/nk3it"
       size={[1830,1144]}
       edge={0}

@@ -33,11 +33,8 @@ export default function CaventEngenharia() {
           Redesign completo do site institucional focado em conversão de leads B2B. A Cavent precisava transmitir a mesma autoridade e precisão que aplicam em seus projetos de engenharia.
         </>
       }
-      metrics={[
-        ["+180%", "Leads qualificados"],
-        ["3 Meses", "Tempo para ROI"],
-        ["3x", "Mais rápido"],
-      ]}
+      feito={["Redesign completo do site institucional", "Diferenciais técnicos apresentados com clareza", "Serviços com a foto da obra real", "Portfólio com nome do cliente e escopo", "Linha do tempo da empresa"]}
+      lado={["Nas telas", ["Página inicial", "Comparativo com o mercado comum", "Serviços de engenharia", "Portfólio de projetos", "Linha do tempo institucional"]]}
       dir="/cases/cavent"
       size={[1830,1144]}
       edge={1}

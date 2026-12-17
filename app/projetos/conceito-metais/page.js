@@ -1,4 +1,5 @@
 import styles from '../case.module.css';
+import Fatos from '../Fatos';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
@@ -102,20 +103,10 @@ export default function ConceitoMetais() {
           <p className={styles.heroDescription}>
             A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar. Migramos tudo para a Shopify com uma nova identidade visual, redesenhamos cada página e mapeamos cada URL antiga para o novo endereço, para a loja não perder o que já tinha conquistado no Google.
           </p>
-          <div className={styles.metricsRow}>
-            <div className={styles.metric}>
-              <strong>Shopify</strong>
-              <span>Nova plataforma, saindo do WordPress</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>27 páginas</strong>
-              <span>Redesenhadas e migradas</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>NBR 9050</strong>
-              <span>Linha de acessibilidade em destaque</span>
-            </div>
-          </div>
+          <Fatos
+            feito={["Migração da loja para a Shopify", "Nova identidade visual", "Redesign das páginas, da inicial ao carrinho", "Endereços antigos mapeados para os novos", "Linha de acessibilidade NBR 9050 em destaque"]}
+            lado={['Tecnologias', ["Shopify", "Antes: WordPress"]]}
+          />
         </div>
       </section>
 

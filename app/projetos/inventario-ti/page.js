@@ -3,14 +3,14 @@ import { OG } from '@/lib/og';
 
 export const metadata = {
   title: 'Case Inventário de TI',
-  description: 'Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.',
+  description: 'Exercício autoral: dashboard para controle de ativos de TI, com gestão de colaboradores, kits de boas-vindas e devoluções.',
   alternates: {
     canonical: 'https://lucerpy.com.br/projetos/inventario-ti',
   },
   openGraph: {
     ...OG,
     title: 'Case Inventário de TI | Lucerpy',
-    description: 'Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.',
+    description: 'Exercício autoral: dashboard para controle de ativos de TI, com gestão de colaboradores, kits de boas-vindas e devoluções.',
     url: 'https://lucerpy.com.br/projetos/inventario-ti',
     images: [
       {
@@ -30,14 +30,11 @@ export default function InventarioTI() {
       meta="Estudo autoral, sem cliente"
       description={
         <>
-          Exercício autoral: um dashboard completo para times de TI controlarem cada equipamento da empresa — notebooks, monitores, celulares, servidores — do cadastro até a devolução, com visão em tempo real de onde está tudo e com quem.
+          Exercício autoral: um dashboard completo para times de TI controlarem cada equipamento da empresa — notebooks, monitores, celulares, servidores — do cadastro até a devolução, com a visão de onde está tudo e com quem.
         </>
       }
-      metrics={[
-        ["6 módulos", "Ativos, monitores, celulares, colaboradores, kits e histórico"],
-        ["100%", "Responsivo, do desktop ao celular"],
-        ["Tempo real", "Dashboard sincronizado a cada mudança"],
-      ]}
+      feito={["Painel para controlar os equipamentos, do cadastro à devolução", "Kits de boas-vindas com registro de saída por colaborador", "Histórico com data, colaborador e equipamento", "Versão para celular em uma coluna"]}
+      lado={["Módulos", ["Ativos", "Monitores", "Celulares", "Colaboradores", "Kits", "Histórico"]]}
       dir="/cases/inventario"
       size={[1200,750]}
       zoom={{"tela3.jpg":[10,8,34,55],"tela4.jpg":[51,71,29,28],"tela5.jpg":[21,4,28,72]}}

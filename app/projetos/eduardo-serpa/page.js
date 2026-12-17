@@ -34,11 +34,8 @@ export default function EduardoSerpa() {
             <a href="https://eduardo-serpa.vercel.app/" target="_blank" rel="noopener noreferrer">eduardo-serpa.vercel.app</a>.
         </>
       }
-      metrics={[
-        ["7 seções", "Sobre, stack, experiência, projetos, automações, formação e contato"],
-        ["8 repositórios", "Automações e integrações publicadas no GitHub"],
-        ["5 anos", "De experiência com Shopify traduzidos em currículo vivo"],
-      ]}
+      feito={["Currículo, stack, experiência, projetos e automações numa única página", "Linha do tempo com o trabalho técnico de cada posição", "Cases da Lucerpy com link direto", "Repositórios de integração preparados para portfólio"]}
+      lado={["Nas telas", ["Página inicial", "Stack técnica", "Experiência", "Projetos", "Automações em código aberto", "Contato"]]}
       dir="/cases/eduardo-serpa"
       size={[1440,900]}
       edge={1}
