@@ -21,11 +21,10 @@
 
 ## Cases em Destaque
 - **Cavent Engenharia**: Redesign institucional para empresa de engenharia B2B.
-  - **Resultados**: +180% de leads qualificados em 3 meses, ROI acelerado e site 3x mais rápido.
   - URL do Case: https://lucerpy.com.br/projetos/cavent-engenharia
-- **Conceito Metais**: Migração de WordPress para Shopify com nova identidade visual e mapeamento de todas as URLs antigas.
+- **Conceito Metais**: Migração de WordPress para Shopify com nova identidade visual.
   - URL do Case: https://lucerpy.com.br/projetos/conceito-metais
-- **Loren Metais**: Redesign completo do tema na Loja Integrada, sem trocar de plataforma e sem mudar nenhuma URL.
+- **Loren Metais**: Redesign completo do tema na Loja Integrada, sem trocar de plataforma.
   - URL do Case: https://lucerpy.com.br/projetos/loren-metais
 
 ## Páginas Importantes

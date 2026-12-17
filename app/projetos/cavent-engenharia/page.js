@@ -49,7 +49,7 @@ export default function CaventEngenharia() {
       ]}
       heading="Design focado em conversão"
       lead="Apresentação clara dos diferenciais técnicos sem abrir mão de uma estética refinada e moderna."
-      cta={["Quer resultados como este?", "Vamos conversar sobre as metas da sua empresa e como o design pode te ajudar a alcançá-las."]}
+      cta={["Quer um site assim?", "Vamos conversar sobre as metas da sua empresa e como o design pode te ajudar a alcançá-las."]}
     />
   );
 }

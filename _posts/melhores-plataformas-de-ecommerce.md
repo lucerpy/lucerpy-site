@@ -154,4 +154,4 @@ Não é obrigatório, mas uma implementação profissional evita os erros que ma
 
 A melhor plataforma de e-commerce é a que combina com o tamanho, a operação e os planos do seu negócio. Shopify e Loja Integrada cobrem a grande maioria dos casos, Nuvemshop e Tray são alternativas sólidas, VTEX é para grandes operações e WooCommerce faz sentido quando há time técnico por trás.
 
-Na **Lucerpy**, somos especialistas em e-commerce: implantamos lojas do zero, migramos de plataforma sem perder SEO e redesenhamos lojas que já vendem, em Shopify e Loja Integrada. Veja os cases da [Conceito Metais](/projetos/conceito-metais) e da [Loren Metais](/projetos/loren-metais), ou [fale com a gente](/contato) para descobrir qual plataforma faz mais sentido para a sua loja.
+Na **Lucerpy**, somos especialistas em e-commerce: implantamos lojas do zero, migramos de plataforma cuidando do SEO e redesenhamos lojas que já vendem, em Shopify e Loja Integrada. Veja os cases da [Conceito Metais](/projetos/conceito-metais) e da [Loren Metais](/projetos/loren-metais), ou [fale com a gente](/contato) para descobrir qual plataforma faz mais sentido para a sua loja.

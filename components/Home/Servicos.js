@@ -7,7 +7,7 @@ import styles from './Servicos.module.css';
 const INCLUI = {
   'UX/UI Design': ['Experiências intuitivas e bonitas', 'Interfaces que guiam até a ação desejada', 'Consultoria digital com estratégia clara'],
   'Desenvolvimento Web': ['Sites institucionais e landing pages', 'SEO desde o primeiro deploy', 'Integrações com CRM, ERP e APIs de pagamento', 'Manutenção e suporte contínuo'],
-  'Automações & CRMs': ['Chatbot de atendimento no WhatsApp com IA', 'Integrações e fluxos automatizados', 'Horas economizadas todo mês, sem aumentar a equipe'],
+  'Automações & CRMs': ['Chatbot de atendimento no WhatsApp com IA', 'Integrações e fluxos automatizados', 'Menos trabalho repetitivo para a equipe'],
 };
 
 // Três blocos encostados, de borda a borda: lima, grafite e cinza claro, com a captura saindo pela direita.

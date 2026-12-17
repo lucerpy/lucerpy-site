@@ -61,8 +61,8 @@ export default function QuemSomos() {
             <div className={styles.aboutText}>
               <p>A Lucerpy nasceu da convicção de que o digital pode ser mais humano, estratégico e eficaz. Não acreditamos em fórmulas prontas.</p>
               <p>Cada projeto começa com escuta ativa: entendemos o negócio, o público e os objetivos antes de criar qualquer pixel ou linha de código.</p>
-              <p>O resultado é um produto digital que não só parece bonito — mas que converte visitantes em clientes e ideias em receita concreta.</p>
-              <p>No e-commerce, somos especialistas em implementação de lojas virtuais: criamos lojas do zero, migramos de plataforma sem perder SEO e redesenhamos lojas que já vendem, em <Link href="/projetos/conceito-metais">Shopify</Link> e <Link href="/projetos/loren-metais">Loja Integrada</Link>.</p>
+              <p>O resultado é um produto digital que não só parece bonito — mas é pensado para converter visitantes em clientes.</p>
+              <p>No e-commerce, somos especialistas em implementação de lojas virtuais: criamos lojas do zero, migramos de plataforma cuidando do SEO e redesenhamos lojas que já vendem, em <Link href="/projetos/conceito-metais">Shopify</Link> e <Link href="/projetos/loren-metais">Loja Integrada</Link>.</p>
               <p>Somos sediados em Indaiatuba (SP) e atendemos empresas de Campinas e região — 100% remoto, o que significa reunião por chamada de vídeo e nenhum tempo perdido em deslocamento, mas com a mesma proximidade de quem entende o negócio de perto.</p>
             </div>
 
@@ -76,7 +76,7 @@ export default function QuemSomos() {
           <dl className={styles.values}>
             <div>
               <dt>Resultado</dt>
-              <dd>Não entregamos apenas design bonito. Entregamos impacto mensurável: mais leads, mais vendas, mais crescimento real para o seu negócio.</dd>
+              <dd>Não entregamos apenas design bonito. Trabalhamos pensando em leads, vendas e crescimento para o seu negócio.</dd>
             </div>
             <div>
               <dt>Transparência</dt>
@@ -92,7 +92,7 @@ export default function QuemSomos() {
 
       <CtaBand
         title="Fazer o digital trabalhar para você"
-        description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito: estratégico, bonito e que converte. A primeira conversa é por nossa conta."
+        description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito: estratégico, bonito e pensado para converter. A primeira conversa é por nossa conta."
         primary={{ href: '/contato', label: 'Falar com a equipe' }}
         secondary={{ href: '/projetos', label: 'Ver projetos' }}
       />

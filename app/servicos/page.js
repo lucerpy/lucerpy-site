@@ -16,7 +16,7 @@ const SERVICES = [
   {
     bloco: 'UX/UI Design',
     title: 'UX/UI Design',
-    description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
+    description: 'Interfaces pensadas para converter. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
     project: 'Conceito Metais',
     href: '/projetos/conceito-metais',
   },
@@ -35,7 +35,7 @@ const SERVICES = [
   {
     bloco: 'Automações & CRMs',
     title: 'Automações',
-    description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que economizam horas da sua equipe todo mês sem aumentar headcount.',
+    description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que reduzem o trabalho repetitivo da sua equipe.',
     project: 'Eduardo Serpa',
     href: '/projetos/eduardo-serpa',
   },
@@ -71,7 +71,7 @@ export default function Servicos() {
       <section className={styles.opening}>
         <div className={`container ${styles.openingGrid}`}>
           <div>
-            <h1 className={styles.heroTitle}>Soluções digitais que entregam resultado</h1>
+            <h1 className={styles.heroTitle}>Soluções digitais pensadas para dar resultado</h1>
             <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações e automações construídos com estratégia e cuidado para o seu negócio.</p>
             <div className={styles.heroActions}>
               <Button href="/contato" variant="primary">Fale conosco</Button>
