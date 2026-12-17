@@ -31,8 +31,9 @@ export default function Servicos({ completo }) {
               {completo
                 ? completo.filter((c) => c.bloco === s.nome).map((c) => (
                     <li key={c.title}>
-                      <h3 className={styles.item}>{c.title}</h3>
-                      <p>{c.description}</p>
+                      {/* o bloco já abre com o nome e a frase: não repete */}
+                      {c.title !== s.nome && !s.nome.startsWith(`${c.title} &`) && <h3 className={styles.item}>{c.title}</h3>}
+                      <p>{c.description.replace(`${s.linha} `, '')}</p>
                       {c.project && <Link href={c.href} className={styles.case}>Ver {c.project}</Link>}
                     </li>
                   ))
