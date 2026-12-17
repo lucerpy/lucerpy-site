@@ -83,6 +83,16 @@
   }
 }
 
+.gira {
+  animation: gira 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes gira {
+  to {
+    transform: rotateX(720deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logoWipe {
     transition: none;

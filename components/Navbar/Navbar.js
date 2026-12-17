@@ -74,9 +74,13 @@ export default function Navbar() {
       setPainel(null);
     };
     window.addEventListener('keydown', onKey);
+    // toque ou clique fora do cabeçalho fecha o painel (no iPhone o botão não ganha foco, então o blur não basta)
+    const fora = (e) => { if (!e.target.closest('header')) setPainel(null); };
+    document.addEventListener('pointerdown', fora);
     return () => {
       document.documentElement.style.overflow = anterior;
       window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', fora);
     };
   }, [aberto, painel]);
 
@@ -105,7 +109,8 @@ export default function Navbar() {
     <header
       className={`${styles.header} ${rolou ? styles.encolhido : ''}`}
       style={{ viewTransitionName: 'site-header' }}
-      onMouseLeave={() => setPainel(null)}
+      // só quem abriu passando o mouse fecha ao sair: no toque, o cursor parado em outro ponto fechava o painel
+      onMouseLeave={() => { if (ponteiro.current === 'mouse') setPainel(null); }}
       onKeyDown={tabNoPainel}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPainel(null); }}
     >
@@ -123,7 +128,7 @@ export default function Navbar() {
               className={styles.link}
               aria-expanded={painel === p.id}
               aria-controls="painel-cabecalho"
-              onPointerEnter={(e) => { if (e.pointerType === 'mouse') abrir(p.id); }}
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') { ponteiro.current = 'mouse'; abrir(p.id); } }}
               onPointerDown={(e) => { ponteiro.current = e.pointerType; }}
               onClick={(e) => {
                 // mouse já abriu ao passar: o clique mantém. Toque e teclado abrem e fecham.

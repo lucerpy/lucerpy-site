@@ -176,13 +176,10 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        {/* Runs synchronously before the body paints, so the preloader's
-            visibility is decided (and set as a DOM attribute) before the
-            first frame - otherwise the SSR'd page paints first and the
-            preloader only appears after hydration, flashing the real site. */}
+        {/* Antes da primeira pintura: se a bola da abertura já quicou nesta visita, ela nasce parada. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(sessionStorage.getItem('lucerpy-bola'))document.documentElement.setAttribute('data-quicou','1');}catch(e){}try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var KEY='lucerpy-intro-last-shown';var THIRTY_DAYS=30*24*60*60*1000;var last=localStorage.getItem(KEY);var recent=last&&(Date.now()-parseInt(last,10)<THIRTY_DAYS);if(r||recent){document.documentElement.setAttribute('data-preloader','skip');}else{document.documentElement.setAttribute('data-preloader','show');localStorage.setItem(KEY,String(Date.now()));}}catch(e){document.documentElement.setAttribute('data-preloader','skip');}})();`,
+            __html: `(function(){try{if(sessionStorage.getItem('lucerpy-bola'))document.documentElement.setAttribute('data-quicou','1');}catch(e){}})();`,
           }}
         />
         <script

@@ -72,11 +72,14 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
     fit();
     update();
     document.fonts?.ready.then(fit);
+    // a fonte pode chegar depois do "ready": sem medir de novo, o nome estoura a tela
+    document.fonts?.addEventListener('loadingdone', fit);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      document.fonts?.removeEventListener('loadingdone', fit);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

@@ -8,6 +8,8 @@
 .linha { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
 
 @media (min-width: 640px) { .linha { grid-template-columns: 1fr 1fr; gap: 32px var(--col-gap); } }
+/* tablet: a newsletter ocupa a linha toda, para campo e botão ficarem lado a lado */
+@media (min-width: 640px) and (max-width: 1099px) { .news { grid-column: 1 / -1; max-width: 560px; } }
 @media (min-width: 1100px) { .linha { grid-template-columns: 1fr 1fr 1.4fr minmax(360px, 2fr); } }
 
 /* alinha a letra L (não a caixa da imagem) com a margem */
