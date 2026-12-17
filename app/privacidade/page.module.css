@@ -5,7 +5,7 @@
 @media (min-width: 992px) {
   .container {
     display: grid;
-    grid-template-columns: minmax(0, 800px) minmax(260px, 1fr);
+    grid-template-columns: minmax(0, 50rem) minmax(260px, 1fr);
     gap: var(--col-gap);
     align-items: start;
   }

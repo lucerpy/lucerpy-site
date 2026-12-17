@@ -181,7 +181,7 @@
 
 @media (min-width: 992px) {
   .layout {
-    grid-template-columns: minmax(0, 800px) minmax(260px, 1fr);
+    grid-template-columns: minmax(0, 50rem) minmax(260px, 1fr);
     align-items: start;
   }
   .side {

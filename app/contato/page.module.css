@@ -144,7 +144,8 @@
   border-top: 1px solid var(--color-border);
 }
 
-@media (min-width: 992px) {
+/* duas colunas só com largura para o e-mail inteiro (no tablet deitado ele quebrava no meio) */
+@media (min-width: 1200px) {
   .contactInfo {
     display: grid;
     grid-template-columns: 1fr 1fr;
