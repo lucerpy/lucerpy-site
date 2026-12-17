@@ -17,7 +17,8 @@
 .link {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: transparent;

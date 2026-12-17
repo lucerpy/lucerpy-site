@@ -169,8 +169,9 @@
 }
 
 .infoLink {
-  display: inline-block;
-  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--color-text);
   overflow-wrap: anywhere;
 }

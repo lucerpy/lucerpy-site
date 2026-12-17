@@ -15,7 +15,11 @@
   border-radius: 50%;
   background-color: #25d366;
   box-shadow: 0 8px 24px rgba(22, 24, 31, 0.25);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+@media (max-width: 767px) {
+  .escondido:not(:focus-visible) { opacity: 0; pointer-events: none; transform: translateY(16px); }
 }
 
 @media (hover: hover) and (pointer: fine) {

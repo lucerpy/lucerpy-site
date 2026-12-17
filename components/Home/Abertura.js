@@ -5,6 +5,7 @@ import Button from '@/components/Button/Button';
 import LogoBola from '@/components/Bola/LogoBola';
 import { SHOWCASE } from '@/app/projetos/projects-data';
 import { COR_CLIENTE } from './clientes';
+import { CLIENTES } from './mosaico-data';
 import styles from './Home.module.css';
 
 // Bloco 1: o nome inteiro (a bola é o ponto), a frase e o botão junto dele, e trabalho real no resto da janela.
@@ -25,9 +26,9 @@ export default function Abertura() {
             <li key={p.href}>
               <ViewTransition name={`case-${p.href.split('/').pop()}`} share="case" default="none">
               <Link href={p.href} className={styles.quadro} style={{ '--cliente': COR_CLIENTE[p.href] }}>
-                <span className={styles.quadroNome}>{p.title}</span>
+                <span className={`${styles.quadroNome} ${CLIENTES.find((c) => c.href === p.href)?.texto === '#16181F' ? styles.nomeEscuro : ''}`}>{p.title}</span>
                 <span className={styles.quadroTela}>
-                  <CartaoTela href={p.href} src={p.image} alt="" sizes="(max-width: 767px) 50vw, 25vw" priority={i < 2} />
+                  <CartaoTela href={p.href} src={p.image} alt={`${p.title}: tela do site`} sizes="(max-width: 767px) 50vw, 25vw" priority={i < 2} />
                 </span>
               </Link>
               </ViewTransition>

@@ -86,11 +86,27 @@ export default function Navbar() {
   };
   const atual = PAINEIS.find((p) => p.id === painel);
 
+  // O painel vem depois do menu no HTML: o Tab entra nele a partir do botão que o abriu e sai para o link seguinte
+  const tabNoPainel = (e) => {
+    if (e.key !== 'Tab' || !painel) return;
+    const abre = document.getElementById(`abre-${painel}`);
+    const links = [...e.currentTarget.querySelectorAll('#painel-cabecalho a')];
+    let destino = null;
+    if (!e.shiftKey && e.target === abre) destino = links[0];
+    else if (e.shiftKey && e.target === links[0]) destino = abre;
+    else if (!e.shiftKey && e.target === links.at(-1)) destino = abre.nextElementSibling;
+    if (!destino) return;
+    e.preventDefault();
+    if (e.target === links.at(-1)) setPainel(null);
+    destino.focus();
+  };
+
   return (
     <header
       className={`${styles.header} ${rolou ? styles.encolhido : ''}`}
       style={{ viewTransitionName: 'site-header' }}
       onMouseLeave={() => setPainel(null)}
+      onKeyDown={tabNoPainel}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPainel(null); }}
     >
       <div className={`container ${styles.barra}`}>

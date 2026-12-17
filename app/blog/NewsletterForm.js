@@ -40,6 +40,7 @@ export default function NewsletterForm() {
       <input
         type="email"
         placeholder="Seu melhor e-mail"
+        aria-label="Seu e-mail"
         className={styles.input}
         value={email}
         onChange={(event) => setEmail(event.target.value)}
