@@ -56,9 +56,7 @@
 
 /* Squash-and-stretch instead of a uniform scale pulse - reads as an actual
    droplet landing (widens on impact, rebounds tall and thin, settles with
-   two small decaying oscillations) rather than a single up-down pop. Kept
-   identical to the preloader's version (Preloader.module.css) for the same
-   brand motion in both places. */
+   two small decaying oscillations) rather than a single up-down pop. */
 @keyframes logoDotBounce {
   0% {
     transform: scale(1, 1);

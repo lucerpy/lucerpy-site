@@ -11,9 +11,8 @@ import { useLogoReveal } from './LogoRevealContext';
 const RAPID_CLICKS_REQUIRED = 10;
 const RAPID_CLICK_WINDOW_MS = 2000;
 
-// AVIF first (smallest), WebP as <picture> fallback - same files the
-// Preloader uses. This renders on every page (Navbar + Footer,
-// eager-loaded), so it's a bigger win site-wide than the preloader intro.
+// AVIF first (smallest), WebP as <picture> fallback. This renders on every
+// page (eager-loaded), so the size matters site-wide.
 // Site claro: letras grafite com o ponto lima (arquivo da marca)
 const WHITE_DOT_AVIF = '/logo/lucerpy-wordmark-black-lime-dot-transparent.avif';
 const WHITE_DOT_WEBP = '/logo/lucerpy-wordmark-black-lime-dot-transparent.webp';
