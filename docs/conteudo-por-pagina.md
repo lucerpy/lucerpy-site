@@ -29,7 +29,7 @@ Imagens disponíveis: telas dos 9 cases (2 por case), 2 fotos da equipe. Marcas:
 
 Ordem: H1 "Soluções digitais que entregam resultado" + frase + Fale conosco / Ver projetos; UX/UI Design (Consultoria Digital); Desenvolvimento Web (Sites & Landing Pages, Integrações, Manutenção & Suporte); Automações & CRMs; Como trabalhamos (5 passos: Briefing, Estratégia, Design, Desenvolvimento, Entrega); quatro selos (Rápido, Atual, Limpo, SEO); Perguntas frequentes (5); faixa "Pronto para escolher o serviço certo?".
 
-Imagens: 3 telas de case ilustram os 3 serviços (Conceito Metais, Cavent, Eduardo Serpa) mais 2 de apoio (NK3IT, GuiaLMS). Marcas: cada serviço mostra nome e frase **duas vezes** (título e texto corrido) **REPETIDO**; "Como trabalhamos" é genérico, vale para qualquer agência **RASO**; a lista de serviços não diz o que a pessoa recebe nem em quanto tempo (a resposta de prazo está só na FAQ); "Consultoria Digital" e "Manutenção & Suporte" não têm tela nem exemplo **FALTA IMAGEM**; Automações tem como imagem a tela do portfólio do Eduardo, que não é uma automação **FALTA IMAGEM** (nenhuma tela de automação, fluxo ou chatbot real no projeto).
+Imagens: 3 telas de case ilustram os 3 serviços (Conceito Metais, Cavent, Eduardo Serpa) mais 2 de apoio (NK3IT, GuiaLMS). Marcas: a página usa o mesmo componente da Home, com a mesma linha de cada serviço e as mesmas telas **REPETIDO** com a Home (dentro da página o nome e a frase aparecem uma vez só, conferido); "Como trabalhamos" é genérico, vale para qualquer agência **RASO**; a lista de serviços não diz o que a pessoa recebe nem em quanto tempo (a resposta de prazo está só na FAQ); "Consultoria Digital" e "Manutenção & Suporte" não têm tela nem exemplo **FALTA IMAGEM**; Automações tem como imagem a tela do portfólio do Eduardo, que não é uma automação **FALTA IMAGEM** (nenhuma tela de automação, fluxo ou chatbot real no projeto).
 
 ## Projetos `/projetos`
 
@@ -43,17 +43,17 @@ Todos os 9 seguem o mesmo roteiro: Voltar para projetos → nome → tipo → pa
 
 | Case | Tipo | Telas | Texto | Números no topo | Marcas |
 |---|---|---|---|---|---|
-| Conceito Metais | E-commerce, Shopify, rebranding | 16 (8 pares antes/depois) + home desktop e celular | 349 palavras | Shopify; 27 páginas; NBR 9050 | Melhor case: antes/depois por página. "27 páginas" **SEM PROVA** |
-| Loren Metais | E-commerce, Loja Integrada, redesign | 26 (pares antes/depois + 4 de celular) | 314 palavras | 20 páginas; 100% das URLs; Loja Integrada | Segundo melhor. "20 páginas" e "100% das URLs" **SEM PROVA** |
-| Cavent Engenharia | Institucional | 5 | 138 palavras | +180% leads; 3 meses ROI; 3x mais rápido | **SEM PROVA** nos 3 números; **RASO** |
-| NK3IT | Cliente, institucional | 5 | 173 palavras | 21 anos; 10+ empresas; 80% produtividade | **SEM PROVA** nos 3 números |
-| Torqx | E-commerce | 5 | 194 palavras | 12 anos; +15.000 unidades; B2B | dados do cliente a confirmar; **SEM PROVA** |
-| Weaver | Cliente, e-commerce | 5 | 160 palavras | 3 categorias; 100% autoral; editorial | números vagos **RASO** |
+| Conceito Metais | E-commerce, Shopify, rebranding | 16 (8 pares antes/depois) + home desktop e celular | 349 palavras | Shopify; 27 páginas; NBR 9050 | Melhor case: antes/depois por página. "27 páginas" **SEM PROVA** **RESOLVIDO no ramo sem números** ("27 páginas" e "cada URL" fora) |
+| Loren Metais | E-commerce, Loja Integrada, redesign | 26 (pares antes/depois + 4 de celular) | 314 palavras | 20 páginas; 100% das URLs; Loja Integrada | Segundo melhor. "20 páginas" e "100% das URLs" **SEM PROVA** **RESOLVIDO no ramo sem números** ("20 páginas" e "100% das URLs" fora) |
+| Cavent Engenharia | Institucional | 5 | 138 palavras | +180% leads; 3 meses ROI; 3x mais rápido | **SEM PROVA** nos 3 números; **RASO** **RESOLVIDO no ramo sem números** (3 números trocados por "O que foi feito") |
+| NK3IT | Cliente, institucional | 5 | 173 palavras | 21 anos; 10+ empresas; 80% produtividade | **SEM PROVA** nos 3 números **RESOLVIDO no ramo sem números** (números e tela de estatísticas fora) |
+| Torqx | E-commerce | 5 | 194 palavras | 12 anos; +15.000 unidades; B2B | dados do cliente a confirmar; **SEM PROVA** **RESOLVIDO no ramo sem números** (números trocados por "O que foi feito" e tecnologia) |
+| Weaver | Cliente, e-commerce | 5 | 160 palavras | 3 categorias; 100% autoral; editorial | números vagos **RASO** "100%" virou "Autoral" no ramo sem números |
 | GuiaLMS | Institucional, conteúdo | 4 | 142 palavras | 6 seções; editorial | **RASO** |
-| Eduardo Serpa | Landing page, portfólio | 6 | 202 palavras | 7 seções; 8 repositórios; 5 anos | "8 repositórios" e "5 anos" **SEM PROVA**; é portfólio de um sócio, não de cliente |
-| Inventário de TI | Estudo autoral, sem cliente | 5 | 176 palavras | 6 módulos; 100% responsivo; tempo real | "100%" e "tempo real" **SEM PROVA**; não tem cliente |
+| Eduardo Serpa | Landing page, portfólio | 6 | 202 palavras | 7 seções; 8 repositórios; 5 anos | "8 repositórios" e "5 anos" **SEM PROVA**; é portfólio de um sócio, não de cliente **RESOLVIDO no ramo sem números** |
+| Inventário de TI | Estudo autoral, sem cliente | 5 | 176 palavras | 6 módulos; 100% responsivo; tempo real | "100%" e "tempo real" **SEM PROVA**; não tem cliente **RESOLVIDO no ramo sem números** |
 
-Marcas gerais dos cases: sete dos nove (todos menos Conceito e Loren) têm só telas soltas e três números; o texto dos "3 pontos" é descrição de tela, não resultado **RASO**. A estrutura é a mesma em todos **REPETIDO**. **FALTA IMAGEM**: não há foto do cliente, da obra ou do produto real em nenhum case (a Cavent diz "foto da obra real" no texto, mas a tela só mostra o site); não há tela de celular fora da Loren e da Conceito; GuiaLMS tem só 4 telas.
+Marcas gerais dos cases (ver "O que o ramo sem números já resolveu" mais abaixo): sete dos nove (todos menos Conceito e Loren) têm só telas soltas e três números; o texto dos "3 pontos" é descrição de tela, não resultado **RASO**. A estrutura é a mesma em todos **REPETIDO**. **FALTA IMAGEM**: não há foto do cliente, da obra ou do produto real em nenhum case (a Cavent diz "foto da obra real" no texto, mas a tela só mostra o site); não há tela de celular fora da Loren e da Conceito; GuiaLMS tem só 4 telas.
 
 ## Quem somos `/quem-somos`
 
@@ -79,7 +79,7 @@ Modelo: Voltar para o blog + assunto → título → descrição → autor (Edua
 
 Artigos: anatomia-landing-page-alta-conversao, atendimento-automatizado-whatsapp-ia, chatbot-whatsapp-ia-quanto-custa-implementar, checklist-perfil-empresa-google, core-web-vitals-performance, engenharia-de-prompt-para-negocios, geo-otimizacao-para-ia, ia-nos-jogos-boss-mir5-e-automacao, melhores-plataformas-de-ecommerce (o mais longo, 1.734), migrar-wordpress-para-nextjs-sem-perder-seo, nextjs-vs-wordpress-qual-escolher, por-que-seu-site-afasta-clientes, quanto-custa-um-site-profissional, seo-local-para-pequenas-empresas, shopify-checklist-por-que-sua-loja-nao-vende, site-sem-integracao-crm-perde-lead.
 
-Marcas: **o artigo termina sem botão de ação**: o convite ("Na Lucerpy, ...") é só texto, sem link para `/contato` (a conferir no desenho); todos os artigos têm autor Eduardo Serpa; **REPETIDO**: o parágrafo final tem o mesmo molde em todos. Imagens por artigo: 1 capa (1440x810 a 1600x2400) e imagens de apoio (`inline-*`, fotos de banco); duas pesam demais para a web (`inline-support-headset.jpg` 5,9 MB e `inline-google-maps-pin.jpg` 2,2 MB, 7952x5304 e 5184x3456) **FALTA IMAGEM leve**. `public/blog/` tem 43 arquivos, vários em dobro (`.jpg` e `.avif` do mesmo assunto).
+Marcas: **o artigo termina sem botão de ação**: o parágrafo final ("Na Lucerpy, ...") traz links no meio do texto para `/servicos` e `/contato`, mas nenhum botão; todos os artigos têm autor Eduardo Serpa; **REPETIDO**: o parágrafo final tem o mesmo molde em todos. Imagens por artigo: 1 capa (1440x810 a 1600x2400) e imagens de apoio (`inline-*`, fotos de banco); duas pesam demais para a web (`inline-support-headset.jpg` 5,9 MB e `inline-google-maps-pin.jpg` 2,2 MB, 7952x5304 e 5184x3456) **FALTA IMAGEM leve**. `public/blog/` tem 43 arquivos, vários em dobro (`.jpg` e `.avif` do mesmo assunto).
 
 ## Privacidade `/privacidade` e Atendimento `/atendimento/*`
 
@@ -112,8 +112,22 @@ Mensagem "Essa página saiu do ar." + atalhos para as páginas principais. Sem i
 ## Raso ou repetido (resumo)
 
 1. Quatro nomes para a mesma ação de contato.
-2. Serviços aparecem inteiros na Home e em `/servicos`, e cada um duas vezes dentro de `/servicos`.
+2. Os três serviços aparecem com a mesma linha e as mesmas telas na Home e em `/servicos` (dentro de `/servicos` não há repetição).
 3. Frase de abertura da Home igual à de Quem somos; Quem somos e valores genéricos.
 4. Sete cases com o mesmo molde e números sem prova; estudos sem página.
 5. Artigos sem botão final; capas de banco; imagens gigantes.
 6. Contato com pouca informação sobre o que vem depois do envio.
+
+## O que o ramo sem números já resolveu
+
+Ramo `sem-numeros-sobre-96f917d` (commits 4c91d18 e 93c4195, ainda não juntado a `visual/proposta`):
+
+- Cases: os números de resultado e de cliente saem; no lugar entra o bloco "O que foi feito" (e, quando há, "Tecnologias", "Serviços apresentados" ou "Módulos"). Cavent, NK3IT, Torqx, Eduardo Serpa, Inventário de TI, Conceito e Loren.
+- Faixa final do case da Cavent passa de "Quer resultados como este?" para "Quer um site assim?".
+- Conceito e Loren sem a afirmação de SEO e de URLs que o site não prova; NK3IT sem a captura com os números.
+- Artigos: o de plataformas de e-commerce e o de migração para Next.js sem "já conduzimos", sem "cases reais" e sem "sem perder SEO".
+- Quem somos: "impacto mensurável" e "converte... em receita concreta" viram frases sem promessa de número.
+- Serviços (Home e página): "horas economizadas todo mês, sem aumentar a equipe" vira "menos trabalho repetitivo para a equipe"; FAQ e `llms.txt` sem "100%", "ROI" e "carregamento instantâneo".
+- "pra" vira "para" nos textos dos cases.
+
+Continua aberto depois dessa junção: Weaver e GuiaLMS (números vagos: "3 categorias", "6 seções"), e a conferência de "27 páginas", "20 páginas" e "8 repositórios" só se o dono quiser mantê-los (hoje tirados nos cases; ver `docs/sem-prova.md`).
