@@ -10,7 +10,7 @@ const IMG = '/cases/conceito-metais/antes-depois';
 
 const quebra = (url) => url.split(/(?<=.\/)/).map((parte, i) => <Fragment key={i}>{parte}<wbr /></Fragment>);
 
-const DESCRIPTION = 'Migração de WordPress para Shopify com nova identidade visual: o case da Conceito Metais, loja de acessibilidade, torneiras e itens hospitalares com a linha NBR 9050 em destaque.';
+const DESCRIPTION = 'Migração de WordPress para Shopify com nova identidade: o case da Conceito Metais, loja de acessibilidade, torneiras e itens hospitalares, linha NBR 9050.';
 
 export const metadata = {
   title: 'Case Conceito Metais: migração para Shopify',

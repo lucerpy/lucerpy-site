@@ -43,5 +43,5 @@ Para ter certeza falta uma coisa que só o dono tem: a lista de páginas que o G
 
 1. Rodar de novo a comparação (títulos, descrições, canônico, imagem, status das 35 URLs) contra o site já publicado.
 2. Pedir ao Facebook/LinkedIn para reler a imagem de compartilhamento (o cache deles guarda a antiga).
-3. Descrições com mais de 160 caracteres, que o Google corta: `engenharia-de-prompt-para-negocios` (166), `ia-nos-jogos-boss-mir5-e-automacao` (166), `melhores-plataformas-de-ecommerce` (177), `quanto-custa-um-site-profissional` (176), cases `conceito-metais` (178) e `loren-metais` (174). Texto não é meu; fica para quem escreve.
+3. As seis descrições acima de 160 caracteres foram reescritas (146 a 158), só com fatos que já estão nas páginas.
 4. Enviar o sitemap de novo no Search Console depois da troca.

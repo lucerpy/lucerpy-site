@@ -7,7 +7,7 @@ import { OG } from '@/lib/og';
 
 const IMG = '/cases/loren-metais/antes-depois';
 
-const DESCRIPTION = 'Redesign completo de loja na Loja Integrada: o case da Loren Metais, fabricante de torneiras, barras de apoio e itens hospitalares, com tema novo e todas as URLs preservadas.';
+const DESCRIPTION = 'Redesign completo na Loja Integrada: o case da Loren Metais, fabricante de torneiras, barras de apoio e itens hospitalares, com tema novo e URLs preservadas.';
 
 export const metadata = {
   title: 'Case Loren Metais: redesign na Loja Integrada',

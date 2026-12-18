@@ -1,7 +1,7 @@
 ---
 title: "Engenharia de prompt: como escrever instruções que fazem a IA responder certo"
 seoTitle: "Engenharia de prompt: instruções para a IA acertar"
-description: "Prompt vago gera resposta vaga. Veja as práticas que realmente mudam a qualidade do que uma IA generativa devolve — e por que isso é a base de qualquer automação boa."
+description: "Prompt vago gera resposta vaga. Veja as práticas que mudam a qualidade do que uma IA generativa devolve e por que são a base de uma boa automação."
 date: "2026-09-07"
 tag: "IA"
 image: "/blog/engenharia-prompt-ia.jpg"

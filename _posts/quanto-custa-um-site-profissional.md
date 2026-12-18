@@ -1,7 +1,7 @@
 ---
 title: "Quanto custa um site profissional? O que realmente define o preço"
 seoTitle: "Quanto custa um site profissional?"
-description: "Não existe tabela fixa de preço pra site — e isso não é enrolação. Veja os fatores reais que fazem um projeto custar mais ou menos, pra pedir orçamento sabendo o que perguntar."
+description: "Não existe tabela fixa de preço para site. Veja os fatores reais que fazem um projeto custar mais ou menos e peça orçamento sabendo o que perguntar."
 date: "2026-09-05"
 tag: "Conversão"
 image: "/blog/quanto-custa-site-profissional.jpg"
