@@ -40,6 +40,14 @@ Todas abrem com a mesma peça: título gigante grafite sobre branco, apoio curto
 - **Contato:** formulário em campos pílula, rótulos sempre visíveis, erro claro em `#B23434`; a bola fica sobre o botão de enviar e rola para a confirmação. WhatsApp e e-mail como links grandes.
 - Projetos (lista e cases): telas reais grandes, uma por vez, sem moldura de cartão.
 
+## Bola da troca de página (BolaTransicao): como usar em qualquer desenho
+- Onde pôr: uma vez no `app/layout.js`, em volta do `children`: `<BolaTransicao ignorar="^/projetos/[^/]+/?$">{children}</BolaTransicao>`. Código em `components/Bola/BolaTransicao.js`; não depende do desenho da página.
+- Destino: marque com `data-bola-destino` o elemento onde a bola pousa (hoje o ponto da logo no cabeçalho). Sem marca, ela some no ponto do clique.
+- Cor: variável CSS `--bola-cor` (padrão `--color-primary`).
+- Desligar: `data-sem-bola` no link (ou num elemento em volta) navega normal; a prop `ignorar` (texto de expressão regular) tira caminhos inteiros, como os cartões de cliente, que têm transição própria.
+- Já vem desligado: link para outro site, nova aba, Ctrl/Cmd/Shift+clique, mesma página. Voltar e avançar do navegador não passam pela bola. Movimento reduzido: sem círculo, a tela só esmaece.
+- Teste: `components/Bola/teste/bola-transicao.mjs` (cabeçalho do arquivo diz como rodar).
+
 ## Regras que continuam
 Só Lucide, fotos e telas reais, sem arte desenhada. Margem única `--gutter` (24 a 390, 172 a 3440). Texto cresce acima de 1920 (16 a 26 px). Rótulos em texto normal, nunca em maiúsculas espaçadas. Nada de preço, número ou depoimento inventado. "Pular para o conteúdo", teclado e `prefers-reduced-motion` obrigatórios.
 
