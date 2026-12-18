@@ -13,7 +13,7 @@ Isso vale para qualquer negócio: e-commerce, prestador de serviço, indústria,
 
 ## 1. Lentidão extrema
 
-Estudos do Google mostram que a probabilidade de abandono de página aumenta drasticamente conforme o tempo de carregamento passa de 1 para 3 segundos. Ninguém espera. Se o seu site demora, o cliente fecha a aba e vai direto para o concorrente que carregou mais rápido.
+A [pesquisa do Google](https://www.thinkwithgoogle.com/data/page-load-time-statistics) mostra que a chance de o visitante sair da página aumenta conforme o tempo de carregamento sobe. Ninguém espera. Se o seu site demora, o cliente fecha a aba e vai direto para o concorrente que carregou mais rápido.
 
 A causa mais comum é técnica: imagens não otimizadas, excesso de scripts de terceiros, hospedagem barata e, principalmente, plataformas genéricas que carregam muito mais código do que o necessário para exibir uma página simples. É exatamente esse tipo de gargalo que detalhamos no artigo sobre [Next.js vs WordPress](/blog/nextjs-vs-wordpress-qual-escolher), onde comparamos o impacto real de cada tecnologia na velocidade — e explicamos com mais detalhe o que são as [Core Web Vitals](/blog/core-web-vitals-performance), as métricas de performance que o próprio Google usa para rankear páginas nos resultados de busca.
 

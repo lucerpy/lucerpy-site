@@ -8,7 +8,7 @@ image: "/blog/seo-local-para-pequenas-empresas.jpg"
 gradient: "linear-gradient(45deg, #0f3d2e, #0C0D11)"
 ---
 
-Quando alguém pesquisa "clínica odontológica perto de mim" ou "conserto de ar-condicionado [nome da cidade]", o Google não está tentando adivinhar qual é a melhor empresa do Brasil — está tentando adivinhar qual é a melhor opção **pra aquela pessoa, naquele bairro, naquele momento**. Esse é o território do SEO local, e é onde negócios pequenos e médios competem em pé de igualdade com marcas muito maiores, porque proximidade e relevância pesam mais do que orçamento de marketing.
+Quando alguém pesquisa "clínica odontológica perto de mim" ou "conserto de ar-condicionado [nome da cidade]", o Google não está tentando adivinhar qual é a melhor empresa do Brasil — está tentando adivinhar qual é a melhor opção **para aquela pessoa, naquele bairro, naquele momento**. Esse é o território do SEO local, e é onde negócios pequenos e médios competem em pé de igualdade com marcas muito maiores, porque proximidade e relevância pesam mais do que orçamento de marketing.
 
 Se o seu negócio depende de clientes de uma região específica — loja física, prestador de serviço, clínica, escritório — SEO local não é opcional. É a diferença entre aparecer no topo do mapa do Google ou ficar invisível para quem já está pronto para comprar.
 
@@ -40,4 +40,4 @@ SEO local resolve a parte de ser *encontrado*. Mas de nada adianta aparecer bem 
 
 SEO local é um trabalho de consistência: perfil completo, dados iguais em todo lugar, avaliações ativas, conteúdo geolocalizado e uma base técnica que não afasta quem já te encontrou. Nenhum desses passos é complicado isoladamente — o que falta, na maioria das empresas, é alguém acompanhando isso de forma contínua.
 
-Na **Lucerpy**, ajudamos negócios locais a estruturar essa base técnica e de conteúdo desde o primeiro deploy. Se você quer aparecer para quem já está procurando o que você oferece, [fale com a nossa equipe](/contato) ou conheça nossos [serviços de consultoria digital](/servicos).
+Na **Lucerpy**, podemos estruturar essa base técnica e de conteúdo para negócios locais desde o primeiro deploy. Se você quer aparecer para quem já está procurando o que você oferece, [fale com a nossa equipe](/contato) ou conheça nossos [serviços de consultoria digital](/servicos).

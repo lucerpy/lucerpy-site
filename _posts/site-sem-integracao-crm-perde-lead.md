@@ -21,14 +21,14 @@ Não é só criar um contato quando o formulário é enviado. Uma integração d
 Três problemas se repetem em negócios sem essa integração:
 
 1. **Lead esquecido** — cai na caixa de entrada errada, ou na pessoa errada, e ninguém percebe até ser tarde.
-2. **Resposta lenta** — sem alerta automático, o primeiro contato pode levar horas ou dias; a taxa de conversão de um lead cai drasticamente depois da primeira hora sem resposta.
-3. **Zero visibilidade de funil** — sem o lead num CRM, não dá pra saber quantos vieram do site esse mês, quantos viraram cliente, e qual página do site realmente gera venda.
+2. **Resposta lenta** — sem alerta automático, o primeiro contato pode levar horas ou dias; quanto mais o lead espera, menor tende a ser a chance de ele responder.
+3. **Zero visibilidade de funil** — sem o lead num CRM, não dá para saber quantos vieram do site esse mês, quantos viraram cliente, e qual página do site realmente gera venda.
 
 ## Por onde começar
 
-1. **Escolha um CRM e centralize.** RD Station, HubSpot e Pipedrive são as opções mais comuns no mercado brasileiro — não precisa ser o mais robusto, precisa ser o que a equipe realmente vai usar todo dia.
+1. **Escolha um CRM e centralize.** RD Station, HubSpot e Pipedrive são opções conhecidas — não precisa ser o mais robusto, precisa ser o que a equipe realmente vai usar todo dia.
 2. **Conecte todos os pontos de entrada**, não só o formulário principal: WhatsApp, newsletter, chat, cada canal que gera lead deveria cair no mesmo lugar.
-3. **Configure alerta imediato** pro time comercial quando um lead novo chega — e-mail não é rápido o suficiente; notificação direta (Slack, WhatsApp) fecha essa lacuna.
+3. **Configure alerta imediato** para o time comercial quando um lead novo chega — e-mail não é rápido o suficiente; notificação direta (Slack, WhatsApp) fecha essa lacuna.
 4. **Meça o funil**, não só o volume de leads: quantos viram oportunidade, quantos fecham, e qual a origem dos que realmente compram. Isso é o que permite investir mais no canal certo, em vez de gerar volume às cegas.
 
 ![Aperto de mão selando um acordo comercial](/blog/crm-handshake-vendas.avif)
@@ -41,4 +41,4 @@ Integração de CRM cuida da captura e organização do lead — mas o que acont
 
 Um site bonito que gera lead sozinho já é metade do trabalho. A outra metade é garantir que nenhum desses leads se perca no caminho entre o clique no formulário e o primeiro contato humano. Isso não é sobre comprar mais ferramenta — é sobre conectar as que já existem.
 
-Na **Lucerpy**, integramos site a CRM (RD Station, HubSpot, Pipedrive e outros) como parte do próprio desenvolvimento, não como um item avulso depois da entrega. Veja mais em nossos [serviços de automação](/servicos) ou [fale com a gente](/contato) pra mapear como está o seu funil hoje.
+Na **Lucerpy**, integramos site a CRM (RD Station, HubSpot, Pipedrive e outros) como parte do próprio desenvolvimento, não como um item avulso depois da entrega. Veja mais em nossos [serviços de automação](/servicos) ou [fale com a gente](/contato) para mapear como está o seu funil hoje.

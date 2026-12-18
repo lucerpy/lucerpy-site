@@ -7,17 +7,17 @@ image: "/blog/shopify-checklist-nao-vende.jpg"
 gradient: "linear-gradient(45deg, #14321f, #0a2540)"
 ---
 
-Loja no ar, tema bonito, produto bom — e a venda não vem. É uma das frustrações mais comuns de quem migra pra Shopify esperando que a plataforma resolva sozinha o que é, na maioria das vezes, um problema de estrutura da própria loja. Shopify remove a barreira técnica de abrir um e-commerce; não remove a necessidade de pensar a loja como um funil de verdade.
+Loja no ar, tema bonito, produto bom — e a venda não vem. É uma das frustrações mais comuns de quem migra para Shopify esperando que a plataforma resolva sozinha o que é, na maioria das vezes, um problema de estrutura da própria loja. Shopify remove a barreira técnica de abrir um e-commerce; não remove a necessidade de pensar a loja como um funil de verdade.
 
-Depois de anos construindo temas e interfaces Shopify sob medida, esses são os pontos que mais aparecem quando uma loja tem tráfego mas não converte.
+Estes são pontos técnicos e de UX que costumam travar a conversão quando uma loja tem tráfego mas não vende.
 
 ## 1. A home não diz o que a loja vende em 3 segundos
 
-Se o visitante precisa rolar a página pra entender o que você vende e pra quem, ele já saiu. O topo da home precisa comunicar categoria, proposta de valor e um caminho claro pra navegação — não só um banner bonito de campanha.
+Se o visitante precisa rolar a página para entender o que você vende e para quem, ele já saiu. O topo da home precisa comunicar categoria, proposta de valor e um caminho claro para navegação — não só um banner bonito de campanha.
 
 ## 2. Página de produto sem informação que resolve a dúvida real
 
-Fotos de vários ângulos, tabela de medidas, prazo de entrega visível e política de troca clara evitam que o cliente abandone o carrinho pra "pensar mais um pouco" — e nunca volte. Se a resposta pra "isso serve pra mim?" não está na própria página, o produto não vende sozinho.
+Fotos de vários ângulos, tabela de medidas, prazo de entrega visível e política de troca clara evitam que o cliente abandone o carrinho para "pensar mais um pouco" — e nunca volte. Se a resposta para "isso serve para mim?" não está na própria página, o produto não vende sozinho.
 
 ![Pessoa segurando celular e cartão de crédito para finalizar compra online](/blog/shopify-checkout-cartao.avif)
 
@@ -43,4 +43,4 @@ A maioria dos visitantes que adiciona algo ao carrinho não finaliza na primeira
 
 Nenhum desses pontos exige trocar de plataforma — exige tratar a loja Shopify como o que ela é: um produto digital que precisa ser desenhado, testado e otimizado, não só configurado uma vez e esquecido. A plataforma certa facilita a operação; quem converte é a loja bem construída em cima dela.
 
-Na **Lucerpy**, desenvolvemos e otimizamos lojas Shopify sob medida — veja o case da [Torqx Testing Equipment](/projetos/torqx) ou da [Weaver](/projetos/weaver), ou [fale com a gente](/contato) pra revisar o que pode estar travando a sua.
+Na **Lucerpy**, desenvolvemos e otimizamos lojas Shopify sob medida — veja o case da [Torqx Testing Equipment](/projetos/torqx) ou da [Weaver](/projetos/weaver), ou [fale com a gente](/contato) para revisar o que pode estar travando a sua.

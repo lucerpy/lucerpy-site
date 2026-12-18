@@ -8,7 +8,7 @@ image: "/blog/engenharia-prompt-ia.jpg"
 gradient: "linear-gradient(45deg, #2e1a52, #0C0D11)"
 ---
 
-"Engenharia de prompt" soa como um cargo inventado, mas é uma habilidade concreta: a diferença entre pedir algo pra uma IA generativa e pedir do jeito que ela consegue realmente entender e executar bem. Duas pessoas usando o mesmo modelo — [ChatGPT](https://openai.com/chatgpt/), Claude, Gemini, tanto faz — podem ter experiências completamente diferentes, e o motivo quase nunca é o modelo. É o prompt.
+"Engenharia de prompt" soa como um cargo inventado, mas é uma habilidade concreta: a diferença entre pedir algo para uma IA generativa e pedir do jeito que ela consegue realmente entender e executar bem. Duas pessoas usando o mesmo modelo — [ChatGPT](https://openai.com/chatgpt/), Claude, Gemini, tanto faz — podem ter experiências completamente diferentes, e o motivo quase nunca é o modelo. É o prompt.
 
 Isso importa além da curiosidade pessoal: toda automação de atendimento, todo chatbot, toda ferramenta interna que "usa IA" depende de um prompt bem escrito por trás. Prompt ruim não é feio — é a automação prometendo uma coisa e entregando outra.
 
@@ -46,6 +46,6 @@ Já escrevemos sobre a diferença entre um chatbot de árvore de decisão e uma 
 
 ## Conclusão
 
-Engenharia de prompt não é sobre encontrar uma "palavra mágica" que destrava respostas melhores — é sobre comunicar contexto, formato e limite com a mesma clareza que você usaria pra instruir um funcionário novo que nunca viu o seu negócio antes. Quem trata prompt como detalhe técnico menor costuma pagar por isso na forma de automação que decepciona.
+Engenharia de prompt não é sobre encontrar uma "palavra mágica" que destrava respostas melhores — é sobre comunicar contexto, formato e limite com a mesma clareza que você usaria para instruir um funcionário novo que nunca viu o seu negócio antes. Quem trata prompt como detalhe técnico menor costuma pagar por isso na forma de automação que decepciona.
 
-Na **Lucerpy**, construímos automações e chatbots com prompt pensado e testado pro seu negócio específico, não copiado de template genérico. Veja mais em nossos [serviços de automação](/servicos) ou [fale com a gente](/contato) pra entender o que faria sentido pro seu caso.
+Na **Lucerpy**, desenhamos automações e chatbots com prompt pensado para o seu negócio específico, não copiado de template genérico. Veja mais em nossos [serviços de automação](/servicos) ou [fale com a gente](/contato) para entender o que faria sentido para o seu caso.
