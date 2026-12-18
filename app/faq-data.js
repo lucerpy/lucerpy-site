@@ -6,7 +6,7 @@ export const faqs = [
   },
   {
     question: "Por que escolher a Lucerpy em vez de plataformas como Wix ou WordPress?",
-    answer: "Desenvolvemos aplicações com tecnologia moderna e código limpo. Isso garante carregamento instantâneo, segurança nativa, otimização SEO avançada e controle total sobre o design sem dependência de plugins pesados."
+    answer: "Desenvolvemos aplicações com tecnologia moderna e código limpo. Isso favorece carregamento rápido, segurança, otimização para SEO e controle total sobre o design sem dependência de plugins pesados."
   },
   {
     question: "Vocês realizam integrações com CRMs e sistemas de vendas?",

@@ -30,15 +30,11 @@ export default function EduardoSerpa() {
       meta="Landing page, portfólio pessoal"
       description={
         <>
-          Portfólio pessoal de Eduardo Serpa, fundador da Lucerpy: currículo, stack técnica, experiência profissional, projetos reais e automações publicadas em código aberto, tudo numa única página de rolagem. Veja o site no ar em{' '}
+          Portfólio pessoal de Eduardo Serpa, fundador da Lucerpy: currículo, stack técnica, experiência profissional, projetos e automações publicadas em código aberto, tudo numa única página de rolagem. Veja o site no ar em{' '}
             <a href="https://eduardo-serpa.vercel.app/" target="_blank" rel="noopener noreferrer">eduardo-serpa.vercel.app</a>.
         </>
       }
-      metrics={[
-        ["7 seções", "Sobre, stack, experiência, projetos, automações, formação e contato"],
-        ["8 repositórios", "Automações e integrações publicadas no GitHub"],
-        ["5 anos", "De experiência com Shopify traduzidos em currículo vivo"],
-      ]}
+      feito={["Currículo, stack, experiência, projetos e automações numa única página", "Linha do tempo com o trabalho técnico de cada posição", "Cases da Lucerpy com link direto", "Repositórios de integração preparados para portfólio"]}
       dir="/cases/eduardo-serpa"
       size={[1440,900]}
       edge={1}
@@ -53,7 +49,7 @@ export default function EduardoSerpa() {
         ["contato.jpeg","seção de contato","Aberto sobre o que está buscando","CLT ou PJ, remoto, híbrido ou presencial."],
       ]}
       heading="Um currículo que também é prova de trabalho"
-      lead="Em vez de um PDF estático, a página junta o histórico profissional com os próprios artefatos técnicos — código real, cases reais, stack real — como evidência de cada linha do currículo."
+      lead="Em vez de um PDF estático, a página junta o histórico profissional com os próprios artefatos técnicos — código, cases e stack — como evidência de cada linha do currículo."
       cta={["Precisa de um portfólio que prove o que você sabe fazer?", "Currículo em página não precisa ser PDF estático — pode ser prova de trabalho de verdade."]}
     />
   );

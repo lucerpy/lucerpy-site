@@ -1,4 +1,5 @@
 import styles from '../case.module.css';
+import Fatos from '../Fatos';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
 import CtaBand from '@/components/CtaBand/CtaBand';
@@ -100,22 +101,12 @@ export default function ConceitoMetais() {
         <div className="container">
           <p className={styles.meta}>E-commerce, Shopify, rebranding</p>
           <p className={styles.heroDescription}>
-            A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar. Migramos tudo para a Shopify com uma nova identidade visual, redesenhamos cada página e mapeamos cada URL antiga para o novo endereço, para a loja não perder o que já tinha conquistado no Google.
+            A Conceito Metais vende produtos de acessibilidade, torneiras, itens hospitalares e dispensers para obras, clínicas, escolas e residências. A loja antiga rodava em WordPress, com visual datado e um catálogo difícil de navegar.
           </p>
-          <div className={styles.metricsRow}>
-            <div className={styles.metric}>
-              <strong>Shopify</strong>
-              <span>Nova plataforma, saindo do WordPress</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>27 páginas</strong>
-              <span>Redesenhadas e migradas</span>
-            </div>
-            <div className={styles.metric}>
-              <strong>NBR 9050</strong>
-              <span>Linha de acessibilidade em destaque</span>
-            </div>
-          </div>
+          <Fatos
+            feito={["Migração da loja para a Shopify", "Nova identidade visual", "Redesign das páginas, da inicial ao carrinho", "Linha de acessibilidade NBR 9050 em destaque"]}
+            lado={['Tecnologias', ["Shopify", "Antes: WordPress"]]}
+          />
         </div>
       </section>
 
@@ -150,8 +141,8 @@ export default function ConceitoMetais() {
       <section className={styles.migrationSection}>
         <div className="container">
           <div className={styles.galleryHeader}>
-            <h2>Migração sem jogar fora o SEO</h2>
-            <p>Trocar de plataforma muda o formato de todas as URLs. Cada página da loja antiga (produtos, categorias, artigos e políticas) foi mapeada para o equivalente na Shopify. Alguns exemplos:</p>
+            <h2>Endereços antigos e novos</h2>
+            <p>Trocar de plataforma muda o formato das URLs. Alguns exemplos da loja antiga (produtos, categorias, artigos e políticas) e o equivalente na Shopify:</p>
           </div>
           <ul className={styles.migrationList}>
             {URL_MAP.map(([from, to]) => (
@@ -167,7 +158,7 @@ export default function ConceitoMetais() {
 
       <CtaBand
         title="Sua loja também precisa de uma nova plataforma?"
-        description="Migramos e-commerces para a Shopify com design sob medida, sem perder o tráfego que você já conquistou."
+        description="Migramos e-commerces para a Shopify com design sob medida."
         primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>

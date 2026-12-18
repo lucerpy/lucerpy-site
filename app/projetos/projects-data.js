@@ -11,7 +11,7 @@ export const SHOWCASE = [
     href: '/projetos/loren-metais',
     title: 'Loren Metais',
     meta: 'E-commerce · Loja Integrada',
-    description: 'Redesign completo da loja na Loja Integrada para fabricante de torneiras, barras de apoio e itens hospitalares, sem trocar de plataforma e sem mudar nenhuma URL.',
+    description: 'Redesign completo da loja na Loja Integrada para fabricante de torneiras, barras de apoio e itens hospitalares, sem trocar de plataforma.',
     image: '/cases/loren-metais/antes-depois/depois-inicio.jpg',
   },
   {
@@ -39,7 +39,7 @@ export const MORE = [
 
 // Exercícios autorais: sem cliente por trás.
 export const CONCEPTS = [
-  { title: 'Inventário de TI', meta: 'App', description: 'Dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.', image: '/cases/inventario-ti.jpg', href: '/projetos/inventario-ti' },
+  { title: 'Inventário de TI', meta: 'App', description: 'Dashboard para controle de ativos de TI, com gestão de colaboradores, kits de boas-vindas e devoluções.', image: '/cases/inventario-ti.jpg', href: '/projetos/inventario-ti' },
   { title: 'Prestige Imóveis', meta: 'Landing page', description: 'Portal imobiliário de alto padrão com busca por localização, tipo e faixa de preço, e vitrine de imóveis em destaque.', image: '/cases/imobiliario.jpg' },
   { title: 'Moraes & Associados', meta: 'Institucional', description: 'Presença digital sóbria e confiável para escritório de advocacia, com captação de consulta gratuita direto no hero.', image: '/cases/advocacia.jpg' },
   { title: 'Sorriso Vivo', meta: 'Site', description: 'Site para clínica odontológica com agendamento em destaque, prova social e indicadores de confiança logo no hero.', image: '/cases/estetica.jpg' },
