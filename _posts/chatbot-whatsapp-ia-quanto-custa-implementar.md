@@ -39,4 +39,4 @@ Outro fator é o volume de conteúdo que a IA precisa conhecer: um catálogo de 
 
 Não existe um preço único para "chatbot de WhatsApp" — existe o preço do problema específico que você quer resolver. Um menu de triagem simples pode custar uma fração de um atendimento com IA integrado ao CRM, e pode já resolver a parte mais repetitiva do atendimento. O primeiro passo não é escolher a tecnologia, é mapear o que hoje consome tempo da sua equipe sem precisar de julgamento humano.
 
-Na **Lucerpy**, oferecemos chatbots de atendimento no WhatsApp com IA, do menu simples ao fluxo integrado com CRM — sob medida para o volume e para complexidade real do seu negócio. Veja mais em nossos [serviços de automação](/servicos) ou [fale com a gente](/contato) para mapear o que faz sentido para o seu caso.
+Na **Lucerpy**, oferecemos chatbots de atendimento no WhatsApp com IA, do menu simples ao fluxo integrado com CRM — sob medida para o volume e para a complexidade real do seu negócio. Veja mais em nossos [serviços de automação](/servicos) ou [fale com a gente](/contato) para mapear o que faz sentido para o seu caso.
