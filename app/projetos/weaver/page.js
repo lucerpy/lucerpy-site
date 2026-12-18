@@ -35,7 +35,7 @@ export default function Weaver() {
       }
       metrics={[
         ["3", "Categorias de produto integradas"],
-        ["100%", "Identidade visual autoral"],
+        ["Autoral", "Identidade visual"],
         ["Editorial", "Blog de cultura street nativo da loja"],
       ]}
       dir="/cases/weaver"
@@ -48,7 +48,7 @@ export default function Weaver() {
         ["tela2.jpg","a voz das ruas"],
         ["tela3.jpg","curadoria de fotos","Curadoria visual como vitrine","Um mosaico de fotos reais de skatistas substitui o grid de produto."],
         ["tela4.jpg","catálogo de shapes","O catálogo, quando finalmente chega","Depois da cultura, os produtos entram com preço visível e chamada clara."],
-        ["tela5.jpg","blog de cultura street","Conteúdo editorial nativo da loja","Um blog sobre cultura street mantém o visitante voltando."],
+        ["tela5.jpg","blog de cultura street","Conteúdo editorial nativo da loja","Um blog sobre cultura street dentro da própria loja."],
       ]}
       heading="Vender produto contando uma cultura"
       lead="Quem compra streetwear compra identidade, não só peça de roupa. Cada seção da loja foi construída para reforçar a cena skate antes de empurrar o carrinho de compras."

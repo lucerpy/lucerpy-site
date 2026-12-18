@@ -90,11 +90,11 @@ export default function LorenMetais() {
         <div className="container">
           <p className={styles.meta}>E-commerce, Loja Integrada, redesign</p>
           <p className={styles.heroDescription}>
-            A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído. Refizemos o tema por completo, do cabeçalho à página de erro, sem trocar de plataforma.
+            A Loren Metais vende direto da fábrica torneiras, barras de apoio, itens hospitalares e dispensers para todo o Brasil. A loja já rodava na Loja Integrada e funcionava, mas o visual estava datado e poluído.
           </p>
           <Fatos
             feito={["Tema refeito, do cabeçalho à página de erro", "Desktop e celular", "Texto de SEO recolhido, produtos primeiro", "Busca que separa compra de cotação"]}
-            lado={['Tecnologias', ["Loja Integrada"]]}
+            lado={['Tecnologias', ["Loja Integrada", "Mesma plataforma de antes"]]}
           />
         </div>
       </section>
@@ -153,7 +153,7 @@ export default function LorenMetais() {
 
       <CtaBand
         title="Sua loja na Loja Integrada também merece um tema à altura?"
-        description="Redesenhamos lojas virtuais sem trocar de plataforma."
+        description="Refazemos o tema da sua loja virtual."
         primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>

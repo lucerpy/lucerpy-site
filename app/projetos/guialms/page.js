@@ -25,12 +25,12 @@ export default function GuiaLMS() {
       meta="Institucional"
       description={
         <>
-          Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico pra quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.
+          Portal editorial sobre plataformas de treinamento corporativo (LMS) — conteúdo técnico e estratégico para quem decide como capacitar um time, organizado em categorias que guiam desde a primeira pesquisa até a comparação de plataforma.
         </>
       }
       metrics={[
         ["6 seções", "Tendências, IA, Opinião, Design Instrucional e mais"],
-        ["Editorial", "Estrutura pensada pra leitura e pra conversão"],
+        ["Editorial", "Estrutura pensada para leitura e para conversão"],
       ]}
       dir="/cases/guialms"
       size={[1200,750]}
@@ -41,10 +41,10 @@ export default function GuiaLMS() {
         ["guialms-home.jpg","página inicial"],
         ["guialms-categories.jpg","categorias e newsletter"],
         ["guialms-article.jpg","página de artigo","Artigo com estrutura de autoridade","Autor identificado, categoria, tempo de leitura e compartilhamento fixo."],
-        ["guialms-content.jpg","conteúdo aprofundado","Profundidade organizada pra ser escaneada","Subtítulos, listas numeradas e destaques quebram textos longos em passos."],
+        ["guialms-content.jpg","conteúdo aprofundado","Profundidade organizada para ser escaneada","Subtítulos, listas numeradas e destaques quebram textos longos em passos."],
       ]}
       heading="Conteúdo que também vende"
-      lead="Um portal editorial não vive só de tráfego — cada seção foi pensada pra também gerar lead e apoiar a decisão de compra de quem está pesquisando LMS."
+      lead="Um portal editorial não vive só de tráfego — cada seção foi pensada para também gerar lead e apoiar a decisão de compra de quem está pesquisando LMS."
       cta={["Seu conteúdo já trabalha por você?", "Um portal editorial bem estruturado educa, gera autoridade e converte — tudo ao mesmo tempo."]}
     />
   );

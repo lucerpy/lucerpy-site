@@ -12,11 +12,10 @@
 
 ## Principais Serviços
 1. **UX/UI Design**: Interfaces focadas em usabilidade e taxa de conversão.
-2. **Sites & Landing Pages**: Desenvolvimento rápido em Next.js, 100% responsivo e otimizado para SEO.
+2. **Sites & Landing Pages**: Desenvolvimento rápido em Next.js, responsivo e otimizado para SEO.
 3. **Integrações & APIs**: Conexão entre sites, CRMs, ERPs e gateways de pagamento.
 4. **Automações**: Automação de fluxos de trabalho e nutrição de leads.
-5. **Consultoria Digital**: Diagnóstico e estratégia digital orientada a ROI.
-
+5. **Consultoria Digital**: Diagnóstico e estratégia digital.
 6. **E-commerce**: Implementação, migração e redesign de lojas virtuais em Shopify e Loja Integrada.
 
 ## Cases em Destaque

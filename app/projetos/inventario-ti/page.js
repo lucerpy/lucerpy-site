@@ -42,12 +42,12 @@ export default function InventarioTI() {
         ["tela1.jpg","painel geral"],
         ["tela2.jpg","gestão de ativos"],
         ["tela3.jpg","kits de boas-vindas","Onboarding de gente também é inventário","Estoque dos kits de boas-vindas com registro de saída por colaborador."],
-        ["tela4.jpg","histórico e atividade recente","Auditoria sem esforço","Toda movimentação fica registrada com data, colaborador e equipamento."],
+        ["tela4.jpg","histórico e atividade recente","Histórico de movimentação","Toda movimentação fica registrada com data, colaborador e equipamento."],
         ["tela5.jpg","versão para celular","Feito para ser usado do bolso","Cartões e gráficos se reorganizam em uma coluna no celular."],
       ]}
       heading="Controle completo, sem planilha"
       lead="Cada tela resolve uma dor real de quem gerencia parque de TI: onde está o equipamento, quem está com ele, e o que precisa de atenção agora."
-      cta={["Sua empresa também perde tempo com planilha?", "Sistemas internos como este resolvem dores específicas do seu negócio — vamos conversar sobre o que faria sentido pra você."]}
+      cta={["Sua empresa também perde tempo com planilha?", "Sistemas internos como este resolvem dores específicas do seu negócio — vamos conversar sobre o que faria sentido para você."]}
     />
   );
 }

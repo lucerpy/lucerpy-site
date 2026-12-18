@@ -63,7 +63,7 @@ A Loja Integrada é uma plataforma brasileira muito popular entre pequenas e mé
 - O tema padrão envelhece rápido. Sem um layout personalizado, muitas lojas ficam parecidas e poluídas.
 - Para necessidades muito específicas, a personalização exige quem conheça bem a estrutura do tema.
 
-Um exemplo é a [Loren Metais](/projetos/loren-metais): a loja já funcionava na Loja Integrada, mas o visual estava datado. Refizemos o tema inteiro, do cabeçalho à página de erro, sem trocar de plataforma.
+Um exemplo é a [Loren Metais](/projetos/loren-metais): a loja já funcionava na Loja Integrada, mas o visual estava datado. Refizemos o tema, sem trocar de plataforma.
 
 ![Página de produto da Loren Metais na Loja Integrada, com cálculo de frete e botão de adicionar ao carrinho](/cases/loren-metais/antes-depois/depois-produto.jpg)
 

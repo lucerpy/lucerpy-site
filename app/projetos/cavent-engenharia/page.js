@@ -34,7 +34,6 @@ export default function CaventEngenharia() {
         </>
       }
       feito={["Redesign completo do site institucional", "Diferenciais técnicos apresentados com clareza", "Serviços com a foto da obra real", "Portfólio com nome do cliente e escopo", "Linha do tempo da empresa"]}
-      lado={["Nas telas", ["Página inicial", "Comparativo com o mercado comum", "Serviços de engenharia", "Portfólio de projetos", "Linha do tempo institucional"]]}
       dir="/cases/cavent"
       size={[1830,1144]}
       edge={1}

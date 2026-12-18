@@ -369,6 +369,11 @@
   font-size: 1.125rem;
 }
 
+@media (min-width: 992px) {
+  .factsSolo { grid-template-columns: minmax(0, 1fr); }
+  .factsSolo .factsMain { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); }
+}
+
 .factsMain li {
   font-family: var(--font-heading);
   font-weight: 700;
