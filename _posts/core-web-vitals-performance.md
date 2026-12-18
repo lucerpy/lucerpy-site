@@ -12,7 +12,7 @@ Rodar o site no PageSpeed Insights e ver uma nota vermelha é frustrante — pri
 
 ## As três métricas, sem economês
 
-**LCP (Largest Contentful Paint)** mede quanto tempo leva até o maior elemento visível da página (geralmente uma imagem grande ou o título principal) aparecer na tela. Se o LCP é alto, o visitante fica olhando para uma tela em branco ou incompleta por tempo demais — e boa parte desiste antes mesmo de ver do que se trata o site.
+**LCP (Largest Contentful Paint)** mede quanto tempo leva até o maior elemento visível da página (geralmente uma imagem grande ou o título principal) aparecer na tela. Se o LCP é alto, o visitante fica olhando para uma tela em branco ou incompleta por tempo demais — e há quem desista antes mesmo de ver do que se trata o site.
 
 **INP (Interaction to Next Paint)** mede quanto tempo o site demora para reagir depois que alguém clica em algo — um botão, um menu, um campo de formulário. INP alto é aquela sensação de "cliquei e não aconteceu nada", que faz a pessoa clicar de novo, ou simplesmente ir embora achando que o site travou.
 
@@ -44,6 +44,6 @@ Sites lentos tendem a ter taxa de rejeição mais alta — a chance de o visitan
 
 ## Conclusão
 
-Core Web Vitals não é sobre perseguir uma nota perfeita por vaidade — é sobre garantir que ninguém desista do seu site antes de conhecer o que você oferece. As métricas existem justamente para tornar mensurável algo que antes era só "sensação" de lentidão.
+Core Web Vitals não é sobre perseguir uma nota perfeita por vaidade — é sobre reduzir a chance de o visitante desistir do seu site antes de conhecer o que você oferece. As métricas existem justamente para tornar mensurável algo que antes era só "sensação" de lentidão.
 
 Na **Lucerpy**, tratamos performance como parte do processo de design, não como um ajuste de última hora. Se o seu site está tirando nota baixa e você não sabe por onde começar, [fale com a gente](/contato) ou veja como trabalhamos em [desenvolvimento web](/servicos).

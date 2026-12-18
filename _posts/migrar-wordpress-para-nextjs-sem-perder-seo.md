@@ -40,6 +40,6 @@ Registre as métricas de [Core Web Vitals](/blog/core-web-vitals-performance) do
 
 ## Conclusão
 
-Migrar de WordPress para Next.js sem perder SEO não é sobre sorte — é sobre não pular nenhuma das etapas de transferência de sinal que o Google usa para entender que o site novo é a continuação do antigo, não um site diferente. Feito com esse cuidado, a migração costuma trazer ganho de posição no médio prazo, não perda.
+Migrar de WordPress para Next.js sem perder SEO não é sobre sorte — é sobre não pular nenhuma das etapas de transferência de sinal que o Google usa para entender que o site novo é a continuação do antigo, não um site diferente. Feita com esse cuidado, a migração busca manter o que o site já conquistou.
 
 Na **Lucerpy**, cuidamos de sites e lojas virtuais — veja [os cases](/projetos) ou [fale com a nossa equipe](/contato) para planejar a sua.
