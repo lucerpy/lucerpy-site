@@ -2,7 +2,7 @@ import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Rodape/Rodape";
-import PageTransition from "@/components/PageTransition";
+import BolaTransicao from "@/components/Bola/BolaTransicao";
 import WhatsAppButton from "@/components/WhatsAppButton/WhatsAppButton";
 import CookieConsent from "@/components/CookieConsent/CookieConsent";
 import { LogoRevealProvider } from "@/components/Logo/LogoRevealContext";
@@ -227,7 +227,7 @@ export default function RootLayout({ children }) {
         <CookieConsent />
         <LogoRevealProvider>
           <Navbar />
-          <main id="conteudo" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
+          <main id="conteudo" tabIndex={-1}><BolaTransicao ignorar="^/projetos/[^/]+/?$">{children}</BolaTransicao></main>
           <Footer />
           <WhatsAppButton />
         </LogoRevealProvider>

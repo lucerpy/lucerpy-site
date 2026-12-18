@@ -1,0 +1,15 @@
+/* Camada da transição: uma folha da cor da bola, recortada em círculo (clip-path).
+   Cor: --bola-cor (padrão --color-primary). Nada aqui depende do desenho da página. */
+.camada {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  background: var(--bola-cor, var(--color-primary, #ccec7b));
+  clip-path: circle(0px at 50% 50%);
+  pointer-events: none;
+}
+
+.ativa {
+  display: block;
+}

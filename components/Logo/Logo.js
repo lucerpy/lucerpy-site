@@ -55,6 +55,7 @@ export default function Logo({ className }) {
             animation instead of no-opping on an already-applied class. */}
         <span
           key={bounceKey}
+          data-bola-destino
           className={`${styles.logoDot} ${bounced ? styles.logoDotBounce : ''}`}
         />
       </span>
