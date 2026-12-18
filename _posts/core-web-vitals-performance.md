@@ -20,7 +20,7 @@ Rodar o site no PageSpeed Insights e ver uma nota vermelha é frustrante — pri
 
 Juntas, essas três métricas formam os [Core Web Vitals](https://web.dev/articles/vitals) — o conjunto de sinais de experiência de página que o Google usa como parte do algoritmo de busca desde 2021.
 
-![Painel de análise de performance mostrando gráficos de tempo de carregamento e taxa de rejeição](/blog/inline-analytics-dashboard.jpg)
+![Painel de análise de performance mostrando gráficos de tempo de carregamento e taxa de rejeição](/blog/inline-analytics-dashboard.avif)
 
 ## Por que o Google se importa com isso
 
@@ -32,7 +32,7 @@ Na prática, os vilões mais comuns são sempre os mesmos: imagens não otimizad
 
 A escolha da própria tecnologia por trás do site também pesa bastante nisso — como já comparamos em [Next.js vs. WordPress](/blog/nextjs-vs-wordpress-qual-escolher), plataformas com dezenas de plugins acumulam esse tipo de gargalo com muito mais facilidade do que uma stack pensada para performance desde a base.
 
-![Velocímetro de carro representando velocidade e performance](/blog/inline-speed-gauge.jpg)
+![Velocímetro de carro representando velocidade e performance](/blog/inline-speed-gauge.avif)
 
 ## Como medir de verdade
 
