@@ -29,7 +29,7 @@ Não achei nenhum site com a bolinha lima cobrindo a tela na transição: isso s
 ## Cuidados
 
 - Vários mostram aviso de cookies por cima: ignore na hora de olhar o layout.
-- Não vi esses sites em celular, só a 1440; falta conferir antes de copiar qualquer coisa.
+- Celular a 390 conferido na seção abaixo; velocidade em aparelho fraco não foi medida.
 - Nenhum texto, imagem ou marca deles deve ser copiado: só a ideia de estrutura.
 
 ## Celular (390x844, toque) — visto em 18/12/2026
