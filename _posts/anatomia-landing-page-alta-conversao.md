@@ -1,7 +1,7 @@
 ---
 title: "Anatomia de uma landing page que converte: elemento por elemento"
 seoTitle: "Anatomia de uma landing page que converte"
-description: "Do título à prova social, cada seção de uma landing page tem um trabalho específico. Veja a estrutura testada que leva o visitante até o clique."
+description: "Do título à prova social, cada seção de uma landing page tem um trabalho específico. Veja a estrutura que leva o visitante até o clique."
 date: "2026-08-15"
 tag: "CONVERSÃO"
 image: "/blog/anatomia-landing-page-alta-conversao.jpg"
@@ -42,10 +42,10 @@ Uma landing page linda que demora quatro segundos para carregar já perdeu uma f
 
 ## Testando a estrutura
 
-Estrutura testada não significa fórmula engessada — significa que cada elemento tem uma hipótese clara por trás (por que essa prova social, por que esse CTA, por que esse formulário tem só três campos) e pode ser testado e ajustado com dados reais de conversão, não só com opinião interna. Como já discutimos em [por que o seu site afasta clientes](/blog/por-que-seu-site-afasta-clientes), design bonito sem estratégia por trás raramente sustenta resultado no longo prazo.
+Uma estrutura conhecida não significa fórmula engessada — significa que cada elemento tem uma hipótese clara por trás (por que essa prova social, por que esse CTA, por que esse formulário tem só três campos) e pode ser testado e ajustado com dados reais de conversão, não só com opinião interna. Como já discutimos em [por que o seu site afasta clientes](/blog/por-que-seu-site-afasta-clientes), design bonito sem estratégia por trás raramente sustenta resultado no longo prazo.
 
 ## Conclusão
 
-Uma landing page de alta conversão não é sorte nem só estética — é a soma de decisões específicas em cada seção, cada uma resolvendo uma objeção ou reforçando um motivo pra continuar. Quando falta uma peça dessa estrutura, a conversão cai, mesmo que o design pareça ótimo à primeira vista.
+Uma landing page de alta conversão não é sorte nem só estética — é a soma de decisões específicas em cada seção, cada uma resolvendo uma objeção ou reforçando um motivo para continuar. Quando falta uma peça dessa estrutura, a conversão cai, mesmo que o design pareça ótimo à primeira vista.
 
-Na **Lucerpy**, construímos landing pages com essa estrutura testada desde a primeira versão, já otimizadas para performance e conversão. Veja nossos [serviços de sites e landing pages](/servicos) ou [fale com a nossa equipe](/contato) para começar a sua.
+Na **Lucerpy**, criamos landing pages com essa estrutura, pensadas para performance e conversão desde a primeira versão. Veja nossos [serviços de sites e landing pages](/servicos) ou [fale com a nossa equipe](/contato) para começar a sua.

@@ -1,14 +1,14 @@
 ---
 title: "GEO: como aparecer nas respostas do ChatGPT, Perplexity e do Google AI Overviews"
 seoTitle: "GEO: como aparecer nas respostas do ChatGPT e Google"
-description: "A busca está mudando: cada vez mais gente pergunta pra uma IA em vez de digitar no Google. Entenda o que é GEO e como preparar seu site para ser citado."
+description: "A busca está mudando: cada vez mais gente pergunta para uma IA em vez de digitar no Google. Entenda o que é GEO e como preparar seu site para ser citado."
 date: "2026-08-16"
 tag: "IA"
 image: "/blog/geo-otimizacao-para-ia.jpg"
 gradient: "linear-gradient(45deg, #4a2e0a, #0C0D11)"
 ---
 
-Cada vez mais gente não digita mais uma busca no Google e clica em dez links azuis — pergunta direto para o [ChatGPT](https://openai.com/chatgpt/), para o Perplexity, ou lê a resposta que o próprio Google já monta no topo da página através do AI Overviews. A pergunta que toda empresa deveria estar se fazendo agora não é só "meu site aparece bem no Google?", mas também **"minha empresa é citada quando alguém pergunta pra uma IA sobre o que eu ofereço?"**
+Hoje há quem não digite uma busca no Google para clicar em dez links azuis — pergunta direto para o [ChatGPT](https://openai.com/chatgpt/), para o Perplexity, ou lê a resposta que o próprio Google já monta no topo da página através do AI Overviews. A pergunta que toda empresa deveria estar se fazendo agora não é só "meu site aparece bem no Google?", mas também **"minha empresa é citada quando alguém pergunta para uma IA sobre o que eu ofereço?"**
 
 Esse é o território do GEO — *Generative Engine Optimization* — a versão mais recente da eterna corrida para ser encontrado, agora adaptada para um jeito de buscar informação que não depende de uma lista de links.
 
@@ -16,7 +16,7 @@ Esse é o território do GEO — *Generative Engine Optimization* — a versão 
 
 ## GEO não substitui SEO, ele se apoia nele
 
-Boa notícia: tudo que já é fundamento de SEO técnico sólido — site rápido, conteúdo bem estruturado, HTML semântico, dados estruturados — continua sendo a base que os motores de busca com IA usam pra entender do que se trata uma página. GEO não é um conjunto de regras totalmente novo, é uma camada adicional de clareza em cima do que já deveria estar bem feito.
+Boa notícia: tudo que já é fundamento de SEO técnico sólido — site rápido, conteúdo bem estruturado, HTML semântico, dados estruturados — continua sendo a base que os motores de busca com IA usam para entender do que se trata uma página. GEO não é um conjunto de regras totalmente novo, é uma camada adicional de clareza em cima do que já deveria estar bem feito.
 
 ## Como os modelos de IA "leem" a web
 

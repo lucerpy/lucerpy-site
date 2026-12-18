@@ -8,7 +8,7 @@ image: "/blog/migrar-wordpress-para-nextjs.jpg"
 gradient: "linear-gradient(45deg, #1a2438, #0C0D11)"
 ---
 
-Depois de decidir trocar de tecnologia — como detalhamos em [Next.js vs WordPress: qual a melhor escolha para a sua empresa?](/blog/nextjs-vs-wordpress-qual-escolher) — vem a parte que trava a maioria das migrações: o medo real de perder posições que levaram anos pra conquistar. Esse medo é legítimo. Migração malfeita derruba tráfego de fato. Mas migração bem planejada não é sobre torcer para o Google reconhecer seu site novo — é sobre entregar a ele os sinais certos, na ordem certa.
+Depois de decidir trocar de tecnologia — como detalhamos em [Next.js vs WordPress: qual a melhor escolha para a sua empresa?](/blog/nextjs-vs-wordpress-qual-escolher) — vem a parte que trava a maioria das migrações: o medo real de perder posições que levaram anos para conquistar. Esse medo é legítimo. Migração malfeita derruba tráfego de fato. Mas migração bem planejada não é sobre torcer para o Google reconhecer seu site novo — é sobre entregar a ele os sinais certos, na ordem certa.
 
 ## 1. Mapear cada URL antes de tocar em qualquer coisa
 
@@ -16,7 +16,7 @@ Antes de escrever uma linha de código no site novo, exporte a lista completa de
 
 ## 2. Redirecionamentos 301, não 302, e nunca em cadeia
 
-Cada URL antiga que muda de endereço precisa de um redirecionamento 301 (permanente) direto para o novo endereço — nunca um 302 (temporário), que não transfere a mesma autoridade de SEO, e nunca uma cadeia de redirecionamentos (A → B → C), que perde força a cada salto e deixa o rastreamento mais lento. No Next.js, isso se configura de forma nativa no `next.config`, sem depender de plugin.
+Cada URL antiga que muda de endereço precisa de um redirecionamento 301 (permanente) direto para o novo endereço. Para mudança definitiva, a escolha certa é o 301: o 302 é para mudança temporária e, segundo o [Google](https://developers.google.com/search/docs/crawling-indexing/301-redirects), os temporários mantêm a página antiga nos resultados. Evite também cadeias de redirecionamentos (A → B → C): aponte sempre para o destino final, o que deixa o rastreamento mais simples. No Next.js, isso se configura de forma nativa no `next.config`, sem depender de plugin.
 
 ![Editor de código aberto em laptop, tela escura com sintaxe colorida](/blog/migracao-codigo.avif)
 
@@ -26,7 +26,7 @@ Título, meta description, Open Graph e JSON-LD de cada tipo de página (posts, 
 
 ## 4. Sitemap novo, submetido no dia do lançamento
 
-Gere o sitemap.xml do site novo e submeta no Google Search Console assim que o DNS apontar pro ar — quanto antes o Google rastrear a nova estrutura com os redirecionamentos já ativos, mais rápido a transferência de autoridade se consolida. Não espere o tráfego cair pra agir.
+Gere o sitemap.xml do site novo e submeta no Google Search Console assim que o DNS apontar para o ar — quanto antes o Google rastrear a nova estrutura com os redirecionamentos já ativos, mais rápido a transferência de autoridade se consolida. Não espere o tráfego cair para agir.
 
 ## 5. Preservar conteúdo e imagens que já rankeiam
 
@@ -40,6 +40,6 @@ Registre as métricas de [Core Web Vitals](/blog/core-web-vitals-performance) do
 
 ## Conclusão
 
-Migrar de WordPress para Next.js sem perder SEO não é sobre sorte — é sobre não pular nenhuma das etapas de transferência de sinal que o Google usa pra entender que o site novo é a continuação do antigo, não um site diferente. Feito com esse cuidado, a migração costuma trazer ganho de posição no médio prazo, não perda.
+Migrar de WordPress para Next.js sem perder SEO não é sobre sorte — é sobre não pular nenhuma das etapas de transferência de sinal que o Google usa para entender que o site novo é a continuação do antigo, não um site diferente. Feito com esse cuidado, a migração costuma trazer ganho de posição no médio prazo, não perda.
 
 Na **Lucerpy**, cuidamos de sites e lojas virtuais — veja [os cases](/projetos) ou [fale com a nossa equipe](/contato) para planejar a sua.

@@ -12,11 +12,11 @@ Rodar o site no PageSpeed Insights e ver uma nota vermelha é frustrante — pri
 
 ## As três métricas, sem economês
 
-**LCP (Largest Contentful Paint)** mede quanto tempo leva até o maior elemento visível da página (geralmente uma imagem grande ou o título principal) aparecer na tela. Se o LCP é alto, o visitante fica olhando pra uma tela em branco ou incompleta por tempo demais — e boa parte desiste antes mesmo de ver do que se trata o site.
+**LCP (Largest Contentful Paint)** mede quanto tempo leva até o maior elemento visível da página (geralmente uma imagem grande ou o título principal) aparecer na tela. Se o LCP é alto, o visitante fica olhando para uma tela em branco ou incompleta por tempo demais — e boa parte desiste antes mesmo de ver do que se trata o site.
 
 **INP (Interaction to Next Paint)** mede quanto tempo o site demora para reagir depois que alguém clica em algo — um botão, um menu, um campo de formulário. INP alto é aquela sensação de "cliquei e não aconteceu nada", que faz a pessoa clicar de novo, ou simplesmente ir embora achando que o site travou.
 
-**CLS (Cumulative Layout Shift)** mede o quanto os elementos da página "pulam" de lugar enquanto carregam — aquele clássico botão que muda de posição bem na hora em que você ia clicar, e você acaba clicando em outra coisa por engano. Isso não é só irritante, é a causa mais comum de cliques acidentais em anúncios ou links errados.
+**CLS (Cumulative Layout Shift)** mede o quanto os elementos da página "pulam" de lugar enquanto carregam — aquele clássico botão que muda de posição bem na hora em que você ia clicar, e você acaba clicando em outra coisa por engano. Isso não é só irritante, pode levar a cliques acidentais em anúncios ou links errados.
 
 Juntas, essas três métricas formam os [Core Web Vitals](https://web.dev/articles/vitals) — o conjunto de sinais de experiência de página que o Google usa como parte do algoritmo de busca desde 2021.
 
@@ -24,7 +24,7 @@ Juntas, essas três métricas formam os [Core Web Vitals](https://web.dev/articl
 
 ## Por que o Google se importa com isso
 
-O objetivo declarado do Google é entregar os melhores resultados possíveis pra quem busca — e um site que demora, trava ou pula na tela é uma má experiência, independente de quão bom seja o conteúdo. Sites com boas métricas de Core Web Vitals têm uma vantagem competitiva real no ranqueamento, especialmente quando concorrem com páginas de qualidade de conteúdo parecida.
+O objetivo declarado do Google é entregar os melhores resultados possíveis para quem busca — e um site que demora, trava ou pula na tela é uma má experiência, independente de quão bom seja o conteúdo. Sites com boas métricas de Core Web Vitals têm uma vantagem competitiva real no ranqueamento, especialmente quando concorrem com páginas de qualidade de conteúdo parecida.
 
 ## O que costuma derrubar a nota
 
@@ -40,7 +40,7 @@ O [PageSpeed Insights](https://developers.google.com/speed/pagespeed/insights/) 
 
 ## O impacto real na conversão
 
-Não é coincidência que sites lentos tenham taxa de rejeição mais alta — já é praticamente senso comum que a paciência do usuário despenca conforme o tempo de carregamento sobe, como descrevemos em [por que o seu site afasta clientes](/blog/por-que-seu-site-afasta-clientes). Performance técnica não é um detalhe de bastidor: é parte do design da experiência, tão importante quanto a cor do botão ou o texto do CTA.
+Sites lentos tendem a ter taxa de rejeição mais alta — a chance de o visitante sair cresce conforme o tempo de carregamento sobe, como descrevemos em [por que o seu site afasta clientes](/blog/por-que-seu-site-afasta-clientes). Performance técnica não é um detalhe de bastidor: é parte do design da experiência, tão importante quanto a cor do botão ou o texto do CTA.
 
 ## Conclusão
 
