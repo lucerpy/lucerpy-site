@@ -1,7 +1,7 @@
 ---
 title: "O boss de MIR5 controlado por IA e o que isso ensina sobre automação de verdade"
 seoTitle: "O boss de MIR5 com IA e a lição para automação"
-description: "Asterion, o primeiro boss de jogo movido por IA real, aprende a cada batalha e muda de estratégia. O mesmo princípio separa automação boa de chatbot decorado."
+description: "Asterion, boss de MIR5 movido por IA, aprende com encontros anteriores e se adapta aos jogadores. O mesmo princípio separa automação boa de chatbot decorado."
 date: "2026-09-05"
 tag: "IA"
 image: "/blog/ia-nos-jogos-boss-mir5.jpg"
@@ -12,7 +12,7 @@ Todo boss de jogo, até pouco tempo atrás, seguia um roteiro. Depois de algumas
 
 ## Quem é Asterion
 
-Em MIR5, o boss final da primeira fase se chama **Asterion**, e é um chefe controlado por IA, anunciado em parceria com a NVIDIA e construído sobre a [NVIDIA ACE](https://www.nvidia.com/en-us/geforce/news/nvidia-ace-autonomous-ai-companions-pubg-naraka-bladepoint/) — tecnologia que a NVIDIA também mostrou em jogos como PUBG e Naraka, para dar comportamento autônomo a personagens. Segundo o anúncio, o diferencial de Asterion é simples de entender e difícil de enfrentar: ele analisa a composição do grupo de jogadores, a posição de cada um e o histórico de batalhas anteriores, e ajusta a estratégia em tempo real. Se um ataque de fogo já foi bloqueado por escudo antes, ele muda de tática e passa a mirar quem está curando o grupo ou tentando recuar.
+Em MIR5, o boss final da primeira fase se chama **Asterion**, e é um chefe controlado por IA, anunciado em parceria com a NVIDIA e construído sobre a [NVIDIA ACE](https://www.nvidia.com/en-us/geforce/news/nvidia-ace-autonomous-ai-companions-pubg-naraka-bladepoint/) — tecnologia que a NVIDIA também mostrou em jogos como PUBG e Naraka, para dar comportamento autônomo a personagens. A NVIDIA descreve chefes que aprendem com encontros anteriores e se adaptam às táticas e habilidades dos jogadores — e é isso que torna Asterion difícil de decorar.
 
 Ou seja: a mesma estratégia dificilmente funciona duas vezes. Não existe "padrão para decorar" — existe um oponente que está, literalmente, aprendendo com você enquanto luta.
 
