@@ -41,7 +41,7 @@ A Shopify é uma das maiores plataformas de e-commerce do mundo e tem o ecossist
 - Apps pagos se acumulam e aumentam o custo mensal. Vale revisar periodicamente o que ainda é usado.
 - Algumas integrações com o ecossistema brasileiro (ERPs, transportadoras, gateways) dependem de apps de terceiros.
 
-Foi para a Shopify que migramos a [Conceito Metais](/projetos/conceito-metais), que saiu de uma loja em WordPress: nova identidade visual, catálogo reorganizado e cada URL antiga mapeada para o novo endereço, para não perder o tráfego orgânico.
+Foi para a Shopify que migramos a [Conceito Metais](/projetos/conceito-metais), que saiu de uma loja em WordPress: nova identidade visual, catálogo reorganizado e endereços antigos que conferimos levando ao novo.
 
 ![Página de produto da Conceito Metais na Shopify, com selo NBR 9050 e botão de solicitar cotação](/cases/conceito-metais/antes-depois/depois-produto.jpg)
 
@@ -63,7 +63,7 @@ A Loja Integrada é uma plataforma brasileira muito popular entre pequenas e mé
 - O tema padrão envelhece rápido. Sem um layout personalizado, muitas lojas ficam parecidas e poluídas.
 - Para necessidades muito específicas, a personalização exige quem conheça bem a estrutura do tema.
 
-Um exemplo é a [Loren Metais](/projetos/loren-metais): a loja já funcionava na Loja Integrada, mas o visual estava datado. Refizemos o tema inteiro, do cabeçalho à página de erro, sem trocar de plataforma e sem mudar nenhuma URL.
+Um exemplo é a [Loren Metais](/projetos/loren-metais): a loja já funcionava na Loja Integrada, mas o visual estava datado. Refizemos o tema inteiro, do cabeçalho à página de erro, sem trocar de plataforma.
 
 ![Página de produto da Loren Metais na Loja Integrada, com cálculo de frete e botão de adicionar ao carrinho](/cases/loren-metais/antes-depois/depois-produto.jpg)
 

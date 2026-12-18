@@ -60,8 +60,8 @@ const COMPARISONS = [
   {
     slug: 'obras',
     label: 'Obras finalizadas',
-    title: 'Obras finalizadas com números que geram confiança',
-    text: "Hero com os números da empresa e cards por segmento.",
+    title: 'Obras finalizadas em destaque, por segmento',
+    text: "Hero com os números que a própria loja mostra e cards por segmento.",
   },
   {
     slug: '404',
@@ -153,7 +153,7 @@ export default function LorenMetais() {
 
       <CtaBand
         title="Sua loja na Loja Integrada também merece um tema à altura?"
-        description="Redesenhamos lojas virtuais sem trocar de plataforma e sem tirar a operação do ar."
+        description="Redesenhamos lojas virtuais sem trocar de plataforma."
         primary={{ href: '/contato', label: 'Falar com a equipe' }}
       />
     </article>
