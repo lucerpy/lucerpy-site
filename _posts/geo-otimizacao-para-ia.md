@@ -12,7 +12,7 @@ Cada vez mais gente não digita mais uma busca no Google e clica em dez links az
 
 Esse é o território do GEO — *Generative Engine Optimization* — a versão mais recente da eterna corrida para ser encontrado, agora adaptada para um jeito de buscar informação que não depende de uma lista de links.
 
-![Celular mostrando o aplicativo do ChatGPT na tela](/blog/inline-chatgpt-phone.jpg)
+![Celular mostrando o aplicativo do ChatGPT na tela](/blog/inline-chatgpt-phone.avif)
 
 ## GEO não substitui SEO, ele se apoia nele
 
@@ -32,7 +32,7 @@ Diferente de um usuário navegando visualmente, os sistemas por trás de respost
 
 **Autoridade externa ainda conta.** Ser citado, linkado ou mencionado por outras fontes relevantes continua sinalizando confiabilidade — para buscadores tradicionais e para os sistemas de IA generativa.
 
-![Mão escrevendo em um caderno ao lado de um notebook aberto](/blog/inline-writing-content.jpg)
+![Mão escrevendo em um caderno ao lado de um notebook aberto](/blog/inline-writing-content.avif)
 
 ## O que não mudou (e nunca muda)
 

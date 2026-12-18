@@ -16,7 +16,7 @@ Em MIR5, o próximo jogo da franquia, o boss final da primeira fase se chama **A
 
 Ou seja: a mesma estratégia dificilmente funciona duas vezes. Não existe "padrão pra decorar" — existe um oponente que está, literalmente, aprendendo com você enquanto luta.
 
-![Asterion, o boss de IA de MIR5, apresentado como "Lord of the Void"](/blog/asterion-boss-mir5-wemade.jpg)
+![Asterion, o boss de IA de MIR5, apresentado como "Lord of the Void"](/blog/asterion-boss-mir5-wemade.avif)
 
 *Imagem: divulgação Wemade Next / NVIDIA.*
 

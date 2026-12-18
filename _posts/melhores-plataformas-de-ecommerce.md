@@ -43,7 +43,7 @@ A Shopify é uma das maiores plataformas de e-commerce do mundo e tem o ecossist
 
 Foi para a Shopify que migramos a [Conceito Metais](/projetos/conceito-metais), que saiu de uma loja em WordPress: nova identidade visual, catálogo reorganizado e cada URL antiga mapeada para o novo endereço, para não perder o tráfego orgânico.
 
-![Página de produto da Conceito Metais na Shopify, com selo NBR 9050 e botão de solicitar cotação](/cases/conceito-metais/antes-depois/depois-produto.jpg)
+![Página de produto da Conceito Metais na Shopify, com selo NBR 9050 e botão de solicitar cotação](/cases/conceito-metais/antes-depois/depois-produto.avif)
 
 ## 2. Loja Integrada
 
@@ -65,7 +65,7 @@ A Loja Integrada é uma plataforma brasileira muito popular entre pequenas e mé
 
 Um exemplo é a [Loren Metais](/projetos/loren-metais): a loja já funcionava na Loja Integrada, mas o visual estava datado. Refizemos o tema inteiro, do cabeçalho à página de erro, sem trocar de plataforma e sem mudar nenhuma URL.
 
-![Página de produto da Loren Metais na Loja Integrada, com cálculo de frete e botão de adicionar ao carrinho](/cases/loren-metais/antes-depois/depois-produto.jpg)
+![Página de produto da Loren Metais na Loja Integrada, com cálculo de frete e botão de adicionar ao carrinho](/cases/loren-metais/antes-depois/depois-produto.avif)
 
 ## 3. Nuvemshop
 

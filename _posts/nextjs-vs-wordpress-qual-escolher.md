@@ -12,7 +12,7 @@ Na hora de criar a presença digital da sua empresa, uma das primeiras decisões
 
 Não existe resposta certa para todo mundo — existe a tecnologia certa para o seu objetivo de negócio. Este artigo compara os dois cenários nos pontos que realmente importam para quem decide.
 
-![Notebook com o logo do WordPress na tela](/blog/inline-wordpress-laptop.jpg)
+![Notebook com o logo do WordPress na tela](/blog/inline-wordpress-laptop.avif)
 
 ## 1. Desempenho e Core Web Vitals (velocidade extrema)
 
@@ -22,7 +22,7 @@ Sites em Next.js geram HTML estático pré-renderizado (SSG/SSR), carregando de 
 
 No WordPress, páginas carregadas com dezenas de plugins acabam gerando layout shifts (CLS alto) e tempo de resposta elevado (TTFB), custando posições valiosas nas pesquisas e aumentando a taxa de rejeição — especialmente em conexões móveis, onde cada plugin extra pesa ainda mais.
 
-![Painel de análise de performance com gráficos de carregamento](/blog/inline-analytics-dashboard.jpg)
+![Painel de análise de performance com gráficos de carregamento](/blog/inline-analytics-dashboard.avif)
 
 ## 2. Segurança e vulnerabilidades
 

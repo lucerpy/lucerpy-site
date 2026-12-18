@@ -16,7 +16,7 @@ Se o seu negócio depende de clientes de uma região específica — loja físic
 
 Antes de qualquer outra coisa, verifique se sua empresa tem um [Perfil da Empresa no Google](https://support.google.com/business/) (antigo Google Meu Negócio) reivindicado e completo. Isso inclui endereço correto, categoria certa, horário de funcionamento atualizado, fotos reais do local e, principalmente, respostas às perguntas e avaliações que aparecem por lá. É esse perfil que alimenta o mapa e o painel lateral que aparece nas buscas locais — sem ele, praticamente não existe SEO local possível.
 
-![Pin do Google Maps sobre um cartão de papel](/blog/inline-google-maps-pin.jpg)
+![Pin do Google Maps sobre um cartão de papel](/blog/inline-google-maps-pin.avif)
 
 ## 2. NAP consistente: nome, endereço e telefone iguais em todo lugar
 
@@ -26,7 +26,7 @@ NAP é a sigla para *Name, Address, Phone*. Parece bobo, mas é um dos fatores q
 
 Empresas com mais avaliações recentes e bem respondidas tendem a aparecer melhor posicionadas nos resultados locais. Vale criar o hábito de pedir avaliação para clientes satisfeitos logo após a entrega do serviço (o momento em que a experiência ainda está fresca), e — igualmente importante — responder tanto avaliações positivas quanto negativas com atenção real, não com respostas genéricas copiadas e coladas.
 
-![Cinco estrelas representando avaliações de clientes](/blog/inline-star-rating.jpg)
+![Cinco estrelas representando avaliações de clientes](/blog/inline-star-rating.avif)
 
 ## 4. Conteúdo com contexto geográfico de verdade
 
