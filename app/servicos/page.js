@@ -35,7 +35,7 @@ const SERVICES = [
   {
     bloco: 'Automações & CRMs',
     title: 'Automações',
-    description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que economizam horas da sua equipe todo mês sem aumentar headcount.',
+    description: 'Chatbot de atendimento no WhatsApp com IA, integrações e fluxos automatizados que reduzem o trabalho repetitivo da sua equipe.',
     project: 'Eduardo Serpa',
     href: '/projetos/eduardo-serpa',
   },
