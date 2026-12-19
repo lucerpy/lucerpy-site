@@ -5,14 +5,14 @@
      buttons sit at the same height and edge distance, just on opposite
      corners. */
   /* cabe na margem lateral, sem encostar no texto */
-  right: 12px;
+  right: max(2px, calc((var(--gutter) - 64px) / 2));
   bottom: 20px;
   z-index: 90;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background-color: #25d366;
   box-shadow: 0 8px 24px rgba(22, 24, 31, 0.25);
@@ -34,8 +34,13 @@
 @media (max-width: 999px) { :global(body:has(#inicio-titulo)) .button { display: none; } }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 37px;
+  height: 37px;
+}
+
+@media (max-width: 767px) {
+  .button { width: 56px; height: 56px; right: 12px; }
+  .icon { width: 33px; height: 33px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -16,3 +16,6 @@ O dono pediu (19/12): primeiro o computador, depois o celular. Anotar aqui e nã
 - Posição da logo e respiros da pílula em 390 não foram revistos depois da troca para o SVG.
 - Submenu de Serviços no menu do celular (setinha): sem foto conferida depois do último ajuste.
 - O teste `components/Navbar/teste-pilula.mjs` cobre só o computador a partir de 1024.
+
+## Rodapé e WhatsApp (Andaime)
+- Rodapé novo com logo gigante e WhatsApp de 56 px: não conferidos no celular.

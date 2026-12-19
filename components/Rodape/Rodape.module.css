@@ -1,20 +1,17 @@
-/* Rodapé curto, em grafite, na mesma grade do site; encosta no bloco de cima (sem vão nem borda) */
+/* Rodapé em grafite, na grade do site; sem margem, borda ou sombra no topo */
 .rodape {
   background: var(--color-bg-light);
   color: #FFFFFF;
-  padding: 48px 0 104px; /* embaixo: o botão do WhatsApp não cobre o texto */
+  padding: clamp(48px, 5vw, 96px) 0 clamp(32px, 4vw, 64px);
 }
 
 .linha { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
 
-@media (min-width: 640px) { .linha { grid-template-columns: 1fr 1fr; gap: 32px var(--col-gap); } }
-/* tablet: logo em cima, navegação e contato nas duas colunas, newsletter embaixo na linha toda */
-@media (min-width: 640px) and (max-width: 1099px) { .marca { grid-column: 1 / -1; } }
-@media (min-width: 640px) and (max-width: 1099px) { .news { grid-column: 1 / -1; max-width: 560px; } }
-@media (min-width: 1100px) { .linha { grid-template-columns: 0.8fr 0.8fr 1.2fr minmax(400px, 2fr); } }
+@media (min-width: 640px) { .linha { grid-template-columns: 1fr 1fr; gap: 32px var(--col-gap); } .news { grid-column: 1 / -1; } }
+@media (min-width: 1100px) { .linha { grid-template-columns: 1fr 1.4fr minmax(0, 2fr); } .news { grid-column: auto; } }
 
-/* alinha a letra L (não a caixa da imagem) com a margem */
-.marca { justify-self: start; margin-left: -14px; margin-top: -4px; }
+.marca { display: block; margin-top: clamp(48px, 6vw, 112px); }
+.marca img { display: block; width: 100%; height: auto; }
 
 .lista { list-style: none; }
 .link {
@@ -34,7 +31,7 @@
 .titulo { display: flex; align-items: center; min-height: 44px; margin-bottom: 4px; font-family: var(--font-heading); font-weight: 700; }
 
 /* campo e botão com a mesma altura e o mesmo tamanho de texto */
-.news form { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; }
+.news form { display: flex; flex-direction: row; flex-wrap: wrap; gap: 24px; width: 100%; } /* o botão anda até 8px no mouse; sobram 16 */
 .news p { color: #FFFFFF; }
 .news input[type='email'] {
   flex: 1 1 200px;
@@ -55,28 +52,3 @@
 .copy { margin-top: 32px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); }
 .legal { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
 
-/* Início: convite e e-mail enorme antes das colunas */
-.convite { padding-bottom: clamp(48px, 5vw, 96px); }
-.chamar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px var(--col-gap);
-  padding-block: clamp(16px, 3vw, 48px) clamp(32px, 4vw, 64px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-}
-/* sobre o grafite, o preenchimento do botão no mouse é branco (o grafite sumiria) */
-.chamar a { --cheio: #FFFFFF; --sobre: var(--color-on-primary); }
-.chamar h2 { font-size: clamp(2.5rem, 6.6vw, 9rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
-.chamar p { margin-top: 12px; font-size: var(--text-lead); }
-.email {
-  display: block;
-  margin-top: clamp(32px, 4vw, 64px);
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 8.3vw, 11rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  color: var(--color-primary);
-}

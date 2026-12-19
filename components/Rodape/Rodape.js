@@ -1,15 +1,10 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import Button from '@/components/Button/Button';
-import Image from 'next/image';
 import NewsletterForm from '@/app/blog/NewsletterForm';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './Rodape.module.css';
 
-// Rodapé em grafite: logo, navegação, contato e novidades em colunas.
-// No Início ele abre com o convite e o e-mail em tamanho de título (direção Locomotive; internas esperam o ok).
+// Um rodapé só, igual em todas as páginas: links, contato e novidades em cima; a logo gigante fecha a página.
+// O aria-label="Lucerpy" é usado pela chamada final (BolaCobre): não mudar.
 const PAGINAS = [
   { label: 'Home', href: '/' },
   { label: 'Serviços', href: '/servicos' },
@@ -25,28 +20,11 @@ const CONTATO = [
 ];
 
 export default function Rodape() {
-  const grande = usePathname() === '/';
   return (
     <footer className={styles.rodape} aria-label="Lucerpy">
-      {grande && (
-        <div className={`container ${styles.convite}`}>
-          <div className={styles.chamar}>
-            <div>
-              <h2>Vamos conversar?</h2>
-              <p>A primeira reunião é por nossa conta.</p>
-            </div>
-            <Button href="/contato" variant="primary">Falar com a Lucerpy</Button>
-          </div>
-          <a href="mailto:lucerpy@lucerpy.com.br" className={styles.email}>lucerpy@lucerpy.com.br</a>
-        </div>
-      )}
-
       <div className={`container ${styles.linha}`}>
-        <Link href="/" scroll={false} className={styles.marca}>
-          <Image src="/logo/lucerpy-wordmark-white-lime-dot-transparent.webp" alt="Lucerpy" width={179} height={52} />
-        </Link>
-
-        <nav aria-label="Rodapé" className={styles.bloco}>
+        <nav aria-label="Rodapé">
+          <p className={styles.titulo}>Páginas</p>
           <ul className={styles.lista}>
             {PAGINAS.map((l) => (
               <li key={l.href}>
@@ -56,22 +34,20 @@ export default function Rodape() {
           </ul>
         </nav>
 
-        <ul className={`${styles.lista} ${styles.contato} ${styles.bloco}`} aria-label="Contato">
-          {/* no Início o e-mail já está grande em cima */}
-          {CONTATO.filter((l) => !grande || !l.href.startsWith('mailto:')).map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                className={styles.link}
-                {...(l.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <p className={styles.titulo}>Contato</p>
+          <ul className={styles.lista}>
+            {CONTATO.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} className={styles.link} {...(l.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <div className={`${styles.news} ${styles.bloco}`}>
+        <div className={styles.news}>
           <p className={styles.titulo}>Receba novidades</p>
           <NewsletterForm />
         </div>
@@ -82,6 +58,12 @@ export default function Rodape() {
         <Link href="/privacidade" scroll={false} className={styles.legal}>Política de Privacidade</Link>
       </p>
 
+      <div className="container">
+        <Link href="/" scroll={false} className={styles.marca} aria-label="Lucerpy, voltar ao início">
+          {/* desenho oficial: a caixa do SVG já inclui a perna do p e do y */}
+          <img src="/logo/marca-deitada.svg" alt="" width={2342} height={735} loading="lazy" />
+        </Link>
+      </div>
     </footer>
   );
 }
