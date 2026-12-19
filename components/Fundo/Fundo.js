@@ -13,9 +13,9 @@ import styles from './Fundo.module.css';
 // Pode haver vários na página: o WebGL só existe enquanto o fundo está perto da tela.
 // Preenche o pai. A versão vem de ?hero=1 ou 2 (ou da prop `versao`). A cada `intervalo` ms chama
 // onIndice(próxima). Sem WebGL ou com movimento reduzido fica a foto reticulada parada.
-// 1 escultura (principal), 2 concreto (reserva). A segunda foto de cada uma é a que entra em blocos.
+// 1 estátuas (principal): barba, rachada, mulher. 2 concreto (reserva). Revezam pela grade de blocos.
 const VERSOES = {
-  1: ['/hero/escultura-1.jpg', '/hero/escultura-3.jpg'],
+  1: ['/hero/escultura-1.jpg', '/hero/escultura-2.jpg', '/hero/escultura-3.jpg'],
   2: ['/hero/concreto-1.jpg', '/hero/concreto-3.jpg'],
 };
 const TROCA_MS = 700;
@@ -23,7 +23,7 @@ const PASSEIA_MS = 2500;
 const MAX_PIXELS = 2_200_000;
 const RASTRO = 160; // largura do canvas do rastro
 
-export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, pausado = false, intervalo = 5000, sombra = true, prioridade = true }) {
+export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, pausado = false, intervalo = 8000, sombra = true, prioridade = true }) {
   const raiz = useRef(null);
   const [perto, setPerto] = useState(false);
   const motor = useRef(null);
@@ -173,7 +173,12 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     const agenda = () => {
       clearTimeout(relogio);
       if (!ligado() || fotos.length < 2 || !avisa.current) return;
-      relogio = setTimeout(() => avisa.current?.((pedido + 1) % fotos.length), intervalo);
+      const troque = () => {
+        // não troca enquanto a pessoa está revelando o mármore com o mouse
+        if (performance.now() - mouse.visto < PASSEIA_MS) relogio = setTimeout(troque, PASSEIA_MS);
+        else avisa.current?.((pedido + 1) % fotos.length);
+      };
+      relogio = setTimeout(troque, intervalo);
     };
     const vai = (i) => {
       pedido = i % fotos.length;
@@ -186,7 +191,6 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
         liga(1, foto, u.uTamB);
         troca = { inicio: performance.now(), foto };
         roda();
-        carrega((alvo + 1) % fotos.length);
       }).catch(() => {});
     };
 
@@ -232,6 +236,10 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     const tamanho = new ResizeObserver(() => { mede(); if (texRastro) pinta(); });
     const perdeu = (e) => { e.preventDefault(); vivo = false; setViva(false); };
 
+    const adianta = () => {
+      fotos.forEach((_, i) => carrega(i).catch(() => {}));
+    };
+
     carrega(0).then((foto) => {
       if (!vivo) return;
       el.appendChild(canvas);
@@ -248,7 +256,8 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       setViva(true);
       vai(pedido);
       acorda();
-      if (fotos.length > 1) carrega(1);
+      if (document.readyState === 'complete') adianta();
+      else window.addEventListener('load', adianta, { once: true });
     }).catch(() => {});
 
     motor.current = {
@@ -258,6 +267,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
 
     return () => {
       vivo = false;
+      window.removeEventListener('load', adianta);
       motor.current = null;
       cancelAnimationFrame(raf);
       clearTimeout(relogio);
