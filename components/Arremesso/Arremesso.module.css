@@ -1,0 +1,74 @@
+.secao {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #0c0d11;
+  color: #f4f4f5;
+  user-select: none;
+  container-type: size;
+}
+
+/* Composição parada: as palavras no lugar. É também o que se vê com movimento reduzido. */
+.palavras {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 4svh var(--gutter, 24px);
+  margin: 0;
+  list-style: none;
+  font-family: var(--font-outfit, sans-serif);
+  font-weight: 700;
+  /* a palavra mais longa cabe na largura, e todas cabem na altura */
+  font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) * 1.7 / var(--n)), calc(76cqh / var(--l)));
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.palavras li:nth-child(even) { align-self: flex-end; }
+
+.palavra {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.palavra:hover { color: var(--color-primary, #ccec7b); }
+.palavra:focus-visible { outline: 3px solid var(--color-primary, #ccec7b); outline-offset: 2px; }
+
+/* O ponto da logo. Só ele segura o toque: o resto da seção rola a página normalmente. */
+.ponto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--d);
+  height: var(--d);
+  --d: clamp(104px, 22cqmin, 320px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary, #ccec7b);
+  cursor: grab;
+  touch-action: none;
+  transform: translate(calc(100cqw - var(--d) * 1.15), calc(100cqh - var(--d) * 1.15));
+  will-change: transform;
+}
+
+.ponto:active { cursor: grabbing; }
+.ponto:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+
+@media (max-width: 767px) {
+  /* em pé, a palavra quebra e a letra cresce */
+  .palavras { white-space: normal; font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) / 8.4), calc(68cqh / 10)); line-height: 1.05; }
+  .palavras li { max-width: 92%; }
+  .palavras li:nth-child(even) { text-align: right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ponto { cursor: default; touch-action: auto; }
+}
