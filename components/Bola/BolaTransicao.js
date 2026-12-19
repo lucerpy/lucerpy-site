@@ -9,7 +9,7 @@ import styles from './BolaTransicao.module.css';
 //
 // Como usar: <BolaTransicao>{children}</BolaTransicao> uma vez no layout. Não depende do desenho da página.
 //  - cor: variável CSS --bola-cor (padrão --color-primary)
-//  - data-bola-destino: onde a bola pousa; sem ele, ela some no ponto do clique
+//  - data-bola-destino: onde a bola pousa (medido na hora, a cada quadro); sem ele, some no ponto do clique
 //  - data-sem-bola num link (ou dentro dele): navega normal, sem a bola
 //  - prop ignorar: texto de expressão regular com os caminhos que ficam de fora (ex.: cartão que tem transição própria)
 //
@@ -121,24 +121,55 @@ export default function BolaTransicao({ children, ignorar }) {
           espera.current = ok;
           setTimeout(ok, ESPERA_ROTA_MS);
         });
-        nossa.current = true;
+        nossa.current = !url.hash; // link com âncora abre na âncora
+        document.documentElement.dataset.bola = 'coberta';
         router.push(url.pathname + url.search + url.hash);
         await chegou;
         espera.current = null;
         await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
         if (!ocupada) return;
 
-        const alvo = document.querySelector('[data-bola-destino]');
-        let dx = x;
-        let dy = y;
-        let dr = 0;
-        if (alvo) {
-          const t = alvo.getBoundingClientRect();
-          dx = t.left + t.width / 2;
-          dy = t.top + t.height / 2;
-          dr = Math.max(t.width, 6) / 2;
+        // o pouso é medido com o cabeçalho parado (CSS desliga as transições dele sob a bola) e de
+        // novo a cada quadro: se o pingo se mexer no caminho, a bola acompanha
+        const alvo = () => [...document.querySelectorAll('[data-bola-destino]')].find((n) => n.getBoundingClientRect().width > 0);
+        const mede = () => {
+          const n = alvo();
+          if (!n) return { x, y, r: 0 };
+          const t = n.getBoundingClientRect();
+          return { x: t.left + t.width / 2, y: t.top + t.height / 2, r: t.width / 2 };
+        };
+        const quadro = () => new Promise((ok) => requestAnimationFrame(ok));
+        const igual = (p, q) => Math.abs(p.x - q.x) + Math.abs(p.y - q.y) + Math.abs(p.r - q.r) < 0.2;
+
+        if (reduz.matches) {
+          await roda('cheia', 'vazia', ENCOLHE_MS, 'linear');
+          return;
         }
-        await roda(reduz.matches ? 'cheia' : corte(alcance, dx, dy), reduz.matches ? 'vazia' : corte(dr, dx, dy), ENCOLHE_MS, 'cubic-bezier(0.1, 0.6, 0.45, 1)');
+        // espera o pingo parar (rolagem, classe do cabeçalho, fonte): três quadros iguais, sem espera fixa
+        let antes = mede();
+        for (let i = 0, parado = 0; i < 60 && parado < 3 && ocupada; i++) {
+          await quadro();
+          const agora = mede();
+          parado = igual(antes, agora) ? parado + 1 : 0;
+          antes = agora;
+        }
+        const comeco = performance.now();
+        let t = 0;
+        while (t < 1 && ocupada) {
+          await quadro();
+          t = Math.min(1, (performance.now() - comeco) / ENCOLHE_MS);
+          const k = 1 - (1 - t) ** 3;
+          const p = mede();
+          camada.style.clipPath = corte(alcance + (p.r - alcance) * k, p.x, p.y);
+          if (!anim) continue;
+          anim.cancel(); // a animação de crescer segurava o recorte
+          anim = null;
+        }
+        // vira o pingo, com um pequeno assentamento
+        if (ocupada) {
+          delete document.documentElement.dataset.bola;
+          alvo()?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(0.9)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+        }
       } finally {
         nossa.current = false;
         fim();
