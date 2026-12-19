@@ -45,3 +45,5 @@
 .todos:hover, .todos:focus-visible { background: var(--color-primary); color: var(--color-on-primary); }
 /* duas colunas: a logo da Cavent é quase quadrada e pesava bem mais que as deitadas */
 @media (max-width: 899px) { .celula[href$="cavent-engenharia"] .logo { width: 44%; } }
+/* celular: a legenda fica sempre à vista e repetiria o convite logo acima */
+@media (max-width: 899px) { .convite + .legenda strong { display: none; } }
