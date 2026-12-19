@@ -31,7 +31,7 @@ for (const nome of (process.env.MOTORES || 'chromium').split(',')) {
     for (let i = 0; i < n; i++) {
       const bt = p.locator('[data-botao]:visible').nth(i);
       // o fim da Home (bola cobrindo a tela + rodapé) só aparece no fim da rolagem
-      await bt.evaluate((el) => (location.pathname === '/' && el.closest('[data-transicao], footer') ? scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }) : el.scrollIntoView({ block: 'center', behavior: 'instant' })));
+      await bt.evaluate((el) => (location.pathname === '/' && el.closest('[data-transicao]') ? scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }) : el.scrollIntoView({ block: 'center', behavior: 'instant' })));
       await p.waitForTimeout(900); // o fim da Home abre por tempo
       const r = await bt.boundingBox();
       const link = await bt.evaluate((el) => getComputedStyle(el, '::before').content === 'none' || el.matches(':disabled'));
