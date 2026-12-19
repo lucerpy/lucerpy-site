@@ -19,9 +19,9 @@ export const PROJETOS_INICIO = [
   p('loren-metais', 'Loren Metais', 'E-commerce, Loja Integrada', 'loren-metais/antes-depois/depois-inicio.jpg', 1440, 900),
   p('cavent-engenharia', 'Cavent Engenharia', 'Site institucional', 'cavent/tela1.jpeg', 1830, 1144),
   p('nk3it', 'NK3IT', 'Site institucional', 'nk3it/tela1.jpg', 1830, 1144),
-  p('torqx', 'Torqx', 'E-commerce, Shopify', 'torqx/torqx-top.jpg', 1200, 750),
+  p('torqx', 'Torqx', 'E-commerce, Shopify', 'torqx/torqx-form.jpg', 1200, 750),
   p('weaver', 'Weaver', 'E-commerce', 'weaver/tela1.jpg', 1200, 750),
   p('guialms', 'GuiaLMS', 'Site institucional e de conteúdo', 'guialms/guialms-home.jpg', 1200, 750),
   // Portfólio do próprio fundador da Lucerpy.
-  p('eduardo-serpa', 'Eduardo Serpa', 'Landing page, portfólio', 'eduardo-serpa/hero.jpeg', 1440, 900),
+  p('eduardo-serpa', 'Eduardo Serpa', 'Landing page, portfólio', 'eduardo-serpa/stack-alta.jpg', 3840, 2400),
 ];
