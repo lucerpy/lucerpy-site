@@ -60,8 +60,8 @@ export default function Rodape() {
 
       <div className="container">
         <Link href="/" scroll={false} className={styles.marca} aria-label="Lucerpy, voltar ao início">
-          {/* desenho oficial: a caixa do SVG já inclui a perna do p e do y */}
-          <img src="/logo/marca-deitada.svg" alt="" width={2342} height={735} loading="lazy" />
+          {/* desenho oficial com a caixa justa (encosta nas margens) e o ponto redondo */}
+          <img src="/logo/marca-deitada-rodape.svg" alt="" width={2091} height={487} loading="lazy" />
         </Link>
       </div>
     </footer>

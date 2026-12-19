@@ -49,6 +49,8 @@
 .news input[type='email']::placeholder { color: rgba(255, 255, 255, 0.72); }
 .rodape :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; box-shadow: none; }
 
-.copy { margin-top: 32px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); }
+.copy {  font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); }
+/* seletor duplo: ganha do margin: 0 auto do .container em qualquer ordem de CSS */
+.copy:global(.container) { margin-top: 32px; }
 .legal { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
 

@@ -3,8 +3,9 @@
 }
 
 .head {
-  margin-bottom: 24px;
 }
+/* seletor duplo: ganha do margin: 0 auto do .container em qualquer ordem de CSS */
+.head:global(.container) { margin-bottom: 24px; }
 
 .title {
   font-size: var(--text-title);

@@ -14,7 +14,6 @@
 .base {
   position: relative;
   z-index: 1;
-  margin-top: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -22,6 +21,8 @@
   padding-block: clamp(20px, 2.5vw, 56px);
   pointer-events: none;
 }
+/* bloco no pé da abertura; com o pai no seletor para ganhar do margin: 0 auto do .container */
+.abertura .base { margin-top: auto; }
 .base > a { pointer-events: auto; }
 .titulo {
   /* duas linhas fixas: o tamanho é a largura útil pelo comprimento da primeira, sem subir até os olhos */
@@ -59,6 +60,3 @@
 @media (prefers-reduced-motion: reduce) {
   .pausa { display: none; }
 }
-
-/* o título começa abaixo do botão de pausar (44 px no canto de cima) */
-@media (min-width: 768px) { .base { padding-top: 64px; } }

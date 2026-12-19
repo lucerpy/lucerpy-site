@@ -93,6 +93,21 @@ for (const largura of [1366, 1690, 1920, 3440]) {
   }
   if (!await ev(`!!document.querySelector('header [data-pingo]')?.getBoundingClientRect().width`)) falhas.push(`${largura}: pingo sumiu`);
 }
+// abertura: o título fica no pé, fora do botão de pausar; logo do rodapé encosta nas duas margens
+for (const [largura, altura] of [[1366, 768], [1690, 950], [1920, 1080], [3440, 1440]]) {
+  await send('Emulation.setDeviceMetricsOverride', { width: largura, height: altura, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: `${BASE}/` });
+  await sleep(3000);
+  const h = await ev(`(() => {
+    const s = document.querySelector('#inicio-titulo').closest('section').getBoundingClientRect(), t = document.querySelector('#inicio-titulo').getBoundingClientRect();
+    const b = document.querySelector('#inicio-titulo').parentElement.getBoundingClientRect(), p = document.querySelector('button[aria-label^="Pausar"]').getBoundingClientRect();
+    const logo = document.querySelector('footer img').getBoundingClientRect(), col = document.querySelector('footer nav').getBoundingClientRect(), news = document.querySelector('footer form').getBoundingClientRect();
+    return { solto: Math.round(s.bottom - b.bottom), titulo: (t.top - s.top) / s.height, cruza: t.top < p.bottom && t.right > p.left, esq: Math.round(logo.left - col.left), dir: Math.round(logo.right - news.right) };
+  })()`);
+  if (h.solto > 2 || h.titulo < 0.35) falhas.push(`${largura}: título não está no pé da abertura ${JSON.stringify(h)}`);
+  if (h.cruza) falhas.push(`${largura}: botão de pausar na área do título`);
+  if (Math.abs(h.esq) > 1 || Math.abs(h.dir) > 1) falhas.push(`${largura}: logo do rodapé fora das margens (esquerda ${h.esq}, direita ${h.dir})`);
+}
 ws.close();
 // no Windows o chrome.kill() deixa os filhos segurando o perfil: derruba a árvore antes de apagar
 if (process.platform === 'win32') spawnSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)]); else chrome.kill();
