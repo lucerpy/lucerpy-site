@@ -11,6 +11,7 @@ import styles from './Blocos.module.css';
 //  - o pai precisa de position: relative e altura; o que for por cima vai como irmão;
 //  - composicoes: [[['Lucer', 'claro'], ['py', 'lima']], ...]: cada composição é uma lista de linhas
 //    [texto, 'claro' | 'lima']; o ponto da logo entra sozinho no fim da última linha;
+//  - uma composição também pode ser a marca: { deitada, empilhada } (caminhos de SVG; a empilhada vale no celular);
 //  - a cada `intervalo` ms chama onIndice(próximo); quem guarda o índice é o pai;
 //  - redondo: blocos de canto bem redondo (quase pontos);
 //  - movimento reduzido: a composição parada. Toque: troca, sem arrasto.
@@ -71,6 +72,12 @@ export default function Blocos({ composicoes = COMPOSICOES, indice = 0, onIndice
       if (!bloco) return;
       c.fillStyle = FUNDO;
       c.fillRect(0, 0, canvas.width, canvas.height);
+      const marca = bloco.querySelector('img');
+      if (marca) {
+        const r = marca.getBoundingClientRect();
+        c.drawImage(marca, (r.left - base.left) * escala, (r.top - base.top) * escala, r.width * escala, r.height * escala);
+        return;
+      }
       const estilo = getComputedStyle(bloco);
       const corpo = parseFloat(estilo.fontSize);
       c.font = `${estilo.fontWeight} ${corpo * escala}px ${estilo.fontFamily}`;
@@ -253,10 +260,12 @@ export default function Blocos({ composicoes = COMPOSICOES, indice = 0, onIndice
     const tamanho = new ResizeObserver(mede);
 
     // só troca o HTML pelo canvas depois que a letra da marca carregou
-    document.fonts.ready.then(() => {
+    const marcas = [...el.querySelectorAll('[data-composicao] img')].map((i) => i.decode().catch(() => {}));
+    Promise.all([document.fonts.ready, ...marcas]).then(() => {
       if (!vivo) return;
       mede();
       observa.observe(el);
+      el.addEventListener('load', mede, true);
       tamanho.observe(el);
       pai.addEventListener('pointermove', move, { passive: true });
       document.addEventListener('visibilitychange', acorda);
@@ -275,6 +284,7 @@ export default function Blocos({ composicoes = COMPOSICOES, indice = 0, onIndice
       cancelAnimationFrame(raf);
       clearTimeout(relogio);
       observa.disconnect();
+      el.removeEventListener('load', mede, true);
       tamanho.disconnect();
       pai.removeEventListener('pointermove', move);
       document.removeEventListener('visibilitychange', acorda);
@@ -287,21 +297,29 @@ export default function Blocos({ composicoes = COMPOSICOES, indice = 0, onIndice
 
   return (
     <div ref={raiz} className={`${styles.blocos} ${viva ? styles.viva : ''}`} aria-hidden="true">
-      {composicoes.map((linhas, i) => (
-        <div
-          key={i}
-          data-composicao=""
-          className={`${styles.composicao} ${i === indice % total ? styles.atual : ''}`}
-          style={{ '--n': Math.max(...linhas.map(([t]) => t.length)) + 0.4, '--l': linhas.length }}
-        >
-          {linhas.map(([texto, cor], l) => (
-            <span key={l} className={cor === 'lima' ? styles.lima : undefined}>
-              <span data-texto="">{texto}</span>
-              {l === linhas.length - 1 && <span className={styles.ponto} data-ponto="" />}
-            </span>
-          ))}
-        </div>
-      ))}
+      {composicoes.map((linhas, i) => {
+        const classe = `${styles.composicao} ${i === indice % total ? styles.atual : ''}`;
+        if (!Array.isArray(linhas)) {
+          return (
+            <picture key={i} data-composicao="" className={classe}>
+              <source media="(max-width: 639px)" srcSet={linhas.empilhada} />
+              {/* SVG da marca: nada para o otimizador fazer */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={linhas.deitada} alt="" className={styles.marca} />
+            </picture>
+          );
+        }
+        return (
+          <div key={i} data-composicao="" className={classe} style={{ '--n': Math.max(...linhas.map(([t]) => t.length)) + 0.4, '--l': linhas.length }}>
+            {linhas.map(([texto, cor], l) => (
+              <span key={l} className={cor === 'lima' ? styles.lima : undefined}>
+                <span data-texto="">{texto}</span>
+                {l === linhas.length - 1 && <span className={styles.ponto} data-ponto="" />}
+              </span>
+            ))}
+          </div>
+        );
+      })}
       <canvas ref={tela} className={styles.tela} />
     </div>
   );

@@ -10,13 +10,26 @@
   color: #FFFFFF;
 }
 .arte { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.base { padding-block: clamp(20px, 2.5vw, 56px); }
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px var(--col-gap);
+  padding-block: clamp(20px, 2.5vw, 56px);
+}
+/* no computador o botão termina na linha de base do título */
+@media (min-width: 1000px) {
+  .base { flex-wrap: nowrap; }
+  .base > a { flex: none; margin-bottom: 0.4rem; }
+}
 .titulo {
+  flex: 1;
   max-width: 17em;
   font-size: clamp(2.5rem, 5.4vw, 7.5rem);
   font-weight: 800;
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 .pausa {

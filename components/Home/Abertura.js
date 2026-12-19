@@ -3,12 +3,13 @@
 import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import Blocos from '@/components/Blocos/Blocos';
+import Button from '@/components/Button/Button';
 import styles from './Abertura.module.css';
 
-// palavras inteiras: o nome da marca não se parte em duas linhas
+// palavras inteiras; o nome da marca é o desenho da própria logo, nunca texto redigitado
 const COMPOSICOES = [
-  [['Lucerpy', 'claro']],
   [['Design', 'claro'], ['Código', 'lima']],
+  { deitada: '/logo/marca-deitada.svg', empilhada: '/logo/marca-empilhada.svg' },
   [['Sites', 'lima'], ['Lojas', 'claro']],
 ];
 
@@ -29,6 +30,7 @@ export default function Abertura() {
       </div>
       <div className={`container ${styles.base}`}>
         <h1 id="inicio-titulo" className={styles.titulo}>Sites rápidos que transformam visitantes em clientes.</h1>
+        <Button href="/contato" variant="primary">Quero um orçamento</Button>
       </div>
     </section>
   );

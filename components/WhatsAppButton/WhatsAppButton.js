@@ -21,6 +21,7 @@ export default function WhatsAppButton() {
   }, []);
   return (
     <a
+      data-sem-cursor
       href={buildWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"

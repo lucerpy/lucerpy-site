@@ -52,3 +52,6 @@
 }
 
 .viva .tela { opacity: 1; }
+
+/* a marca: sempre na proporção dela, o maior que couber */
+.marca { width: auto; height: auto; max-width: 98cqw; max-height: 92cqh; }

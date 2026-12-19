@@ -49,7 +49,7 @@ export default function Cursor() {
       const link = alvo.closest('a[href]');
       let estado = 'solto';
       let texto = '';
-      if (alvo.closest('input, textarea, select, iframe')) estado = '';
+      if (alvo.closest('input, textarea, select, iframe, [data-sem-cursor]')) estado = '';
       else if (marcado) {
         texto = marcado.dataset.cursor;
         estado = texto ? 'palavra' : 'link';
