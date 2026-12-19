@@ -395,3 +395,15 @@ main:focus {
 
 /* o cursor é a própria bola enquanto ela cresce (BolaCobre) */
 html[data-cobrindo] [data-bola-cursor] { opacity: 0; }
+
+/* Tela coberta: o cabeçalho vai direto para o estado final e o pingo fica quieto, para a bola
+   medir onde ele realmente para (senão pousa onde ele estava, no meio da transição da pílula). */
+html[data-bola='coberta'] header,
+html[data-bola='coberta'] header *,
+html[data-bola='coberta'] header *::after {
+  transition: none !important;
+}
+html[data-bola='coberta'] header [data-bola-destino],
+html[data-bola='coberta'] header a > span {
+  animation: none !important;
+}
