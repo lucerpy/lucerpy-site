@@ -59,7 +59,15 @@ export default function BolaTransicao({ children, ignorar }) {
     let ocupada = false;
     let anim = null;
 
+    // raio da bolinha do mouse no momento do clique: a transição começa dele, é a mesma bola
+    const raioDoCursor = () => {
+      const bola = document.querySelector('[data-bola-cursor]')?.firstElementChild;
+      if (!bola || getComputedStyle(bola).opacity === '0') return 0;
+      return bola.getBoundingClientRect().width / 2;
+    };
+
     const fim = () => {
+      delete document.documentElement.dataset.bola;
       anim?.cancel();
       anim = null;
       camada.classList.remove(styles.ativa);
@@ -100,10 +108,12 @@ export default function BolaTransicao({ children, ignorar }) {
       const y = e.clientY || r.top + r.height / 2;
       const alcance = Math.ceil(Math.hypot(window.innerWidth, window.innerHeight)) + 2;
 
+      const inicio = raioDoCursor();
       try {
+        document.documentElement.dataset.bola = 'indo';
         camada.classList.add(styles.ativa);
         if (reduz.matches) camada.style.clipPath = 'none';
-        await roda(corte(0, x, y), reduz.matches ? 'cheia' : corte(alcance, x, y), CRESCE_MS, 'cubic-bezier(0.55, 0, 0.9, 0.4)');
+        await roda(corte(inicio, x, y), reduz.matches ? 'cheia' : corte(alcance, x, y), CRESCE_MS, 'cubic-bezier(0.55, 0, 0.9, 0.4)');
         if (!ocupada) return; // o navegador voltou/avançou no meio
 
         // tela toda coberta: troca a rota por baixo e espera ela montar (e pintar)

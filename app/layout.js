@@ -3,6 +3,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Rodape/Rodape";
 import BolaTransicao from "@/components/Bola/BolaTransicao";
+import Cursor from "@/components/Cursor/Cursor";
+import BotaoVivo from "@/components/Button/BotaoVivo";
 import WhatsAppButton from "@/components/WhatsAppButton/WhatsAppButton";
 import CookieConsent from "@/components/CookieConsent/CookieConsent";
 import { LogoRevealProvider } from "@/components/Logo/LogoRevealContext";
@@ -231,6 +233,8 @@ export default function RootLayout({ children }) {
           <Footer />
           <WhatsAppButton />
         </LogoRevealProvider>
+        <Cursor />
+        <BotaoVivo />
         <SpeedInsights />
       </body>
     </html>

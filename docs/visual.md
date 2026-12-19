@@ -48,6 +48,13 @@ Todas abrem com a mesma peça: título gigante grafite sobre branco, apoio curto
 - Já vem desligado: link para outro site, nova aba, Ctrl/Cmd/Shift+clique, mesma página. Voltar e avançar do navegador não passam pela bola. Movimento reduzido: sem círculo, a tela só esmaece.
 - Teste: `components/Bola/teste/bola-transicao.mjs` (cabeçalho do arquivo diz como rodar).
 
+## Botão e cursor (no espírito do Cuberto): como usar
+- Botão: use sempre `<Button>`. O preenchimento pelo lado do mouse, a troca do texto (só quando o rótulo é texto puro) e a atração já vêm; `BotaoVivo` no layout cuida do mouse. Cores por variante: `--cheio` e `--sobre` em `Button.module.css`.
+- Cursor: `components/Cursor/Cursor.js`, uma vez no layout. É a mesma bolinha da troca de página (`--bola-cor`): no clique, a transição nasce do tamanho dela.
+- Palavra no cursor: cartão para `/projetos/<nome>` mostra "Ver"; link que abre outra aba, "Abrir". Para outro elemento, `data-cursor="Palavra"`; `data-cursor=""` só cresce.
+- Em toque e com movimento reduzido não há cursor nem atração. No teclado o botão se preenche e ganha anel de foco.
+- Teste: `components/Cursor/teste-cursor-botao.mjs`.
+
 ## Regras que continuam
 Só Lucide, fotos e telas reais, sem arte desenhada. Margem única `--gutter` (24 a 390, 172 a 3440). Texto cresce acima de 1920 (16 a 26 px). Rótulos em texto normal, nunca em maiúsculas espaçadas. Nada de preço, número ou depoimento inventado. "Pular para o conteúdo", teclado e `prefers-reduced-motion` obrigatórios.
 

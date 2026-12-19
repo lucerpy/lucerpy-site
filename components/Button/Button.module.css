@@ -14,7 +14,12 @@
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* atração do mouse (BotaoVivo); só transform se move */
+  transform: translate(var(--ax, 0px), var(--ay, 0px));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn:disabled,
@@ -44,29 +49,82 @@
   border: 2px solid var(--color-ink);
 }
 
-@media (hover: hover) {
-  .primary:hover {
-    background-color: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
-    box-shadow: 0 10px 24px -8px rgba(22, 24, 31, 0.35);
-    transform: translateY(-2px);
-  }
-  .dark:hover {
-    background-color: #000000;
-    box-shadow: 0 10px 24px -8px rgba(22, 24, 31, 0.5);
-    transform: translateY(-2px);
-  }
-  .secondary:hover {
-    background-color: var(--color-ink);
-    color: #FFFFFF;
-    transform: translateY(-2px);
-  }
+/* Preenchimento: um círculo que nasce no ponto por onde o mouse entrou e cobre o botão.
+   A cor nova do texto entra junto, numa cópia do rótulo que sobe (só transform e opacity). */
+.primary { --cheio: var(--color-ink); --sobre: #FFFFFF; }
+.dark { --cheio: var(--color-primary); --sobre: var(--color-on-primary); }
+.secondary { --cheio: var(--color-ink); --sobre: #FFFFFF; }
+
+.primary::before,
+.dark::before,
+.secondary::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cheio);
+  pointer-events: none;
+  transform: translate(calc(-50% + var(--ex, 0px)), calc(-50% + var(--ey, 0px))) scale(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.primary:active,
-.dark:active,
-.secondary:active {
-  transform: translateY(0);
+.rotulo {
+  display: inline-block;
+  overflow: hidden;
+  /* folga para os acentos e descendentes não serem cortados */
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+}
+
+.rotulo > span {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rotulo > span[data-texto]::after {
+  content: attr(data-texto);
+  content: attr(data-texto) / '';
+  position: absolute;
+  left: 0;
+  top: 2em;
+  color: var(--sobre);
+}
+
+.icon {
+  transition: color 0s linear 0.12s;
+}
+
+/* teclado: mesmo preenchimento, com o anel de foco por fora */
+.primary:focus-visible,
+.dark:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.primary:focus-visible::before,
+.dark:focus-visible::before,
+.secondary:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+.btn:focus-visible .rotulo > span[data-texto] { transform: translateY(-2em); }
+.primary:focus-visible .icon,
+.dark:focus-visible .icon,
+.secondary:focus-visible .icon,
+.btn:focus-visible .rotulo > span:not([data-texto]) { color: var(--sobre); }
+
+@media (hover: hover) {
+  .primary:not(:disabled):not([aria-disabled='true']):hover::before,
+  .dark:not(:disabled):not([aria-disabled='true']):hover::before,
+  .secondary:not(:disabled):not([aria-disabled='true']):hover::before { transform: translate(-50%, -50%) scale(1); }
+  .btn:not(:disabled):not([aria-disabled='true']):hover .rotulo > span[data-texto] { transform: translateY(-2em); }
+  .primary:not(:disabled):not([aria-disabled='true']):hover .icon,
+  .dark:not(:disabled):not([aria-disabled='true']):hover .icon,
+  .secondary:not(:disabled):not([aria-disabled='true']):hover .icon,
+  .btn:not(:disabled):not([aria-disabled='true']):hover .rotulo > span:not([data-texto]) { color: var(--sobre); }
 }
 
 /* Link: texto grafite sublinhado, mesma altura de toque */
@@ -94,9 +152,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn,
-  .btn:hover {
-    transition: none;
-    transform: none;
-  }
+  .btn { transform: none; transition: none; }
+  .btn::before,
+  .rotulo > span,
+  .icon { transition: none; }
 }
