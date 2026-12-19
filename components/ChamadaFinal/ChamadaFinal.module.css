@@ -3,12 +3,13 @@
 .dentro { display: grid; gap: clamp(24px, 3vw, 56px); padding-block: clamp(56px, 7vw, 140px); }
 .frase {
   color: inherit;
-  font-size: clamp(3.25rem, min(14vw, 30svh), 19rem);
+  font-size: clamp(3.25rem, min(12.5vw, 26svh), 19rem);
   font-weight: 800;
   line-height: 0.9;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--track-gigante);
   text-wrap: balance;
 }
+@media (max-width: 639px) { .frase { font-size: 20vw; } }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
 .acoes .botao {
   --btn-h: clamp(72px, 7vw, 140px);

@@ -42,5 +42,9 @@
 .cursor[data-estado='palavra'] .bola { opacity: 1; transform: scale(1); }    /* 56 px: menor, para não tapar o texto da linha */
 .cursor[data-estado='palavra'] .palavra { opacity: 1; }
 
+/* sobre a lima, a bolinha volta escura */
+.cursor[data-lima='sim'] .bola { background: var(--color-on-primary, #16181f); }
+.cursor[data-lima='sim'] .palavra { color: var(--color-primary, #ccec7b); }
+
 /* durante a troca de página a bolinha é a própria transição */
 :global(html[data-bola]) .cursor { display: none; }

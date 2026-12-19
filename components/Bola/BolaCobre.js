@@ -3,111 +3,83 @@
 import { useEffect, useRef } from 'react';
 import styles from './BolaCobre.module.css';
 
-// Transição para o fim: este bloco e o rodapé aparecem por dentro de uma bola que cresce por cima do
-// fim do bloco anterior, já nos lugares finais (nunca há lima vazio nem título chegando depois).
-// A bola não acompanha a rolagem (parar no meio deixava o título cortado): ao passar do ponto de disparo
-// ela cobre a tela sozinha em DURACAO, e ao subir de volta recolhe igual. A rolagem da pessoa não é tocada.
-// O bloco anterior fica preso enquanto a pessoa ainda lê o fim dele: a bola só dispara LEITURA de uma janela
-// de rolagem depois de ele ter aparecido inteiro, e depois disso a rolagem é normal.
-// Sem JavaScript ou com movimento reduzido: bloco lima comum, sem recorte e sem prender.
-const LEITURA = 0.25;
-const FOLGA = 24; // px de rolagem entre o disparo e o lugar final
-const DURACAO = 600; // ms
+// Fim de página: a bolinha do cursor cresce com a rolagem até virar este bloco em lima.
+// O bloco fica no fluxo normal. Enquanto entra na janela, o miolo vira uma camada do tamanho da janela,
+// recortada em círculo, com o conteúdo no mesmo lugar em que está na página; quando o topo do bloco chega
+// ao topo da janela a camada é desfeita, e o que se vê é igual (sem salto). Subir desfaz tudo.
+// Centro: o mouse (travado quando a bola já está grande). Sem mouse, pelo teclado ou com ele fora da
+// janela: o centro de baixo. Movimento reduzido ou sem JavaScript: bloco lima comum.
+const R0 = 6; // raio da bolinha do cursor parada
+const TRAVA = 0.25; // a partir daqui o centro não segue mais o mouse
 
 export default function BolaCobre({ children, className = '', ...resto }) {
   const secao = useRef(null);
   const palco = useRef(null);
 
   useEffect(() => {
-    const el = secao.current, caixa = palco.current;
-    const anterior = el.previousElementSibling, rodape = document.querySelector('footer[aria-label="Lucerpy"]');
+    const el = secao.current, caixa = palco.current, miolo = caixa.firstElementChild;
+    const raiz = document.documentElement;
     const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
-    let quadro = 0;
-    let p = null, aberta = false, antes = 0; // p: 0 recolhida, 1 cobrindo
+    let quadro = 0, mouse = null, centro = null;
 
-    const desenhar = (agora) => {
+    const solta = () => {
+      delete caixa.dataset.cobrindo;
+      delete raiz.dataset.cobrindo;
+      caixa.style.clipPath = miolo.style.transform = miolo.style.height = el.style.height = '';
+    };
+    const desenhar = () => {
       quadro = 0;
-      const vh = window.innerHeight, w = window.innerWidth;
-      const cabecalho = [...document.querySelectorAll('header')].reduce((m, h) => Math.max(m, h.offsetHeight), 0); // o do site
-      const altRodape = rodape?.offsetHeight || 0;
-      const curso = Math.round(vh * LEITURA) + FOLGA;
-      // o bloco divide a janela com o rodapé; se não couber, fica com a altura do conteúdo e o rodapé segue
-      el.style.setProperty('--cabecalho', `${cabecalho}px`);
-      caixa.style.minHeight = `${Math.max(0, vh - altRodape)}px`;
-      const altura = caixa.offsetHeight;
-      el.style.height = `${vh}px`;
-      el.style.marginTop = `${curso - vh}px`;
-      if (rodape) rodape.style.marginTop = `${altura - vh}px`;
-      if (anterior) anterior.style.top = `${Math.min(0, vh - anterior.offsetHeight)}px`;
-
-      const falta = el.getBoundingClientRect().top; // rolagem que falta até os dois chegarem ao lugar
-      // folga entre abrir e fechar, para não piscar em cima do ponto
-      if (falta <= FOLGA) aberta = true;
-      else if (falta > FOLGA + 40) aberta = false;
-      const alvo = aberta ? 1 : 0;
-      const dt = antes ? Math.min(50, agora - antes) : 16;
-      // na primeira medida (página recarregada no fim) já começa no estado certo
-      if (p === null) p = alvo;
-      else p = alvo ? Math.min(1, p + dt / DURACAO) : Math.max(0, p - dt / DURACAO);
-      antes = p === alvo ? 0 : agora;
-      if (p !== alvo) pedir();
-      const chegou = falta <= 0; // passou do lugar final: o bloco segue a rolagem
-      const inteira = p >= 1;
-      el.dataset.chegou = chegou;
-      const x = w * 0.18, y = altura * 0.7; // nasce na parte lima, acima do rodapé
-      const alcance = Math.hypot(Math.max(x, w - x), Math.max(y, vh - y));
-      const e = p * p * (3 - 2 * p);
-      const raio = p <= 0 ? 0 : 14 + (alcance - 14) * e; // começa pequena e "vem para a frente"
-      const bola = (topo) => (inteira ? '' : `circle(${raio.toFixed(1)}px at ${x.toFixed(1)}px ${(y - topo).toFixed(1)}px)`);
-      caixa.style.clipPath = bola(chegou ? falta : 0);
-      if (rodape) {
-        rodape.style.transform = '';
-        // até a chegada o rodapé é deslocado para o lugar final, logo abaixo do bloco
-        if (!chegou) rodape.style.transform = `translateY(${(altura - rodape.getBoundingClientRect().top).toFixed(1)}px)`;
-        rodape.style.clipPath = bola(chegou ? rodape.getBoundingClientRect().top : altura);
-      }
+      const w = window.innerWidth, h = window.innerHeight;
+      const topo = el.getBoundingClientRect().top;
+      const p = 1 - topo / h;
+      if (p <= 0 || p >= 1) { centro = null; return solta(); }
+      if (p < TRAVA || !centro) centro = mouse || [w / 2, h];
+      const [x, y] = centro;
+      const longe = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+      // a camada sai do fluxo: o bloco guarda a altura que tinha, e o miolo dela usa a mesma (sem salto no fim)
+      if (!('cobrindo' in caixa.dataset)) el.style.height = miolo.style.height = `${el.offsetHeight}px`;
+      caixa.dataset.cobrindo = raiz.dataset.cobrindo = '';
+      miolo.style.transform = `translateY(${topo}px)`;
+      caixa.style.clipPath = `circle(${(R0 + (longe - R0) * p * p * (3 - 2 * p)).toFixed(1)}px at ${x}px ${y}px)`;
     };
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(desenhar); };
-    // foco pelo teclado num item ainda recortado: leva a página até a chegada
-    const focou = () => {
-      const falta = el.getBoundingClientRect().top;
-      if (falta > 1) window.scrollBy({ top: falta, behavior: 'instant' });
-    };
-    const olho = new ResizeObserver(pedir);
+    const remede = () => { solta(); pedir(); };
+    const moveu = (e) => { mouse = e.pointerType === 'mouse' ? [e.clientX, e.clientY] : null; if (el.getBoundingClientRect().top > 0) pedir(); };
+    const semMouse = () => { mouse = null; };
+    const saiu = (e) => { if (!e.relatedTarget) mouse = null; };
+    // foco pelo teclado num item do bloco: leva a página até ele ficar inteiro
+    const focou = () => { const topo = el.getBoundingClientRect().top; if (topo > 1) window.scrollBy({ top: topo, behavior: 'instant' }); };
 
     const desligar = () => {
-      cancelAnimationFrame(quadro); quadro = 0; p = null; aberta = false; antes = 0;
-      olho.disconnect();
-      removeEventListener('scroll', pedir); removeEventListener('resize', pedir);
-      el.removeEventListener('focusin', focou); rodape?.removeEventListener('focusin', focou);
-      delete el.dataset.anima; delete el.dataset.chegou;
-      el.removeAttribute('style'); caixa.removeAttribute('style');
-      if (anterior) { anterior.style.position = ''; anterior.style.top = ''; }
-      if (rodape) { rodape.removeAttribute('style'); }
+      cancelAnimationFrame(quadro); quadro = 0; centro = null;
+      removeEventListener('scroll', pedir); removeEventListener('resize', remede);
+      removeEventListener('pointermove', moveu); removeEventListener('pointerdown', moveu);
+      removeEventListener('keydown', semMouse); document.removeEventListener('pointerout', saiu);
+      el.removeEventListener('focusin', focou);
+      solta();
     };
     const ligar = () => {
       desligar();
       if (reduzido.matches) return;
-      el.dataset.anima = 'true';
-      if (anterior) anterior.style.position = 'sticky';
-      if (rodape) { rodape.style.position = 'relative'; rodape.style.zIndex = '61'; }
       addEventListener('scroll', pedir, { passive: true });
-      addEventListener('resize', pedir);
-      el.addEventListener('focusin', focou); rodape?.addEventListener('focusin', focou);
-      olho.observe(document.body);
+      addEventListener('resize', remede);
+      addEventListener('pointermove', moveu, { passive: true });
+      addEventListener('pointerdown', moveu, { passive: true });
+      addEventListener('keydown', semMouse);
+      document.addEventListener('pointerout', saiu, { passive: true });
+      el.addEventListener('focusin', focou);
       pedir();
     };
     ligar();
     reduzido.addEventListener('change', ligar);
-    return () => {
-      reduzido.removeEventListener('change', ligar);
-      desligar(); // o rodapé continua nas outras páginas: sai limpo
-    };
+    return () => { reduzido.removeEventListener('change', ligar); desligar(); };
   }, []);
 
   return (
-    <section ref={secao} className={styles.cobre} {...resto}>
-      <div ref={palco} className={`${styles.palco} ${className}`}>{children}</div>
+    <section ref={secao} className={styles.cobre} data-fundo-lima="" {...resto}>
+      <div ref={palco} className={`${styles.palco} ${className}`}>
+        <div className={styles.miolo}>{children}</div>
+      </div>
     </section>
   );
 }

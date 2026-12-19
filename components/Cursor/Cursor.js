@@ -61,6 +61,7 @@ export default function Cursor() {
       }
       if (texto) palavra.textContent = texto;
       el.dataset.estado = estado;
+      el.dataset.lima = alvo.closest('[data-fundo-lima]') ? 'sim' : '';
     };
 
     const move = (e) => {
