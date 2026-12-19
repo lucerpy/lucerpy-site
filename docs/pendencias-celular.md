@@ -9,3 +9,10 @@ O dono pediu para focar no computador primeiro (19/12). Nada aqui segura entrega
 - Seção do ponto para arremessar: conferir que não prende a rolagem no toque (quando entrar).
 - Cabeçalho em pílula: conferir ao rolar.
 - Nada foi testado em aparelho real nem no Safari.
+
+O dono pediu (19/12): primeiro o computador, depois o celular. Anotar aqui e não segurar entrega.
+
+## Cabeçalho (Andaime)
+- Posição da logo e respiros da pílula em 390 não foram revistos depois da troca para o SVG.
+- Submenu de Serviços no menu do celular (setinha): sem foto conferida depois do último ajuste.
+- O teste `components/Navbar/teste-pilula.mjs` cobre só o computador a partir de 1024.

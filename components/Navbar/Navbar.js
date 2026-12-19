@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import Button from '../Button/Button';
 import Logo from '../Logo/Logo';
@@ -10,14 +9,8 @@ import { SERVICOS } from '../Home/servicos-data';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './Navbar.module.css';
 
-// Cabeçalho do site: no computador os links ficam à vista, e Serviços abre um painel
-// largo com os itens reais e a captura do item sob o mouse ou o foco. No celular, menu de tela inteira.
-const PAINEIS = [
-  {
-    id: 'servicos', label: 'Serviços', href: '/servicos', todos: 'Ver todos os serviços',
-    itens: SERVICOS.map((s) => ({ nome: s.nome, sub: s.linha, href: '/servicos', imagem: s.imagem })),
-  },
-];
+// Cabeçalho do site. "Serviços" é link para a página; o submenu abre com o mouse em cima ou pela
+// setinha ao lado (teclado e toque). Sem print de cliente: print só na página de Projetos.
 const SIMPLES = [
   { href: '/projetos', label: 'Projetos' },
   { href: '/quem-somos', label: 'Quem somos' },
@@ -30,21 +23,25 @@ const CONTATOS = [
 ];
 
 export default function Navbar() {
-  const [painel, setPainel] = useState(null); // 'servicos' | null
-  const [item, setItem] = useState(0);
+  const [painel, setPainel] = useState(false); // submenu de Serviços (computador)
+  const [sub, setSub] = useState(false); // submenu de Serviços no menu do celular
   const [aberto, setAberto] = useState(false); // menu do celular
   const [rolou, setRolou] = useState(false);
   const pathname = usePathname();
   const [rota, setRota] = useState(pathname);
   const ponteiro = useRef('');
   const botao = useRef(null);
+  const seta = useRef(null);
+  const fecha = useRef(0); // fechamento adiado: o caminho até o submenu passa por cima dos outros links
+  const setaCelular = useRef(null);
   const menu = useRef(null);
 
   // Trocou de página: fecha tudo
   if (rota !== pathname) {
     setRota(pathname);
-    setPainel(null);
+    setPainel(false);
     setAberto(false);
+    setSub(false);
   }
 
   useEffect(() => {
@@ -65,40 +62,34 @@ export default function Navbar() {
     }
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
+      if (aberto && sub) { setSub(false); setaCelular.current?.focus(); return; }
       if (aberto) botao.current?.focus();
-      else document.getElementById(`abre-${painel}`)?.focus();
+      else seta.current?.focus();
       setAberto(false);
-      setPainel(null);
+      setPainel(false);
     };
     window.addEventListener('keydown', onKey);
     // toque ou clique fora do cabeçalho fecha o painel (no iPhone o botão não ganha foco, então o blur não basta)
-    const fora = (e) => { if (!e.target.closest('header')) setPainel(null); };
+    const fora = (e) => { if (!e.target.closest('header')) setPainel(false); };
     document.addEventListener('pointerdown', fora);
     return () => {
       document.documentElement.style.overflow = anterior;
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', fora);
     };
-  }, [aberto, painel]);
+  }, [aberto, painel, sub]);
 
-  const abrir = (id) => {
-    if (id !== painel) setItem(0);
-    setPainel(id);
-  };
-  const atual = PAINEIS.find((p) => p.id === painel);
-
-  // O painel vem depois do menu no HTML: o Tab entra nele a partir do botão que o abriu e sai para o link seguinte
+  // O painel vem depois do menu no HTML: o Tab entra nele a partir da setinha e sai para o link seguinte
   const tabNoPainel = (e) => {
     if (e.key !== 'Tab' || !painel) return;
-    const abre = document.getElementById(`abre-${painel}`);
     const links = [...e.currentTarget.querySelectorAll('#painel-cabecalho a')];
     let destino = null;
-    if (!e.shiftKey && e.target === abre) destino = links[0];
-    else if (e.shiftKey && e.target === links[0]) destino = abre;
-    else if (!e.shiftKey && e.target === links.at(-1)) destino = abre.nextElementSibling;
+    if (!e.shiftKey && e.target === seta.current) destino = links[0];
+    else if (e.shiftKey && e.target === links[0]) destino = seta.current;
+    else if (!e.shiftKey && e.target === links.at(-1)) destino = e.currentTarget.querySelector('nav a[href="/projetos"]');
     if (!destino) return;
     e.preventDefault();
-    if (e.target === links.at(-1)) setPainel(null);
+    if (e.target === links.at(-1)) setPainel(false);
     destino.focus();
   };
 
@@ -107,39 +98,41 @@ export default function Navbar() {
       className={`${styles.header} ${rolou ? styles.encolhido : ''}`}
       style={{ viewTransitionName: 'site-header' }}
       // só quem abriu passando o mouse fecha ao sair: no toque, o cursor parado em outro ponto fechava o painel
-      onMouseLeave={() => { if (ponteiro.current === 'mouse') setPainel(null); }}
+      onMouseLeave={() => { if (ponteiro.current === 'mouse') setPainel(false); }}
       onKeyDown={tabNoPainel}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPainel(null); }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPainel(false); }}
     >
       <div className={styles.barra}>
-        <span className={styles.fundo} aria-hidden="true" />
+        {/* a sombra fica num invólucro só do fundo: filter em cima do texto borrava */}
+        <span className={styles.sombra} aria-hidden="true"><span className={styles.fundo} /></span>
         <div className={styles.brand}>
           <Logo />
         </div>
 
         <nav className={styles.links} aria-label="Principal">
-          {PAINEIS.map((p) => (
+          <span
+            className={styles.grupo}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') { clearTimeout(fecha.current); ponteiro.current = 'mouse'; setPainel(true); } }}
+          >
+            <Link href="/servicos" className={styles.link} onClick={() => setPainel(false)}>Serviços</Link>
             <button
-              key={p.id}
-              id={`abre-${p.id}`}
+              ref={seta}
               type="button"
-              className={styles.link}
-              aria-expanded={painel === p.id}
+              className={styles.abre}
+              aria-label="Submenu de Serviços"
+              aria-expanded={painel}
               aria-controls="painel-cabecalho"
-              onPointerEnter={(e) => { if (e.pointerType === 'mouse') { ponteiro.current = 'mouse'; abrir(p.id); } }}
               onPointerDown={(e) => { ponteiro.current = e.pointerType; }}
               onClick={(e) => {
                 // mouse já abriu ao passar: o clique mantém. Toque e teclado abrem e fecham.
-                if (painel === p.id && (e.detail === 0 || ponteiro.current !== 'mouse')) setPainel(null);
-                else abrir(p.id);
+                setPainel((v) => !(v && (e.detail === 0 || ponteiro.current !== 'mouse')));
               }}
             >
-              {p.label}
               <span className={styles.seta} aria-hidden="true" />
             </button>
-          ))}
+          </span>
           {SIMPLES.map((l) => (
-            <Link key={l.href} href={l.href} className={styles.link} onPointerEnter={() => setPainel(null)} onFocus={() => setPainel(null)}>
+            <Link key={l.href} href={l.href} className={styles.link} onPointerEnter={() => { clearTimeout(fecha.current); fecha.current = setTimeout(() => setPainel(false), 250); }} onPointerLeave={() => clearTimeout(fecha.current)} onFocus={() => setPainel(false)}>
               {l.label}
             </Link>
           ))}
@@ -161,48 +154,42 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div id="painel-cabecalho" className={styles.largo} hidden={!atual}>
-        {atual && (
-          <div className={styles.largoGrade}>
-            <div>
-              <ul className={styles.itens}>
-                {atual.itens.map((x, i) => (
-                  <li key={x.nome}>
-                    <Link
-                      href={x.href}
-                      className={styles.item}
-                      data-ativo={i === item || undefined}
-                      onMouseEnter={() => setItem(i)}
-                      onFocus={() => setItem(i)}
-                      onClick={() => setPainel(null)}
-                    >
-                      <strong>{x.nome}</strong>
-                      <span>{x.sub}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Button href={atual.href} variant="link">{atual.todos}</Button>
-            </div>
-            <div className={styles.captura} aria-hidden="true">
-              <Image src={atual.itens[item].imagem} alt="" fill sizes="44vw" />
-            </div>
-          </div>
-        )}
+      <div id="painel-cabecalho" className={styles.largo} hidden={!painel} onPointerEnter={() => clearTimeout(fecha.current)}>
+        <ul className={styles.itens}>
+          {SERVICOS.map((x) => (
+            <li key={x.nome}>
+              <Link href="/servicos" className={styles.item} onClick={() => setPainel(false)}>
+                <strong>{x.nome}<i aria-hidden="true">.</i></strong>
+                <span>{x.linha}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div id="menu-cheio" ref={menu} className={`${styles.painel} ${aberto ? styles.painelAberto : ''}`} inert={!aberto}>
         <nav className={styles.lista} aria-label="Menu">
-          {PAINEIS.map((p) => (
-            <div key={p.id}>
-              <Link href={p.href} className={styles.grande} onClick={() => setAberto(false)}>{p.label}</Link>
-              <ul className={styles.sub}>
-                {p.itens.slice(0, 3).map((x) => (
-                  <li key={x.nome}><Link href={x.href} onClick={() => setAberto(false)}>{x.nome}</Link></li>
-                ))}
-              </ul>
+          <div>
+            <div className={styles.linha}>
+              <Link href="/servicos" className={styles.grande} onClick={() => setAberto(false)}>Serviços</Link>
+              <button
+                ref={setaCelular}
+                type="button"
+                className={styles.abre}
+                aria-label="Submenu de Serviços"
+                aria-expanded={sub}
+                aria-controls="sub-celular"
+                onClick={() => setSub((v) => !v)}
+              >
+                <span className={styles.seta} aria-hidden="true" />
+              </button>
             </div>
-          ))}
+            <ul id="sub-celular" className={styles.sub} hidden={!sub}>
+              {SERVICOS.map((x) => (
+                <li key={x.nome}><Link href="/servicos" onClick={() => setAberto(false)}>{x.nome}</Link></li>
+              ))}
+            </ul>
+          </div>
           {[...SIMPLES, { href: '/contato', label: 'Contato' }, { href: '/servicos#perguntas', label: 'Perguntas' }].map((l) => (
             <Link key={l.href} href={l.href} className={styles.grande} onClick={() => setAberto(false)}>{l.label}</Link>
           ))}

@@ -11,11 +11,8 @@ import { useLogoReveal } from './LogoRevealContext';
 const RAPID_CLICKS_REQUIRED = 10;
 const RAPID_CLICK_WINDOW_MS = 2000;
 
-// AVIF first (smallest), WebP as <picture> fallback. This renders on every
-// page (eager-loaded), so the size matters site-wide.
-// Site escuro: letras brancas. O ponto da arte é recortado (CSS); o ponto visível é o [data-pingo].
-const WHITE_DOT_AVIF = '/logo/lucerpy-wordmark-white-lime-dot-transparent.avif';
-const WHITE_DOT_WEBP = '/logo/lucerpy-wordmark-white-lime-dot-transparent.webp';
+// Desenho oficial em SVG, sem o ponto: o ponto é o [data-pingo] abaixo.
+const MARCA = '/logo/marca-deitada-sem-ponto.svg';
 
 export default function Logo({ className }) {
   const { wiped, bounced, bounceKey, replay } = useLogoReveal();
@@ -45,11 +42,7 @@ export default function Logo({ className }) {
       style={{ perspective: 800 }}
     >
       <span key={spinKey} className={spinKey ? `${styles.logoStack} ${styles.gira}` : styles.logoStack}>
-        {/* Letras, sem o ponto */}
-        <picture>
-          <source srcSet={WHITE_DOT_AVIF} type="image/avif" />
-          <img src={WHITE_DOT_WEBP} alt="Lucerpy" className={styles.logoImage} loading="eager" />
-        </picture>
+        <img src={MARCA} alt="Lucerpy" width={2342} height={735} className={styles.logoImage} loading="eager" />
         {/* Dot bounce flourish, positioned over the real dot. Keyed on
             bounceKey so each replay remounts it, restarting the CSS
             animation instead of no-opping on an already-applied class. */}

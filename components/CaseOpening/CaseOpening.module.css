@@ -87,7 +87,7 @@
   transform-origin: 50% 100%;
   transform: scale(var(--s));
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  border: calc(1px * (1 - var(--g))) solid var(--color-border); /* some com a tela cheia */
   border-radius: calc(var(--radius-xl) * (1 - var(--g)));
   box-shadow: 0 40px 80px rgba(22, 24, 31, calc(0.18 * (1 - var(--g))));
   overflow: hidden;
@@ -101,7 +101,6 @@
 }
 
 .scroller {
-  padding-top: calc(var(--g) * 80px);
   animation: auto-scroll 90s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -144,5 +143,5 @@
   .noMobile .stage { position: static; height: auto; overflow: visible; }
   .noMobile .head { position: static; padding-bottom: 32px; transform: none; opacity: 1; }
   .noMobile .frame { position: relative; height: auto; transform: none; margin-inline: var(--gutter); width: auto; box-shadow: none; border-radius: var(--radius-xl); }
-  .noMobile .scroller { padding-top: 0; animation: none; }
+  .noMobile .scroller { animation: none; }
 }
