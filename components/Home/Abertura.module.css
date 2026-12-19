@@ -44,7 +44,7 @@
   position: absolute;
   z-index: 2;
   right: var(--gutter);
-  bottom: 104px;
+  top: calc(var(--header-h) + 12px); /* no canto de cima: embaixo ele entra no título */
   display: inline-flex;
   flex: none;
   align-items: center;
