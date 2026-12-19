@@ -3,14 +3,14 @@ import Link from 'next/link';
 import styles from './Mural.module.css';
 
 // Mural de marcas entre fios, de ponta a ponta, em uma cor só. No mouse e no foco a célula enche de lima
-// e mostra nome e trabalho. Sem arquivo de logo (Loren e Weaver), a célula traz o nome na nossa letra.
+// e mostra nome e trabalho. Sem arquivo de logo (Weaver), a célula traz o nome na nossa letra.
 const c = (slug, nome, tipo, logo = `/logos/clientes/${slug}.png`, largura = 600, altura = 200) =>
   ({ href: `/projetos/${slug}`, nome, tipo, logo, largura, altura });
 
 const MARCAS = [
   c('margifica', 'Margifica', 'Produto próprio', '/logos/margifica.svg', 597, 139),
   c('conceito-metais', 'Conceito Metais', 'E-commerce, Shopify', undefined, 403, 110),
-  c('loren-metais', 'Loren Metais', 'E-commerce, Loja Integrada', null),
+  c('loren-metais', 'Loren Metais', 'E-commerce, Loja Integrada', '/logos/clientes/loren-metais.svg', 611, 139),
   c('cavent-engenharia', 'Cavent Engenharia', 'Site institucional', undefined, 192, 184),
   c('nk3it', 'NK3IT', 'Site institucional', undefined, 308, 146),
   c('torqx', 'Torqx', 'E-commerce, Shopify', undefined, 405, 111),
