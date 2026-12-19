@@ -1,20 +1,28 @@
+/* quase uma tela: nome de ponta a ponta, texto à esquerda e a tela do app saindo pela direita */
 .faixa {
   display: grid;
-  gap: var(--col-gap);
-  align-items: center;
-  padding-block: calc(var(--section-y) * 1.4);
+  gap: clamp(16px, 3svh, 48px) var(--col-gap);
+  align-content: center;
+  min-height: 90svh;
+  padding-block: clamp(40px, 6svh, 120px);
   border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
 }
-@media (min-width: 1000px) { .faixa { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.texto { display: grid; gap: 24px; justify-items: start; }
+.rotulo, .nome { grid-column: 1 / -1; }
 .rotulo { font-size: var(--text-lead); color: var(--color-primary); }
 .nome {
-  font-size: clamp(3rem, 7.4vw, 12rem);
+  font-size: clamp(3.5rem, min(14.8vw, 26svh), 26rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: var(--track-gigante);
 }
-.linha { max-width: 24em; font-size: var(--text-lead); }
-.tela { justify-self: end; width: 100%; max-width: 1440px; }
-.tela img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
-.tela figcaption { padding-top: 8px; font-size: 0.875rem; color: var(--color-text-muted); text-align: right; }
+.texto { display: grid; gap: 24px; justify-items: start; align-content: center; }
+.linha { max-width: 18em; font-size: var(--text-lead); }
+.tela { min-width: 0; }
+.tela img { display: block; width: 100%; height: auto; border: 1px solid var(--color-primary); border-radius: clamp(24px, 2vw, 48px); }
+.tela figcaption { padding-top: 8px; font-size: 0.875rem; color: var(--color-text-muted); }
+@media (min-width: 1000px) {
+  .faixa { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+  /* sai pela borda só a folga de dentro da tela: nenhum valor é cortado */
+  .tela { justify-self: end; width: min(100%, 120svh); margin-right: calc(-1 * var(--gutter) - 1vw); }
+}

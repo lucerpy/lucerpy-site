@@ -7,14 +7,14 @@ import styles from './Lancamento.module.css';
 export default function Lancamento() {
   return (
     <section className={`container ${styles.faixa}`} aria-labelledby="inicio-margifica">
+      <p className={styles.rotulo}>Lançamento da Lucerpy</p>
+      <h2 id="inicio-margifica" className={styles.nome}>Margifica</h2>
       <div className={styles.texto}>
-        <p className={styles.rotulo}>Lançamento mais recente, produto da Lucerpy</p>
-        <h2 id="inicio-margifica" className={styles.nome}>Margifica</h2>
         <p className={styles.linha}>Quanto sobra em cada canal antes de anunciar, já sem comissão, frete e imposto.</p>
         <Button href="/projetos/margifica" variant="primary">Conhecer o Margifica</Button>
       </div>
       <figure className={styles.tela}>
-        <Image src="/cases/margifica/calculadora-lima.avif" alt="Calculadora do Margifica: preço, custo e quanto sobra em cada canal de venda" width={1440} height={692} sizes="(max-width: 999px) 100vw, 55vw" />
+        <Image src="/cases/margifica/calculadora-lima.avif" alt="Calculadora do Margifica: preço, custo e quanto sobra em cada canal de venda" width={1440} height={692} sizes="(max-width: 999px) 100vw, 65vw" />
         <figcaption>Tela com dados de exemplo</figcaption>
       </figure>
     </section>
