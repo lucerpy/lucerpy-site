@@ -2,7 +2,7 @@ import styles from '../case.module.css';
 import Fatos from '../Fatos';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 import { OG } from '@/lib/og';
 
@@ -151,11 +151,7 @@ export default function LorenMetais() {
         </div>
       </section>
 
-      <CtaBand
-        title="Sua loja na Loja Integrada também merece um tema à altura?"
-        description="Refazemos o tema da sua loja virtual."
-        primary={{ href: '/contato', label: 'Falar com a equipe' }}
-      />
+      <ChamadaFinal frase="O próximo pode ser o seu." />
     </article>
   );
 }

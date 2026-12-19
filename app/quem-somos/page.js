@@ -4,7 +4,7 @@ import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import { OG } from '@/lib/og';
 
 export const metadata = {
@@ -90,12 +90,7 @@ export default function QuemSomos() {
         </div>
       </section>
 
-      <CtaBand
-        title="Fazer o digital trabalhar para você"
-        description="Acreditamos que toda empresa, independente do tamanho, merece um digital bem feito: estratégico, bonito e que converte. A primeira conversa é por nossa conta."
-        primary={{ href: '/contato', label: 'Falar com a equipe' }}
-        secondary={{ href: '/projetos', label: 'Ver projetos' }}
-      />
+      <ChamadaFinal frase="Vamos fazer o seu?" />
     </>
   );
 }

@@ -4,7 +4,7 @@ import Button from '@/components/Button/Button';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
 import Stat from '@/components/Stat/Stat';
 import Lit from '@/components/Lit/Lit';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import { Plus } from 'lucide-react';
 import { faqs, faqJsonLd } from '../faq-data';
 import Image from 'next/image';
@@ -160,11 +160,7 @@ export default function Servicos() {
         </div>
       </section>
 
-      <CtaBand
-        title="Pronto para escolher o serviço certo?"
-        description="Vamos conversar sobre o seu projeto e encontrar, entre as seis frentes acima, a que faz sentido agora."
-        primary={{ href: '/contato', label: 'Falar com a Lucerpy' }}
-      />
+      <ChamadaFinal frase="Seu site vende ou só existe?" />
     </>
   );
 }

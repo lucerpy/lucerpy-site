@@ -1,5 +1,5 @@
 import styles from './page.module.css';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import Image from 'next/image';
 import { Mosaico } from '@/components/Home/Projetos';
 import mosaico from '@/components/Home/Projetos.module.css';
@@ -56,11 +56,7 @@ export default function Projetos() {
         </div>
       </section>
 
-      <CtaBand
-        title="Quer fazer parte desse portfólio?"
-        description="Vamos criar algo incrível juntos. O próximo case pode ser o seu."
-        primary={{ href: '/contato', label: 'Iniciar projeto' }}
-      />
+      <ChamadaFinal frase="O próximo pode ser o seu." />
     </>
   );
 }

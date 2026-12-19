@@ -2,7 +2,7 @@ import styles from '../case.module.css';
 import Fatos from '../Fatos';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import { Fragment } from 'react';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 import { OG } from '@/lib/og';
@@ -156,11 +156,7 @@ export default function ConceitoMetais() {
         </div>
       </section>
 
-      <CtaBand
-        title="Sua loja também precisa de uma nova plataforma?"
-        description="Migramos e-commerces para a Shopify com design sob medida."
-        primary={{ href: '/contato', label: 'Falar com a equipe' }}
-      />
+      <ChamadaFinal frase="O próximo pode ser o seu." />
     </article>
   );
 }

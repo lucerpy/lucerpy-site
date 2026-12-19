@@ -1,0 +1,35 @@
+/* preto sobre lima (13:1); classe repetida para vencer a cor do bloco da bola */
+.chamada.chamada { color: var(--color-on-primary); }
+.dentro { display: grid; gap: clamp(24px, 3vw, 56px); padding-block: clamp(56px, 7vw, 140px); }
+.frase {
+  color: inherit;
+  font-size: clamp(3.25rem, min(14vw, 30svh), 19rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
+.acoes .botao {
+  --btn-h: clamp(72px, 7vw, 140px);
+  --cheio: #FFFFFF;
+  --sobre: var(--color-on-primary);
+  padding-inline: clamp(32px, 4vw, 88px);
+  border-color: var(--color-on-primary);
+  background-color: var(--color-on-primary);
+  color: #FFFFFF;
+  font-size: clamp(1.25rem, 2vw, 2.5rem);
+}
+.zap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--text-lead);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.chamada :focus-visible { outline: 3px solid var(--color-on-primary); box-shadow: none; }
+@media (max-width: 479px) { .acoes .botao { width: 100%; } }

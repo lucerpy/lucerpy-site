@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/Button/Button';
 import Abertura from './Abertura';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import ListaProjetos from './ListaProjetos';
 import { SERVICOS } from './servicos-data';
 import styles from './Inicio.module.css';
@@ -71,6 +72,8 @@ export default function Inicio() {
           ))}
         </ul>
       </section>
+
+      <ChamadaFinal frase="Seu site vende ou só existe?" />
     </>
   );
 }

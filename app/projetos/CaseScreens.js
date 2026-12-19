@@ -2,7 +2,7 @@ import styles from './case.module.css';
 import Fatos from './Fatos';
 import Shot from '@/components/CaseOpening/Shot';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 
 // Molde dos cases sem "antes": as duas primeiras telas abrem o case, as outras vêm abaixo com texto curto.
 export default function CaseScreens({ title, meta, description, metrics, feito, lado, dir, size: [width, height], screens, heading, lead, cta, cuts = {}, edge = 0, zoom = {} }) {
@@ -56,7 +56,7 @@ export default function CaseScreens({ title, meta, description, metrics, feito, 
         </div>
       </section>
 
-      <CtaBand title={cta[0]} description={cta[1]} primary={{ href: '/contato', label: 'Falar com a equipe' }} />
+      <ChamadaFinal frase="O próximo pode ser o seu." />
     </article>
   );
 }

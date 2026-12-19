@@ -1,7 +1,7 @@
 import styles from './page.module.css';
 import base from '../internas.module.css';
 import Button from '@/components/Button/Button';
-import CtaBand from '@/components/CtaBand/CtaBand';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import BlogPostsSection from './BlogPostsSection';
 import { getSortedPostsData } from '@/lib/blog';
 import { OG } from '@/lib/og';
@@ -46,11 +46,7 @@ export default function Blog() {
         </div>
       </section>
 
-      <CtaBand
-        title="Qual é o seu projeto?"
-        description="Conta pra gente o que você precisa. A primeira conversa é por nossa conta, sem compromisso."
-        primary={{ href: '/contato', label: 'Falar com a equipe' }}
-      />
+      <ChamadaFinal frase="Chega de ler. Vamos fazer." />
     </>
   );
 }

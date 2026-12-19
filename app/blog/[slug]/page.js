@@ -5,6 +5,7 @@ import Image from 'next/image';
 import ShareButtons from './ShareButtons';
 import Indice from '@/app/Indice';
 import { OG } from '@/lib/og';
+import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 
 const AUTHOR = {
   name: 'Eduardo Serpa',
@@ -107,6 +108,7 @@ export default async function Post({ params }) {
   };
 
   return (
+    <>
     <article className={styles.article}>
       <script
         type="application/ld+json"
@@ -173,5 +175,7 @@ export default async function Post({ params }) {
         </aside>
       </div>
     </article>
+    <ChamadaFinal frase="Chega de ler. Vamos fazer." />
+    </>
   );
 }
