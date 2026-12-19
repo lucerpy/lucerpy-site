@@ -8,6 +8,7 @@ export default function sitemap() {
     '/servicos',
     '/projetos',
     '/projetos/cavent-engenharia',
+    '/projetos/margifica',
     '/projetos/guialms',
     '/projetos/inventario-ti',
     '/projetos/torqx',

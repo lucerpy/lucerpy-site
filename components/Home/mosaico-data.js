@@ -23,6 +23,8 @@ export const CLIENTES = [
 // Seção Projetos da Home: os que não estão na abertura. Inventário é estudo autoral, sem cliente.
 export const MOSAICO = [
   ...CLIENTES.slice(4),
+  // Produto próprio, não é cliente.
+  cliente('margifica', 'Margifica', 'Produto próprio da Lucerpy', '/cases/margifica/inicio.jpg', BRANCO, '#1B2A4A'),
   cliente('eduardo-serpa', 'Eduardo Serpa', 'Landing page, portfólio', '/cases/eduardo-serpa/hero.jpeg', GRAFITE, '#E8A659'),
   cliente('inventario-ti', 'Inventário de TI', 'Estudo, sem cliente', '/cases/inventario/tela1.jpg', BRANCO, '#3A4155'),
 ];

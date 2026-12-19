@@ -21,8 +21,8 @@ export const metadata = {
   },
 };
 
-// Os nove com case; os estudos sem página ficam abaixo, identificados.
-const NOVE = [...CLIENTES.slice(0, 4), ...MOSAICO];
+// Todos os que têm página; os estudos sem página ficam abaixo, identificados.
+const TODOS = [...CLIENTES.slice(0, 4), ...MOSAICO];
 const ESTUDOS = CONCEPTS.filter((c) => !c.href);
 
 export default function Projetos() {
@@ -37,7 +37,7 @@ export default function Projetos() {
 
       <section className={styles.gallery} aria-label="Cases">
         <div className="container">
-          <Mosaico itens={NOVE} className={mosaico.page} />
+          <Mosaico itens={TODOS} className={mosaico.page} />
         </div>
       </section>
 
