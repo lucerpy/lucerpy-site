@@ -1,22 +1,32 @@
-/* Sete casas entre fios, em larguras diferentes, para não virar lista. */
+/* Sete casas com foto: Frota vale quatro. O texto assenta num véu escuro, sempre visível. */
 .secao { padding-block: var(--section-y); }
 .titulo { max-width: 14em; font-size: var(--text-title); line-height: 1.05; }
-.grade { display: grid; list-style: none; margin: var(--col-gap) 0 0; padding: 0; border-top: 1px solid var(--color-border); border-left: 1px solid var(--color-border); }
-.grade li { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2vw, 40px); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.grade { display: grid; gap: clamp(8px, 0.7vw, 20px); list-style: none; margin: var(--col-gap) 0 0; padding: 0; }
+.grade li { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(400px, 24vw, 720px); overflow: hidden; background: var(--color-bg-lighter); }
+.foto { position: absolute; inset: 0; z-index: -1; }
+.foto img { object-fit: cover; }
+/* véu: 88% de grafite atrás de todo o texto garante 4,5:1 mesmo sobre branco */
+.texto { display: flex; flex-direction: column; gap: 10px; padding: 96px clamp(20px, 1.8vw, 40px) clamp(20px, 1.8vw, 40px); background: linear-gradient(to bottom, transparent, rgb(12 13 17 / 0.88) 96px); }
 .grade h3 { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.2vw, 3rem); font-weight: 800; line-height: 1.05; }
-.grade p { font-size: var(--text-lead); line-height: 1.45; color: var(--color-text-muted); }
-.grade .mostra { margin-top: auto; padding-top: 12px; color: var(--color-ink); border-top: 2px solid var(--color-primary); }
-.grade li:first-child { background: var(--color-primary); color: var(--color-on-primary); }
-.grade li:first-child p { color: inherit; }
-.grade li:first-child .mostra { border-top-color: currentColor; font-weight: 600; }
+.grade p { font-size: var(--text-lead); line-height: 1.4; color: #D5D7DD; }
+.grade .mostra { padding-top: 10px; color: #FFFFFF; border-top: 2px solid var(--color-primary); }
+.grade li:first-child h3 { font-size: clamp(2.5rem, 5vw, 7rem); color: var(--color-primary); }
+/* o mesmo gesto dos botões: o verde cresce em círculo, em meios-tons como na abertura */
+.foto::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, transparent 1.5px, rgb(12 13 17 / 0.85) 2.6px) 0 0 / 5px 5px, var(--color-primary); mix-blend-mode: multiply; clip-path: circle(0 at 50% 50%); transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .grade li:hover .foto::after { clip-path: circle(75% at 50% 50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto::after { transition: none; }
+}
 .chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: var(--col-gap); }
 .chamada p { font-family: var(--font-heading); font-size: clamp(1.75rem, 3vw, 4rem); font-weight: 800; line-height: 1.1; }
 @media (min-width: 700px) {
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grade li:last-child { grid-column: 1 / -1; }
+  .grade li:first-child { grid-column: 1 / -1; min-height: 520px; }
 }
 @media (min-width: 1000px) {
   .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .grade li:first-child, .grade li:nth-child(5) { grid-column: span 2; }
-  .grade li:last-child { grid-column: 1 / -1; }
+  .grade li:first-child { grid-column: span 2; grid-row: span 2; }
+  .grade li:nth-child(n + 6) { grid-column: span 2; }
 }
