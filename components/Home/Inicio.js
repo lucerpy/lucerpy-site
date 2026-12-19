@@ -4,6 +4,7 @@ import Button from '@/components/Button/Button';
 import Abertura from './Abertura';
 import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import Mural from './Mural';
+import Lancamento from './Lancamento';
 import { SERVICOS } from './servicos-data';
 import styles from './Inicio.module.css';
 
@@ -16,6 +17,8 @@ export default function Inicio() {
   return (
     <>
       <Abertura />
+
+      <Lancamento />
 
       <section className={styles.marcas} aria-labelledby="inicio-projetos">
         <h2 id="inicio-projetos" className={`container ${styles.rotulo}`}>Quem já trabalhou com a gente</h2>

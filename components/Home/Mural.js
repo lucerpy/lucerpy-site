@@ -8,14 +8,14 @@ const c = (slug, nome, tipo, logo = `/logos/clientes/${slug}.png`, largura = 600
   ({ href: `/projetos/${slug}`, nome, tipo, logo, largura, altura });
 
 const MARCAS = [
-  c('conceito-metais', 'Conceito Metais', 'E-commerce, Shopify'),
-  c('loren-metais', 'Loren Metais', 'E-commerce, Loja Integrada', null),
-  c('cavent-engenharia', 'Cavent Engenharia', 'Site institucional'),
-  c('nk3it', 'NK3IT', 'Site institucional'),
-  c('torqx', 'Torqx', 'E-commerce, Shopify'),
-  c('weaver', 'Weaver', 'E-commerce', null),
-  c('guialms', 'GuiaLMS', 'Site institucional e de conteúdo'),
   c('margifica', 'Margifica', 'Produto próprio', '/logos/margifica.svg', 597, 139),
+  c('conceito-metais', 'Conceito Metais', 'E-commerce, Shopify', undefined, 403, 110),
+  c('loren-metais', 'Loren Metais', 'E-commerce, Loja Integrada', null),
+  c('cavent-engenharia', 'Cavent Engenharia', 'Site institucional', undefined, 192, 184),
+  c('nk3it', 'NK3IT', 'Site institucional', undefined, 308, 146),
+  c('torqx', 'Torqx', 'E-commerce, Shopify', undefined, 405, 111),
+  c('weaver', 'Weaver', 'E-commerce', null),
+  c('guialms', 'GuiaLMS', 'Site institucional e de conteúdo', undefined, 514, 88),
 ];
 
 export default function Mural() {
@@ -24,7 +24,7 @@ export default function Mural() {
       <ul className={styles.mural}>
         {MARCAS.map((m) => (
           <li key={m.href}>
-            <Link href={m.href} className={styles.celula} data-cursor="Ver" aria-label={`${m.nome}: ${m.tipo}`}>
+            <Link href={m.href} className={styles.celula} data-fundo-lima="" aria-label={`${m.nome}: ${m.tipo}`}>
               {m.logo
                 ? <Image src={m.logo} alt="" width={m.largura} height={m.altura} unoptimized={m.logo.endsWith('.svg')} sizes="(max-width: 899px) 45vw, 22vw" className={styles.logo} />
                 : <span className={styles.texto}>{m.nome}</span>}
