@@ -26,3 +26,8 @@
   /* sai pela borda só a folga de dentro da tela: nenhum valor é cortado */
   .tela { justify-self: end; width: min(100%, 120svh); margin-right: calc(-1 * var(--gutter) - 1vw); }
 }
+.tela img.estreita { display: none; max-width: 420px; }
+@media (max-width: 767px) {
+  .tela img.larga { display: none; }
+  .tela img.estreita { display: block; }
+}

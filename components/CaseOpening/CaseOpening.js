@@ -85,7 +85,7 @@ export default function CaseOpening({ title, desktop, mobile, backHref = '/proje
   }, []);
 
   return (
-    <section ref={root} className={mobile ? styles.opening : `${styles.opening} ${styles.noMobile}`} style={cliente && { '--topo': cliente.cor, '--topo-texto': cliente.texto }}>
+    <section ref={root} className={mobile ? styles.opening : `${styles.opening} ${styles.noMobile}`} style={{ ...(cliente && { '--topo': cliente.cor, '--topo-texto': cliente.texto }), '--nat': `${desktop.width - (desktop.crop || 0)}px` }}>
       <ViewTransition name={`case-${rota.split('/').pop()}`} share="case" default="none">
       <div className={styles.stage}>
         <div className={`container ${styles.head}`}>

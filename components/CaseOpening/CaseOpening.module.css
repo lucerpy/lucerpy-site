@@ -145,3 +145,8 @@
   .noMobile .frame { position: relative; height: auto; transform: none; margin-inline: var(--gutter); width: auto; box-shadow: none; border-radius: var(--radius-xl); }
   .noMobile .scroller { animation: none; }
 }
+
+/* monitor muito largo: ampliar o arquivo (1440) borra; a tela para no tamanho dele, centrada */
+@media (min-width: 2200px) {
+  .frame { width: min(100%, var(--nat)); left: calc(50% - min(100%, var(--nat)) / 2); }
+}

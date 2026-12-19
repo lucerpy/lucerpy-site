@@ -20,7 +20,7 @@ export default function Abertura() {
           <Icone size={16} fill="currentColor" aria-hidden="true" />
         </button>
       </div>
-      <div className={`container ${styles.base}`}>
+      <div className={`container ${styles.base}`} data-hero-content="">
         <h1 id="inicio-titulo" className={styles.titulo}>
           <span>Sites rápidos que transformam </span>
           <span>visitantes em clientes.</span>

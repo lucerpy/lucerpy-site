@@ -40,3 +40,5 @@
   text-align: center;
 }
 .todos:hover, .todos:focus-visible { background: var(--color-primary); color: var(--color-on-primary); }
+/* duas colunas: a logo da Cavent é quase quadrada e pesava bem mais que as deitadas */
+@media (max-width: 899px) { .celula[href$="cavent-engenharia"] .logo { width: 44%; } }

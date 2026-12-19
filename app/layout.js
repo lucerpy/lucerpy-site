@@ -80,14 +80,17 @@ body:has(#stcm-banner) a[aria-label="Falar no WhatsApp"] { bottom: 96px !importa
 
 /* Celular: abre espaço embaixo da abertura para a faixa não cobrir o botão principal */
 @media (max-width: 640px) {
-  body:has(#stcm-banner) [data-hero-content] { padding-bottom: 140px; }
+  body:has(#stcm-banner) [data-hero-content] { padding-bottom: 112px; }
   body:has(#stcm-banner) a[aria-label="Falar no WhatsApp"] { display: none; }
 }
 @media (max-width: 640px) {
   #stcm-wrapper #stcm-banner { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 16px 10px; }
   #stcm-wrapper #stcm-banner p { font-size: 13px; line-height: 1.3; }
-  #stcm-wrapper .stcm-button { padding: 0 16px; }
-  #stcm-wrapper .stcm-button { padding: 0 16px; }
+  #stcm-wrapper #stcm-banner p { font-size: 12px; }
+  #stcm-wrapper #stcm-banner .stcm-button { min-height: 44px; padding: 0 16px; }
+  /* aceitar e rejeitar iguais: nenhum dos dois puxa mais */
+  #stcm-wrapper #stcm-banner .stcm-actions .stcm-button { flex: 1; justify-content: center; background-color: transparent; border: 2px solid #EDEEF2; color: #EDEEF2; }
+  #stcm-wrapper #stcm-banner .stcm-preferences-button { flex: none; min-height: 44px; }
 }
 
 #stcm-icon {
