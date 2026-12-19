@@ -1,0 +1,54 @@
+/* Preenche o pai (o pai precisa de position: relative e de altura). */
+.blocos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0c0d11;
+  color: #f4f4f5;
+  pointer-events: none; /* o mouse é escutado no pai, mesmo sobre o texto */
+  user-select: none;
+  container-type: size;
+}
+
+/* Composições em HTML: primeira pintura, movimento reduzido e molde do canvas (mesmas posições).
+   --n = letras da linha mais longa, --l = número de linhas. */
+.composicao {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-outfit, sans-serif);
+  font-weight: 700;
+  font-size: min(calc(168cqw / var(--n)), calc(92cqh / var(--l)));
+  line-height: 1;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.atual { visibility: visible; }
+.viva .composicao { visibility: hidden; }
+
+.composicao > span { display: block; }
+.lima { color: var(--color-primary, #ccec7b); }
+
+/* o ponto da logo */
+.ponto {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.05em;
+  border-radius: 50%;
+  background: var(--color-primary, #ccec7b);
+}
+
+.tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.viva .tela { opacity: 1; }
