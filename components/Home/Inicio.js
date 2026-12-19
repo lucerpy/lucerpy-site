@@ -44,7 +44,7 @@ export default function Inicio() {
         <ul className={styles.pessoas}>
           {PESSOAS.map((p) => (
             <li key={p.nome}>
-              <Image src={p.foto} alt={p.nome} width={p.lado} height={p.lado} sizes="(max-width: 899px) 45vw, 400px" className={styles.foto} />
+              <Image src={p.foto} alt={p.nome} width={p.lado} height={p.lado} sizes="(max-width: 899px) 45vw, (max-width: 2499px) 16vw, 400px" className={styles.foto} />
               <div>
                 <h3>{p.nome}</h3>
                 <p>{p.papel}</p>

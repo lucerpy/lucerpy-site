@@ -44,6 +44,15 @@ export default function Navbar() {
     setSub(false);
   }
 
+  // Já em /servicos o Link não rola de novo para a mesma âncora: rolamos nós (suave pelo CSS; direto com movimento reduzido)
+  const vaiAte = (e, slug) => {
+    if (pathname !== '/servicos' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    window.history[window.location.hash === `#${slug}` ? 'replaceState' : 'pushState'](null, '', `/servicos#${slug}`);
+    // no quadro seguinte: o menu do celular ainda trava a rolagem neste
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(slug)?.scrollIntoView()));
+  };
+
   useEffect(() => {
     // folga entre encolher (64px) e crescer (só no topo), para não tremer perto do limite
     const onScroll = () => setRolou((antes) => window.scrollY > (antes ? 4 : 64));
@@ -158,7 +167,7 @@ export default function Navbar() {
         <ul className={styles.itens}>
           {SERVICOS.map((x) => (
             <li key={x.nome}>
-              <Link href={`/servicos#${x.slug}`} className={styles.item} onClick={() => setPainel(false)}>
+              <Link href={`/servicos#${x.slug}`} className={styles.item} onClick={(e) => { setPainel(false); vaiAte(e, x.slug); }}>
                 <strong>{x.nome}<i aria-hidden="true">.</i></strong>
                 <span>{x.linha}</span>
               </Link>
@@ -186,7 +195,7 @@ export default function Navbar() {
             </div>
             <ul id="sub-celular" className={styles.sub} hidden={!sub}>
               {SERVICOS.map((x) => (
-                <li key={x.nome}><Link href={`/servicos#${x.slug}`} onClick={() => setAberto(false)}>{x.nome}</Link></li>
+                <li key={x.nome}><Link href={`/servicos#${x.slug}`} onClick={(e) => { setAberto(false); vaiAte(e, x.slug); }}>{x.nome}</Link></li>
               ))}
             </ul>
           </div>

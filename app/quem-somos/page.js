@@ -30,7 +30,7 @@ export default function QuemSomos() {
           <p className={styles.lead}>Uma agência que une estratégia, design e tecnologia para transformar negócios em experiências memoráveis.</p>
           <div className={styles.duo}>
           <article className={styles.person}>
-            <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" width={800} height={800} sizes="(max-width: 767px) 60vw, 240px" priority className={styles.face} />
+            <Image src="/team/eduardo-serpa-v2.png" alt="Eduardo Serpa" width={800} height={800} sizes="(max-width: 767px) 60vw, (max-width: 1919px) 18vw, 360px" priority className={styles.face} />
             <div className={styles.personText}>
               <h2 className={styles.name}>Eduardo Serpa</h2>
             <p className={styles.teamRole}>Especialista em e-commerce e lojas virtuais</p>
@@ -39,7 +39,7 @@ export default function QuemSomos() {
             </div>
           </article>
           <article className={styles.person}>
-            <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 767px) 60vw, 240px" priority className={styles.face} />
+            <Image src="/team/lucas-pereira.png" alt="Lucas Pereira" width={800} height={800} sizes="(max-width: 767px) 60vw, (max-width: 1919px) 18vw, 360px" priority className={styles.face} />
             <div className={styles.personText}>
               <h2 className={styles.name}>Lucas Pereira</h2>
             <p className={styles.teamRole}>Especialista em automação e dados</p>
