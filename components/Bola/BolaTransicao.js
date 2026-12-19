@@ -153,11 +153,14 @@ export default function BolaTransicao({ children, ignorar }) {
           parado = igual(antes, agora) ? parado + 1 : 0;
           antes = agora;
         }
-        const comeco = performance.now();
+        // máquina lenta: cada quadro avança no máximo 32 ms, para a bola encolher em vez de pular
+        let antesDe = performance.now();
         let t = 0;
         while (t < 1 && ocupada) {
           await quadro();
-          t = Math.min(1, (performance.now() - comeco) / ENCOLHE_MS);
+          const agora = performance.now();
+          t = Math.min(1, t + Math.min(32, agora - antesDe) / ENCOLHE_MS);
+          antesDe = agora;
           const k = 1 - (1 - t) ** 3;
           const p = mede();
           camada.style.clipPath = corte(alcance + (p.r - alcance) * k, p.x, p.y);
@@ -165,6 +168,7 @@ export default function BolaTransicao({ children, ignorar }) {
           anim.cancel(); // a animação de crescer segurava o recorte
           anim = null;
         }
+        await quadro(); // o último recorte, já no pingo, precisa ser pintado antes de a tela ser solta
         // vira o pingo, com um pequeno assentamento
         if (ocupada) {
           delete document.documentElement.dataset.bola;
