@@ -3,6 +3,7 @@
   --start: 0.9;
   position: relative;
   height: 280svh;
+  margin-top: calc(var(--header-h) * -1); /* a cor do topo passa por trás da pílula */
   background: var(--topo, var(--color-bg));
 }
 

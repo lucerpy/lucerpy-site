@@ -1,43 +1,64 @@
-/* Cabeçalho: branco, na mesma grade do site (.container); encolhe ao rolar */
+/* Cabeçalho em pílula: grande no topo da página, compacta ao rolar.
+   Nada muda de tamanho no layout: o fundo é recortado (clip-path) e o conteúdo só se move
+   (transform), então a página não pula e o texto não borra. */
 .header {
-  position: sticky;
-  top: 0;
-  width: 100%;
+  --larga: min(80rem, 100vw - 24px);
+  --curta: min(60rem, 100vw - 24px);
+  --dx: calc((var(--larga) - var(--curta)) / 2);
+  --dy: calc((var(--pill-h) - 60px) / 2);
+  --t: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
   z-index: 100;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  pointer-events: none;
 }
 
 .barra {
   position: relative;
   z-index: 2;
-  display: flex;
+  width: var(--larga);
+  height: var(--pill-h);
+  margin-inline: auto;
+  padding-inline: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  height: 80px;
-  transition: height 0.2s ease;
+  gap: 8px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+  transition: transform var(--t);
 }
+.barra > :not(.fundo) { pointer-events: auto; }
 
-.brand {
-  display: flex;
-  align-items: center;
-  /* alinha a letra L (não a caixa da imagem) com a margem do site */
-  margin-left: calc(var(--logo-h) * -0.3);
+/* borda = a cor da própria caixa; o miolo é o ::after, 1px para dentro, com o mesmo recorte */
+.fundo, .fundo::after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 round 999px);
+  transition: clip-path var(--t);
 }
+.fundo { background: var(--color-border); pointer-events: auto; z-index: -1; }
+.fundo::after { content: ''; inset: 1px; background: var(--color-bg-light); }
+.encolhido .barra { transform: translateY(calc(var(--dy) * -1)); }
+.encolhido .fundo, .encolhido .fundo::after { clip-path: inset(var(--dy) var(--dx) round 999px); }
+
+.brand { display: flex; align-items: center; transition: transform var(--t); --logo-h: 40px; margin-left: -4px; }
 /* a logo tem caixa fixa 179x52 no componente: aqui só a altura muda (--logo-h), a largura acompanha */
-.brand { --logo-h: 48px; }
-.brand a > span { width: calc(var(--logo-h) * 179 / 52) !important; height: var(--logo-h) !important; transition: width 0.2s ease, height 0.2s ease; }
+.brand a { min-height: 44px; transform-origin: left center; transition: transform var(--t); }
+.brand a > span { width: calc(var(--logo-h) * 179 / 52) !important; height: var(--logo-h) !important; }
 .brand img { width: 100% !important; height: 100% !important; }
-.brand a > span > span:not([data-pingo]) { display: none; } /* ponto extra da animação antiga: posição em px, sai */
+.brand a > span > span:not([data-pingo]) { display: none; }
+.encolhido .brand { transform: translateX(var(--dx)); }
+.encolhido .brand a { transform: scale(0.85); }
 
-.links { display: none; margin-right: auto; align-items: center; gap: 4px; }
+.links { display: none; justify-content: center; align-items: center; gap: 4px; }
 
 .link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: var(--btn-h);
+  min-height: 48px;
   padding: 0 16px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -48,7 +69,7 @@
   font-size: 1.0625rem;
   cursor: pointer;
 }
-.link:hover, .link[aria-expanded='true'] { background: var(--color-bg-light); }
+.link:hover, .link[aria-expanded='true'] { background: var(--color-bg-lighter); }
 .seta {
   width: 7px;
   height: 7px;
@@ -58,14 +79,18 @@
   transform: rotate(45deg);
 }
 
-.acoes { display: flex; align-items: center; gap: 8px; }
-.contato { display: none; }
+.acoes { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 4px; transition: transform var(--t); }
+.encolhido .acoes { transform: translateX(calc(var(--dx) * -1)); }
+/* 48px de altura e raio 24: raio da pílula menos o respiro (40-16 no topo, 30-6 compacta) */
+.acoes .contato { min-height: 48px; padding: 0 16px; font-size: 1rem; }
 
 .menu {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: var(--btn-h);
+  min-width: 44px;
+  min-height: 48px;
+  justify-content: center;
   padding: 0 8px;
   background: none;
   border: 0;
@@ -90,69 +115,79 @@
 .iconeAberto::before { top: 4px; transform: rotate(45deg); }
 .iconeAberto::after { top: 4px; transform: rotate(-45deg); }
 
-@media (min-width: 640px) { .contato { display: inline-flex; } }
+@media (max-width: 479px) {
+  .menuTexto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 @media (min-width: 1100px) {
-  .barra { height: 104px; gap: 40px; }
-  .brand { --logo-h: 68px; }
-  .encolhido .barra { height: 72px; }
-  .encolhido .brand { --logo-h: 50px; }
+  .barra { grid-template-columns: 1fr auto 1fr; padding-inline: 16px; }
+  .brand { --logo-h: 52px; }
+  .encolhido .brand a { transform: scale(0.8); }
+  .acoes .contato { padding: 0 var(--btn-pad); }
   .links { display: flex; }
   .menu { display: none; }
 }
 
-/* ---------- painel largo (computador) ---------- */
+/* ---------- submenu (computador): a mesma caixa da pílula, raio 32, respiro 8, itens com raio 24 ---------- */
+.largo, .painel {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  box-shadow: 0 32px 48px -24px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
 .largo {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 32px 40px -24px rgba(22, 24, 31, 0.25);
+  top: calc(var(--pill-h) + 8px);
+  left: 50%;
+  width: var(--larga);
+  transform: translateX(-50%);
 }
+.largo::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* ponte: o mouse não "sai" no vão */
+.encolhido .largo { width: var(--curta); top: 68px; }
 .largoGrade {
   display: grid;
   grid-template-columns: 1fr minmax(0, 40%);
-  gap: 48px;
+  gap: 32px;
   align-items: start;
-  padding-top: 24px;
-  padding-bottom: 32px;
+  padding: 8px;
 }
-.itens { display: grid; gap: 4px; margin: 0 0 16px -16px; list-style: none; }
-.duas { grid-template-columns: 1fr 1fr; }
-.itens + a { margin-left: -14px; } /* o texto do link na mesma vertical dos itens */
+.itens { display: grid; gap: 4px; margin: 0 0 8px; list-style: none; }
+.itens + a { margin-left: 2px; } /* o texto do link na mesma vertical dos itens */
 .item {
   display: flex;
   flex-direction: column;
   padding: 12px 16px;
-  border-radius: 16px;
+  border-radius: 24px;
   color: var(--color-ink);
 }
 .item strong { font-family: var(--font-heading); font-size: 1.25rem; }
 .item span { color: var(--color-text-muted); font-size: 0.9375rem; }
-.item[data-ativo] { background: var(--color-primary); }
-.item[data-ativo] span { color: var(--color-ink); }
+.item[data-ativo] { background: var(--color-primary); color: var(--color-on-primary); }
+.item[data-ativo] span { color: var(--color-on-primary); }
 .captura {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 16px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--color-bg-lighter);
 }
 .captura img { object-fit: cover; object-position: top; }
 
-/* ---------- menu de tela inteira (celular) ---------- */
+/* ---------- menu do celular: caixa no mesmo desenho, logo abaixo da pílula ---------- */
 .painel {
   position: fixed;
-  inset: 0;
-  padding-top: 80px;
+  top: calc(var(--pill-h) + 20px);
+  left: 12px;
+  right: 12px;
+  max-height: calc(100dvh - var(--pill-h) - 32px);
+  padding: 8px;
   overflow-y: auto;
-  background: var(--color-bg);
+  overscroll-behavior: contain;
   visibility: hidden;
 }
 .painelAberto { visibility: visible; }
-.lista { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; padding-bottom: 48px; }
+.lista { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 24px; }
 .grande {
   display: inline-flex;
   align-items: center;
@@ -165,3 +200,9 @@
 }
 .sub { list-style: none; }
 .sub a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); }
+
+@media (min-width: 1100px) { .painel { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .barra, .fundo, .fundo::after, .brand, .brand a, .acoes { transition: none; }
+}

@@ -46,8 +46,9 @@
   --radius-full: 9999px;
   --radius-pill: 9999px;   /* botões, filtros e etiquetas */
 
-  /* espaço ocupado pelo cabeçalho em pílula (12 de vão + 64 de altura + 12) */
-  --header-h: 88px;
+  /* cabeçalho em pílula: altura no topo da página e espaço que ele ocupa (12 + pílula + 12) */
+  --pill-h: 72px;
+  --header-h: calc(var(--pill-h) + 24px);
 
   /* Espaço de seção (grade de 8) */
   --space-section: 80px;
@@ -369,7 +370,9 @@
   transform: none;
 }
 
-#conteudo { flex: 1 0 auto; }
+#conteudo { flex: 1 0 auto; padding-top: var(--header-h); }
+
+@media (min-width: 1100px) { :root { --pill-h: 80px; } }
 
 main:focus {
   outline: none;

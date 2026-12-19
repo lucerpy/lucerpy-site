@@ -6,24 +6,20 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import Button from '../Button/Button';
 import Logo from '../Logo/Logo';
-import { CLIENTES } from '../Home/mosaico-data';
 import { SERVICOS } from '../Home/servicos-data';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './Navbar.module.css';
 
-// Cabeçalho do site: no computador os links ficam à vista, e Serviços e Projetos abrem um painel
+// Cabeçalho do site: no computador os links ficam à vista, e Serviços abre um painel
 // largo com os itens reais e a captura do item sob o mouse ou o foco. No celular, menu de tela inteira.
 const PAINEIS = [
   {
     id: 'servicos', label: 'Serviços', href: '/servicos', todos: 'Ver todos os serviços',
     itens: SERVICOS.map((s) => ({ nome: s.nome, sub: s.linha, href: '/servicos', imagem: s.imagem })),
   },
-  {
-    id: 'projetos', label: 'Projetos', href: '/projetos', todos: 'Ver todos os projetos',
-    itens: CLIENTES.map((c) => ({ nome: c.nome, sub: c.tipo, href: c.href, imagem: c.tela })),
-  },
 ];
 const SIMPLES = [
+  { href: '/projetos', label: 'Projetos' },
   { href: '/quem-somos', label: 'Quem somos' },
   { href: '/blog', label: 'Blog' },
 ];
@@ -34,7 +30,7 @@ const CONTATOS = [
 ];
 
 export default function Navbar() {
-  const [painel, setPainel] = useState(null); // 'servicos' | 'projetos' | null
+  const [painel, setPainel] = useState(null); // 'servicos' | null
   const [item, setItem] = useState(0);
   const [aberto, setAberto] = useState(false); // menu do celular
   const [rolou, setRolou] = useState(false);
@@ -52,7 +48,8 @@ export default function Navbar() {
   }
 
   useEffect(() => {
-    const onScroll = () => setRolou(window.scrollY > 24);
+    // folga entre encolher (64px) e crescer (só no topo), para não tremer perto do limite
+    const onScroll = () => setRolou((antes) => window.scrollY > (antes ? 4 : 64));
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -114,7 +111,8 @@ export default function Navbar() {
       onKeyDown={tabNoPainel}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPainel(null); }}
     >
-      <div className={`container ${styles.barra}`}>
+      <div className={styles.barra}>
+        <span className={styles.fundo} aria-hidden="true" />
         <div className={styles.brand}>
           <Logo />
         </div>
@@ -157,7 +155,7 @@ export default function Navbar() {
             aria-expanded={aberto}
             aria-controls="menu-cheio"
           >
-            <span>{aberto ? 'Fechar' : 'Menu'}</span>
+            <span className={styles.menuTexto}>{aberto ? 'Fechar' : 'Menu'}</span>
             <span className={`${styles.icone} ${aberto ? styles.iconeAberto : ''}`} aria-hidden="true" />
           </button>
         </div>
@@ -165,9 +163,9 @@ export default function Navbar() {
 
       <div id="painel-cabecalho" className={styles.largo} hidden={!atual}>
         {atual && (
-          <div className={`container ${styles.largoGrade}`}>
+          <div className={styles.largoGrade}>
             <div>
-              <ul className={`${styles.itens} ${atual.itens.length > 4 ? styles.duas : ''}`}>
+              <ul className={styles.itens}>
                 {atual.itens.map((x, i) => (
                   <li key={x.nome}>
                     <Link
@@ -194,7 +192,7 @@ export default function Navbar() {
       </div>
 
       <div id="menu-cheio" ref={menu} className={`${styles.painel} ${aberto ? styles.painelAberto : ''}`} inert={!aberto}>
-        <nav className={`container ${styles.lista}`} aria-label="Menu">
+        <nav className={styles.lista} aria-label="Menu">
           {PAINEIS.map((p) => (
             <div key={p.id}>
               <Link href={p.href} className={styles.grande} onClick={() => setAberto(false)}>{p.label}</Link>
