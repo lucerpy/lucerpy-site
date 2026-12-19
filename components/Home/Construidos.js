@@ -15,7 +15,7 @@ const PAINEIS = [
 export default function Construidos() {
   return (
     <section className={`container ${styles.secao}`} aria-labelledby="ja-construidos">
-      <h2 id="ja-construidos" className={styles.titulo}>Painéis que o Lucas já construiu</h2>
+      <h2 id="ja-construidos" className={styles.titulo}>Painéis que já construímos</h2>
       <ul className={styles.grade}>
         {PAINEIS.map(([nome, problema, mostra]) => (
           <li key={nome}>
