@@ -17,7 +17,7 @@ import styles from './Arremesso.module.css';
 const PARA = 0.975; // atrito do ponto por quadro de 16 ms
 const QUIQUE = 0.82;
 const VOLTA_MS = 1400; // sem levar empurrão por esse tempo, a palavra volta
-const RECOLHE_MS = 900; // ponto parado por esse tempo volta para o canto
+const RECOLHE_MS = 150; // ponto parado por esse tempo volta para o canto
 const EMPURRA_MS = 2000; // depois disso o ponto solto atravessa as palavras, para elas voltarem e serem lidas
 
 export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
@@ -50,10 +50,11 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
     const poeBola = () => { b.style.transform = `translate(${p.x - raio}px, ${p.y - raio}px)`; };
     const poe = (i) => { i.no.style.transform = i.x || i.y || i.a ? `translate(${i.x}px, ${i.y}px) rotate(${i.a}rad)` : ''; };
 
+    // parado no canto dele, que é a faixa sem palavras
+    const guarda = () => { [p.x, p.y] = casa(); p.vx = p.vy = 0; };
+
     const mede = () => {
       const r = el.getBoundingClientRect();
-      const antesW = w;
-      const antesH = h;
       w = r.width;
       h = r.height;
       raio = b.offsetWidth / 2;
@@ -66,11 +67,7 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
         i.mh = q.height * 0.4; // um pouco menos que a caixa: a altura das letras
         i.x = i.y = i.a = i.vx = i.vy = i.va = 0;
       });
-      if (!antesW) [p.x, p.y] = casa();
-      else {
-        p.x = (p.x / antesW) * w;
-        p.y = (p.y / antesH) * h;
-      }
+      guarda();
       poeBola();
     };
 
@@ -265,12 +262,13 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
 
     const observa = new IntersectionObserver(([e]) => {
       naTela = e.isIntersecting;
-      if (!naTela) return;
+      // saiu da tela: já fica no canto, para não voltar parado em cima de um nome
+      if (!naTela) { if (!pegando) { guarda(); poeBola(); } return; }
       antes = 0;
       // convite: na primeira vez que entra, o ponto se mexe sozinho
       if (!convidou && e.intersectionRatio > 0.5) {
         convidou = true;
-        lanca(-raio * 0.22, -raio * 0.07);
+        lanca(-raio * 0.1, 0); // só de lado: não sobe até os nomes
       }
       roda();
     }, { threshold: [0, 0.55] });
