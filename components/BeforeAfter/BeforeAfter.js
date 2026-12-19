@@ -50,7 +50,8 @@ export default function BeforeAfter({
     <div
       ref={frameRef}
       className={styles.frame}
-      style={{ aspectRatio: `${width} / ${height}`, '--pos': `${position}%` }}
+      // nunca maior que o arquivo (borra) nem que a janela abaixo da pílula
+      style={{ aspectRatio: `${width} / ${height}`, maxWidth: `min(${width}px, calc((100svh - var(--header-h) - 48px) * ${width / height}))`, '--pos': `${position}%` }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={stopDragging}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import styles from '../../privacidade/page.module.css';
 import { OG } from '@/lib/og';
+import Indice from '../../Indice';
 
 export const metadata = {
   title: 'Exclusão de Dados do Atendimento Lucerpy',
@@ -17,10 +18,11 @@ export const metadata = {
 export default function ExclusaoDeDados() {
   return (
     <main className={`container ${styles.container}`}>
+      <div>
       <h1 className={styles.title}>Exclusão de Dados</h1>
       <div className={styles.date}>Última atualização em 15 de dezembro de 2026</div>
 
-      <div className={styles.content}>
+      <div className={styles.content} data-indice="atendimento">
         <p>
           Aqui está como pedir a exclusão dos seus dados tratados no <strong>Atendimento Lucerpy</strong>, o sistema de atendimento pelo WhatsApp operado pela <strong>Lucerpy Digital</strong>.
         </p>
@@ -48,6 +50,11 @@ export default function ExclusaoDeDados() {
           Veja a <Link href="/atendimento/privacidade">Política de Privacidade do Atendimento Lucerpy</Link> e os <Link href="/atendimento/termos">Termos de Uso</Link>.
         </p>
       </div>
+      </div>
+
+      <aside className={styles.side}>
+        <Indice alvo="atendimento" />
+      </aside>
     </main>
   );
 }

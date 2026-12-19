@@ -26,10 +26,8 @@
 }
 
 .coverImg {
-  width: auto;
+  width: 100%;
   height: auto;
-  max-width: 100%;
-  max-height: 70svh;
   border-radius: var(--radius-lg);
 }
 
@@ -169,8 +167,10 @@
   gap: 64px var(--col-gap);
 }
 
+/* capa, texto e imagens na mesma largura (30em do texto de 1.25rem) */
 .main {
   min-width: 0;
+  max-width: 37.5rem;
 }
 
 .side {
@@ -187,14 +187,8 @@
 }
 
 @media (min-width: 1200px) {
-  /* capa na largura do título; a em pé encosta à esquerda, sem corte */
-  .coverImg {
-    width: 100%;
-    object-fit: contain;
-    object-position: left;
-  }
   .layout {
-    grid-template-columns: minmax(0, 50rem) minmax(260px, 1fr);
+    grid-template-columns: minmax(0, 37.5rem) minmax(260px, 1fr);
     align-items: start;
   }
   .side {

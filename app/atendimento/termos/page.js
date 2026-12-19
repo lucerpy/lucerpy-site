@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import styles from '../../privacidade/page.module.css';
 import { OG } from '@/lib/og';
+import Indice from '../../Indice';
 
 export const metadata = {
   title: 'Termos de Uso do Atendimento Lucerpy',
@@ -17,10 +18,11 @@ export const metadata = {
 export default function TermosAtendimento() {
   return (
     <main className={`container ${styles.container}`}>
+      <div>
       <h1 className={styles.title}>Termos de Uso</h1>
       <div className={styles.date}>Última atualização em 15 de dezembro de 2026</div>
 
-      <div className={styles.content}>
+      <div className={styles.content} data-indice="atendimento">
         <p>
           Estes termos valem para o uso do <strong>Atendimento Lucerpy</strong>, o sistema de atendimento pelo WhatsApp desenvolvido e operado pela <strong>Lucerpy Digital</strong> para empresas clientes.
         </p>
@@ -67,6 +69,11 @@ export default function TermosAtendimento() {
         <h2>8. Contato</h2>
         <p>Dúvidas sobre estes termos podem ser enviadas para <strong>lucerpy@lucerpy.com.br</strong>.</p>
       </div>
+      </div>
+
+      <aside className={styles.side}>
+        <Indice alvo="atendimento" />
+      </aside>
     </main>
   );
 }

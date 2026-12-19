@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import styles from '../../privacidade/page.module.css';
 import { OG } from '@/lib/og';
+import Indice from '../../Indice';
 
 export const metadata = {
   title: 'Política de Privacidade do Atendimento Lucerpy',
@@ -17,10 +18,11 @@ export const metadata = {
 export default function PrivacidadeAtendimento() {
   return (
     <main className={`container ${styles.container}`}>
+      <div>
       <h1 className={styles.title}>Política de Privacidade</h1>
       <div className={styles.date}>Última atualização em 15 de dezembro de 2026</div>
 
-      <div className={styles.content}>
+      <div className={styles.content} data-indice="atendimento">
         <p>
           Esta política explica como a <strong>Lucerpy Digital</strong> trata dados pessoais no <strong>Atendimento Lucerpy</strong>, o sistema de atendimento pelo WhatsApp que a Lucerpy desenvolve e opera para empresas clientes, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Para o site lucerpy.com.br, vale a <Link href="/privacidade">política de privacidade do site</Link>.
         </p>
@@ -81,6 +83,11 @@ export default function PrivacidadeAtendimento() {
           Dúvidas ou pedidos sobre seus dados podem ser enviados para <strong>lucerpy@lucerpy.com.br</strong>. Veja também os <Link href="/atendimento/termos">Termos de Uso do Atendimento Lucerpy</Link>.
         </p>
       </div>
+      </div>
+
+      <aside className={styles.side}>
+        <Indice alvo="atendimento" />
+      </aside>
     </main>
   );
 }
