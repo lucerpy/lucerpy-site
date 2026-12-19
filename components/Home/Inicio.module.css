@@ -43,5 +43,5 @@
 /* ---------- marcas ---------- */
 .marcas { padding-top: var(--section-y); }
 .marcas > h2 { padding-bottom: 16px; }
-/* celular: as duas em preto e branco, como em Quem somos */
-@media (max-width: 899px) { .foto { filter: grayscale(1); } }
+/* as duas em preto e branco, como em Quem somos */
+.foto { filter: grayscale(1); }
