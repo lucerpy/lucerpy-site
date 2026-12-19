@@ -8,6 +8,7 @@ precision highp float;
 uniform sampler2D uA, uB, uRastro;
 uniform vec2 uRes, uTamA, uTamB;
 uniform float uCelula, uBloco, uTroca;
+uniform float uGraoA, uGraoB; // tamanho do ponto de cada foto (1 = normal)
 uniform vec3 uFundo, uLima;
 uniform vec4 uFocoA, uFocoB; // tela em pé: ponto dos olhos (xy), largura a mostrar (z), altura na tela (w)
 
@@ -41,17 +42,18 @@ float tom(vec2 px) {
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  float celula = uCelula * (nova(px) > 0.5 ? uGraoB : uGraoA);
   vec3 r = texture2D(uRastro, px / uRes).rgb;
   float forca = r.r;
-  vec2 empurrao = (r.gb - 0.502) * 2.0 * forca * uCelula * 2.4;
+  vec2 empurrao = (r.gb - 0.502) * 2.0 * forca * celula * 2.4;
   vec2 q = px - empurrao;
   // grade girada 45 graus, como retícula de gráfica
   mat2 gira = mat2(0.7071, 0.7071, -0.7071, 0.7071);
   vec2 g = gira * q;
-  vec2 centro = (floor(g / uCelula) + 0.5) * uCelula;
+  vec2 centro = (floor(g / celula) + 0.5) * celula;
   vec2 centroTela = vec2(centro.x * gira[0][0] + centro.y * gira[0][1], centro.x * gira[1][0] + centro.y * gira[1][1]);
   float v = tom(centroTela);
-  float raio = uCelula * 0.6 * sqrt(v) * (1.0 + forca * 0.6);
+  float raio = celula * 0.6 * sqrt(v) * (1.0 + forca * 0.6);
   float ponto = (1.0 - smoothstep(raio - 1.0, raio + 1.0, distance(g, centro))) * step(0.02, v);
   vec3 cor = mix(uFundo, uLima, ponto);
   // sob o rastro a foto aparece nítida, ainda em preto e lima

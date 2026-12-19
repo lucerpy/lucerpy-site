@@ -35,6 +35,8 @@ const focoDe = (src) => {
   const f = FOCO[src.split('/').pop().replace('.jpg', '')];
   return f ? [f[0] / 1920, f[1] / 1200, f[2] / 1920, f[3]] : [0, 0, 0, 0];
 };
+// a rachada, cheia de falhas, só se lê no celular com o ponto menor
+const graoDe = (src) => (src.includes('escultura-2') ? 0.66 : 1);
 const TROCA_MS = 700;
 const PASSEIA_MS = 2500;
 const ANTES_MS = 2000; // a próxima foto começa a carregar só perto da troca
@@ -90,7 +92,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     const atr = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(atr);
     gl.vertexAttribPointer(atr, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['uA', 'uB', 'uRastro', 'uRes', 'uTamA', 'uTamB', 'uFocoA', 'uFocoB', 'uCelula', 'uBloco', 'uTroca', 'uFundo', 'uLima'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const u = Object.fromEntries(['uA', 'uB', 'uRastro', 'uRes', 'uTamA', 'uTamB', 'uFocoA', 'uFocoB', 'uGraoA', 'uGraoB', 'uCelula', 'uBloco', 'uTroca', 'uFundo', 'uLima'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     gl.uniform1i(u.uA, 0);
     gl.uniform1i(u.uB, 1);
     gl.uniform1i(u.uRastro, 2);
@@ -126,7 +128,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       if (!cache[i]) {
         const img = new window.Image();
         img.src = fotos[i];
-        cache[i] = img.decode().then(() => ({ img, w: img.naturalWidth, h: img.naturalHeight, foco: focoDe(fotos[i]) }));
+        cache[i] = img.decode().then(() => ({ img, w: img.naturalWidth, h: img.naturalHeight, foco: focoDe(fotos[i]), grao: graoDe(fotos[i]) }));
       }
       return cache[i];
     };
@@ -136,6 +138,8 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       gl.bindTexture(gl.TEXTURE_2D, foto.tex);
       gl.uniform2f(tam, foto.w, foto.h);
       gl.uniform4f(unidade ? u.uFocoB : u.uFocoA, ...foto.foco);
+      const celular = el.clientWidth < 600 && el.clientHeight > el.clientWidth;
+      gl.uniform1f(unidade ? u.uGraoB : u.uGraoA, celular ? foto.grao : 1);
     };
 
     // carimba o rastro: a cor guarda a direção do movimento
