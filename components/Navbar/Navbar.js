@@ -158,7 +158,7 @@ export default function Navbar() {
         <ul className={styles.itens}>
           {SERVICOS.map((x) => (
             <li key={x.nome}>
-              <Link href="/servicos" className={styles.item} onClick={() => setPainel(false)}>
+              <Link href={`/servicos#${x.slug}`} className={styles.item} onClick={() => setPainel(false)}>
                 <strong>{x.nome}<i aria-hidden="true">.</i></strong>
                 <span>{x.linha}</span>
               </Link>
@@ -186,7 +186,7 @@ export default function Navbar() {
             </div>
             <ul id="sub-celular" className={styles.sub} hidden={!sub}>
               {SERVICOS.map((x) => (
-                <li key={x.nome}><Link href="/servicos" onClick={() => setAberto(false)}>{x.nome}</Link></li>
+                <li key={x.nome}><Link href={`/servicos#${x.slug}`} onClick={() => setAberto(false)}>{x.nome}</Link></li>
               ))}
             </ul>
           </div>

@@ -1,0 +1,31 @@
+/* Painel em HTML e CSS, nas cores do site; se ajeita pela largura que o bloco der a ele. */
+.painel {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(16px, 2vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--control-text);
+}
+.selo { justify-self: start; padding: 4px 12px; border: 1px solid var(--color-primary); border-radius: var(--radius-xs); color: var(--color-primary); font-weight: 600; }
+.resumo, .quadros { display: grid; gap: 16px; margin: 0; }
+.resumo > div, .quadros table { padding: 16px; border-radius: var(--radius-md); background: var(--color-bg-light); }
+.resumo > div { display: flex; flex-direction: column; justify-content: space-between; }
+.resumo dt { color: var(--color-text-muted); line-height: 1.3; }
+.resumo dd { margin: 0; font-family: var(--font-heading); font-size: clamp(2rem, 8cqw, 4.5rem); font-weight: 800; line-height: 1.1; color: var(--color-primary); }
+.alerta dd { color: var(--color-accent); }
+.quadros table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.quadros caption { padding: 16px 16px 0; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--color-bg-light); text-align: left; font-weight: 600; }
+.quadros caption + tbody tr:first-child > * { padding-top: 12px; }
+.quadros th, .quadros td { padding: 6px 8px; text-align: left; font-weight: 400; white-space: nowrap; }
+.quadros th:first-child { padding-left: 16px; }
+.quadros td:last-child { padding-right: 16px; text-align: right; }
+.quadros tr:last-child > * { padding-bottom: 16px; }
+.quadros table { padding: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.trilho { width: 100%; }
+.trilho span { display: block; height: 12px; border-radius: var(--radius-xs); background: var(--color-primary); }
+@container (min-width: 420px) { .resumo { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 640px) { .quadros { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }

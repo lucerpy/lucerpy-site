@@ -166,10 +166,10 @@
 }
 .largo::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* ponte: o mouse não "sai" no vão */
 .encolhido .largo { width: var(--curta); top: 68px; }
-/* três serviços grandes na largura toda; respiro 8 do painel e raio 32 - 8 = 24 no item */
+/* quatro serviços grandes na largura toda; respiro 8 do painel e raio 32 - 8 = 24 no item */
 .largo[hidden] { display: none; }
 .largo { padding: 8px; }
-.itens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; }
+.itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; }
 .itens li { display: flex; }
 .item {
   flex: 1;
