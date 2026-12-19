@@ -1,6 +1,6 @@
 // Cabeçalho em pílula: tudo que se clica tem de ser o elemento de cima, no topo, encolhida e no meio da animação.
 // Uso: npx next start -p 5312  e depois  node components/Navbar/teste-pilula.mjs http://localhost:5312
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -94,8 +94,8 @@ for (const largura of [1366, 1690, 1920, 3440]) {
   if (!await ev(`!!document.querySelector('header [data-pingo]')?.getBoundingClientRect().width`)) falhas.push(`${largura}: pingo sumiu`);
 }
 ws.close();
-chrome.kill();
-await new Promise((r) => setTimeout(r, 1500));
-fs.rmSync(path.join(os.tmpdir(), 'teste-pilula'), { recursive: true, force: true, maxRetries: 5 });
+// no Windows o chrome.kill() deixa os filhos segurando o perfil: derruba a árvore antes de apagar
+if (process.platform === 'win32') spawnSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)]); else chrome.kill();
+try { fs.rmSync(path.join(os.tmpdir(), 'teste-pilula'), { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); } catch { console.warn('perfil de teste não apagado'); }
 console.log(falhas.length ? falhas.join('\n') : 'ok: pílula clicável em 1366, 1690, 1920 e 3440');
 process.exit(falhas.length ? 1 : 0);
