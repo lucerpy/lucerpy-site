@@ -3,6 +3,7 @@
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
+import fs from 'node:fs';
 
 const BASE = process.argv[2] || 'http://localhost:5312';
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -94,5 +95,7 @@ for (const largura of [1366, 1690, 1920, 3440]) {
 }
 ws.close();
 chrome.kill();
+await new Promise((r) => setTimeout(r, 1500));
+fs.rmSync(path.join(os.tmpdir(), 'teste-pilula'), { recursive: true, force: true, maxRetries: 5 });
 console.log(falhas.length ? falhas.join('\n') : 'ok: pílula clicável em 1366, 1690, 1920 e 3440');
 process.exit(falhas.length ? 1 : 0);
