@@ -72,7 +72,7 @@ export default function Inicio() {
                   <h3>{s.nome}</h3>
                   <p>{s.linha}</p>
                 </span>
-                <span className={styles.amostra} style={{ maxWidth: TELAS[s.nome].width }}>
+                <span className={styles.amostra}>
                   <Image {...TELAS[s.nome]} alt="" sizes="(max-width: 899px) 100vw, 55vw" />
                 </span>
               </Link>
