@@ -53,3 +53,29 @@
 
 .copy { margin-top: 32px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); }
 .legal { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Início: convite e e-mail enorme antes das colunas */
+.convite { padding-bottom: clamp(48px, 5vw, 96px); }
+.chamar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px var(--col-gap);
+  padding-block: clamp(16px, 3vw, 48px) clamp(32px, 4vw, 64px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+/* sobre o grafite, o preenchimento do botão no mouse é branco (o grafite sumiria) */
+.chamar a { --cheio: #FFFFFF; --sobre: var(--color-ink); }
+.chamar h2 { font-size: clamp(2.5rem, 6.6vw, 9rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+.chamar p { margin-top: 12px; font-size: var(--text-lead); }
+.email {
+  display: block;
+  margin-top: clamp(32px, 4vw, 64px);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8.3vw, 11rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--color-primary);
+}

@@ -1,10 +1,15 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Button from '@/components/Button/Button';
 import Image from 'next/image';
 import NewsletterForm from '@/app/blog/NewsletterForm';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import styles from './Rodape.module.css';
 
-// Rodapé curto, em grafite: logo pequena, navegação, contato e novidades em colunas.
+// Rodapé em grafite: logo, navegação, contato e novidades em colunas.
+// No Início ele abre com o convite e o e-mail em tamanho de título (direção Locomotive; internas esperam o ok).
 const PAGINAS = [
   { label: 'Home', href: '/' },
   { label: 'Serviços', href: '/servicos' },
@@ -20,8 +25,22 @@ const CONTATO = [
 ];
 
 export default function Rodape() {
+  const grande = usePathname() === '/';
   return (
     <footer className={styles.rodape} aria-label="Lucerpy">
+      {grande && (
+        <div className={`container ${styles.convite}`}>
+          <div className={styles.chamar}>
+            <div>
+              <h2>Vamos conversar?</h2>
+              <p>A primeira call é por nossa conta.</p>
+            </div>
+            <Button href="/contato" variant="primary">Falar com a Lucerpy</Button>
+          </div>
+          <a href="mailto:lucerpy@lucerpy.com.br" className={styles.email}>lucerpy<wbr />@lucerpy.com.br</a>
+        </div>
+      )}
+
       <div className={`container ${styles.linha}`}>
         <Link href="/" scroll={false} className={styles.marca}>
           <Image src="/logo/lucerpy-wordmark-white-lime-dot-transparent.webp" alt="Lucerpy" width={179} height={52} />
