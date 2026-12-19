@@ -1,0 +1,42 @@
+.mural { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-border); }
+@media (min-width: 900px) { .mural { grid-template-columns: repeat(4, 1fr); } }
+.mural li { border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+.celula {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: clamp(160px, 20vw, 520px);
+  padding: 16px 16px 56px;
+  color: var(--color-ink);
+  text-align: center;
+}
+.logo { width: 82%; height: auto; max-height: 60%; object-fit: contain; filter: brightness(0) invert(1); }
+.texto { font-family: var(--font-heading); font-size: clamp(1.75rem, 3.8vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: var(--track-gigante); }
+.legenda { position: absolute; left: 8px; right: 8px; bottom: 12px; font-size: 0.875rem; line-height: 1.3; }
+.legenda strong { display: block; }
+/* no toque a legenda fica sempre à vista; com mouse, aparece na célula apontada ou focada */
+@media (hover: hover) {
+  .legenda { opacity: 0; }
+  .celula:hover { background: var(--color-primary); color: var(--color-on-primary); }
+  .celula:hover .logo { filter: brightness(0); }
+  .celula:hover .legenda { opacity: 1; }
+}
+.celula:focus-visible { background: var(--color-primary); color: var(--color-on-primary); outline: 3px solid var(--color-ink); outline-offset: -6px; box-shadow: none; }
+.celula:focus-visible .logo { filter: brightness(0); }
+.celula:focus-visible .legenda { opacity: 1; }
+.todos {
+  display: block;
+  padding: clamp(32px, 4vw, 96px) var(--gutter);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 9vw, 14rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--track-gigante);
+  text-align: center;
+}
+.todos:hover, .todos:focus-visible { background: var(--color-primary); color: var(--color-on-primary); }

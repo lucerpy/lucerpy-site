@@ -78,6 +78,9 @@
   /* UMA margem lateral para o site todo (cabeçalho, rodapé, hero, seções, faixa final):
      cresce com a tela, 24px a 390 até 200px a 3440 */
   --gutter: clamp(24px, 5vw, 200px);
+
+  /* títulos gigantes: espaço entre letras em que nenhuma encosta na outra */
+  --track-gigante: 0;
 }
 
 @layer base {

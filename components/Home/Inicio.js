@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Button from '@/components/Button/Button';
 import Abertura from './Abertura';
 import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
-import ListaProjetos from './ListaProjetos';
+import Mural from './Mural';
 import { SERVICOS } from './servicos-data';
 import styles from './Inicio.module.css';
 
@@ -12,17 +12,15 @@ const PESSOAS = [
   { nome: 'Lucas Pereira', papel: 'Especialista em automação e dados', foto: '/team/lucas-pereira.png', lado: 800 },
 ];
 
-// Pedaços legíveis de telas reais, um por serviço, no tamanho real do recorte.
-const TELAS = {
-  'UX/UI Design': { src: '/cases/inicio/servico-design.avif', width: 1440, height: 720 },
-  'Desenvolvimento Web': { src: '/cases/inicio/servico-web.avif', width: 1830, height: 915 },
-  'Automações & CRMs': { src: '/cases/inicio/servico-automacao.avif', width: 1370, height: 685 },
-};
-
 export default function Inicio() {
   return (
     <>
       <Abertura />
+
+      <section className={styles.marcas} aria-labelledby="inicio-projetos">
+        <h2 id="inicio-projetos" className={`container ${styles.rotulo}`}>Quem já trabalhou com a gente</h2>
+        <Mural />
+      </section>
 
       <section className={`container ${styles.quem}`} aria-labelledby="inicio-quem">
         <div className={styles.cabeca}>
@@ -43,14 +41,6 @@ export default function Inicio() {
         </ul>
       </section>
 
-      <section className={`container ${styles.bloco}`} aria-labelledby="inicio-projetos">
-        <div className={styles.cabeca}>
-          <h2 id="inicio-projetos" className={styles.rotulo}>Projetos</h2>
-          <Button href="/projetos" variant="secondary">Todos os projetos</Button>
-        </div>
-        <ListaProjetos />
-      </section>
-
       <section className={`container ${styles.bloco}`} aria-labelledby="inicio-servicos">
         <div className={styles.cabeca}>
           <h2 id="inicio-servicos" className={styles.rotulo}>Serviços</h2>
@@ -63,9 +53,6 @@ export default function Inicio() {
                 <span>
                   <h3>{s.nome}</h3>
                   <p>{s.linha}</p>
-                </span>
-                <span className={styles.amostra}>
-                  <Image {...TELAS[s.nome]} alt="" sizes="(max-width: 899px) 100vw, 55vw" />
                 </span>
               </Link>
             </li>

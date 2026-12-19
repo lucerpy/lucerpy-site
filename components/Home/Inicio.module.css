@@ -1,74 +1,5 @@
 /* Início: dois tamanhos que importam (enorme e pequeno), fios finos, margem única do site. */
 
-/* ---------- 1. abertura: o título manda; embaixo, os trabalhos passando ---------- */
-.abertura { padding-bottom: var(--section-y); }
-.chamada {
-  display: grid;
-  gap: 16px var(--col-gap);
-  align-items: end;
-  padding-block: clamp(24px, 2.6vw, 48px);
-}
-.titulo {
-  font-size: clamp(2.5rem, 5.6vw, 7.5rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-.lado { display: grid; gap: 16px; justify-items: start; }
-.lado p { font-size: var(--text-lead); line-height: 1.4; max-width: 24em; }
-@media (min-width: 1000px) {
-  .chamada { grid-template-columns: minmax(0, 7fr) minmax(0, 2fr); }
-  /* o botão termina na linha de base da última linha do título */
-  .lado { padding-bottom: calc(clamp(2.5rem, 5.6vw, 7.5rem) * 0.17); }
-}
-/* sem repetir na tela: em cada fileira, os vãos fazem os outros cartões nunca serem mais estreitos que a janela */
-.fitas {
-  --cartao: clamp(260px, 30vw, 576px);
-  --vao: max(16px, calc((100vw - 3 * var(--cartao)) / 4));
-  display: grid;
-  gap: 16px;
-}
-.fitasCabeca { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.pausa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-ink);
-  border-radius: 50%;
-  color: var(--color-ink);
-}
-.fita { overflow: hidden; }
-.unica { display: none; }
-@media (min-width: 2300px) {
-  .dupla { display: none; }
-  .unica { display: block; --vao: 16px; }
-}
-.trilho { display: flex; width: max-content; animation: passa 70s linear infinite; }
-.invertida .trilho { animation-direction: reverse; }
-.trilho ul { display: flex; gap: var(--vao); padding-right: var(--vao); }
-@keyframes passa { to { transform: translateX(-50%); } }
-.parado .trilho,
-.fita:hover .trilho { animation-play-state: paused; }
-/* no teclado a fileira para no lugar e rola até o cartão em foco */
-.fita:has(:focus-visible) { overflow-x: auto; }
-.fita:has(:focus-visible) .trilho { animation: none; }
-.cartao { display: block; width: var(--cartao); }
-.tela { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-bg-light); }
-.tela img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1); }
-.legenda { display: block; padding-top: 8px; font-size: 0.9375rem; color: var(--color-text-muted); }
-.legenda strong { display: block; color: var(--color-ink); font-weight: 600; }
-@media (hover: hover) { .cartao:hover img { transform: scale(1.04); } }
-@media (prefers-reduced-motion: reduce) {
-  .trilho { animation: none; }
-  .fita { overflow-x: auto; }
-  .pausa { display: none; }
-}
-
-/* ---------- comum ---------- */
-.bloco { padding-block: var(--section-y); }
 .rotulo {
   font-family: var(--font-body);
   font-size: var(--text-lead);
@@ -107,34 +38,6 @@
 }
 
 /* ---------- 3. projetos ---------- */
-.lista li { border-bottom: 1px solid var(--color-border); }
-.linha { display: grid; grid-template-columns: minmax(0, 1fr) 40%; align-items: center; gap: 4px var(--col-gap); padding-block: 12px; }
-.nome {
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 3.6vw, 5rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  align-self: end;
-}
-.tipo { align-self: start; color: var(--color-text-muted); font-size: 0.9375rem; }
-.faixa { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
-.faixa .larga { display: none; }
-.faixa img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1); }
-@media (min-width: 900px) {
-  .linha { grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.7fr); padding-block: 10px; }
-  .nome { align-self: center; grid-column: 1; grid-row: 1; transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1); }
-  .faixa { grid-column: 2; grid-row: 1; aspect-ratio: 16 / 9; width: clamp(240px, 18vw, 480px); }
-  .faixa .estreita { display: none; }
-  .faixa .larga { display: block; }
-  .tipo { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; text-align: right; font-size: var(--text-lead); }
-}
-@media (hover: hover) {
-  .lista .linha:hover { box-shadow: 0 2px 0 var(--color-primary-line); }
-  .linha:hover .nome { transform: translateX(12px); }
-  .linha:hover img { transform: scale(1.08); }
-}
-
 /* ---------- 4. serviços ---------- */
 .servicos li { border-bottom: 1px solid var(--color-border); }
 .servico { display: grid; gap: 16px var(--col-gap); align-items: center; padding-block: clamp(20px, 2vw, 32px); }
@@ -145,15 +48,7 @@
   letter-spacing: -0.035em;
 }
 .servico p { margin-top: 12px; font-size: var(--text-lead); }
-/* 1370 = a menor das três telas: mesma largura para todas, sem ampliar */
-.amostra { display: block; justify-self: end; width: 100%; max-width: 1370px; overflow: hidden; }
-.amostra img { display: block; width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1); }
-@media (hover: hover) { .servico:hover img { transform: scale(1.04); } }
-@media (min-width: 900px) {
-  .servico { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .nome, .faixa img, .amostra img, .tela img { transition: none; }
-  .linha:hover .nome, .linha:hover img, .servico:hover img, .cartao:hover img { transform: none; }
-}
+/* ---------- marcas ---------- */
+.marcas { padding-top: var(--section-y); }
+.marcas > h2 { padding-bottom: 16px; }
