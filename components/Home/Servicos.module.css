@@ -72,8 +72,9 @@
   border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
-.exemplo { align-self: center; padding: 0 var(--gutter) 40px 0; }
-@media (min-width: 992px) { .exemplo { padding-block: 40px; } }
+.exemplo { min-width: 0; padding: 0 var(--gutter) 40px 0; }
+/* só no computador: em coluna, align-self encolhia o painel (container-type não tem largura própria) */
+@media (min-width: 992px) { .exemplo { align-self: center; padding-block: 40px; } }
 
 /* a captura sai pela direita e por baixo */
 .shot {

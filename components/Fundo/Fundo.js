@@ -157,6 +157,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     };
 
     const pinta = () => {
+      if (!texRastro) return; // o pausar/soltar pode pedir um quadro antes da primeira foto carregar
       gl.activeTexture(gl.TEXTURE2);
       gl.bindTexture(gl.TEXTURE_2D, texRastro);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, rastro);
