@@ -1,45 +1,58 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { VERTICE, FRAGMENTO } from './shaders';
 import styles from './Fundo.module.css';
 
 // Fundo da abertura: foto real em retícula grossa, preto e lima (WebGL, sem biblioteca).
 //
-//   <Fundo indice={i} onIndice={setI} pausado={bool} />
+//   <Fundo indice={i} onIndice={setI} pausado={bool} />           (abertura)
+//   <Fundo fotos={['/hero/x.jpg']} sombra={false} prioridade={false} />   (outra seção)
 //
+// Pode haver vários na página: o WebGL só existe enquanto o fundo está perto da tela.
 // Preenche o pai. A versão vem de ?hero=1, 2 ou 3 (ou da prop `versao`). A cada `intervalo` ms chama
 // onIndice(próxima). Sem WebGL ou com movimento reduzido fica a foto reticulada parada.
+// 1 escultura (principal), 2 concreto, 3 máquina. A segunda foto de cada uma é a que entra em blocos.
 const VERSOES = {
   1: ['/hero/escultura-1.jpg', '/hero/escultura-3.jpg'],
+  2: ['/hero/concreto-1.jpg', '/hero/concreto-3.jpg'],
+  3: ['/hero/maquina-1.jpg', '/hero/maquina-3.jpg'],
 };
 const TROCA_MS = 700;
 const PASSEIA_MS = 2500;
 const MAX_PIXELS = 2_200_000;
 const RASTRO = 160; // largura do canvas do rastro
 
-export default function Fundo({ versao, indice = 0, onIndice, pausado = false, intervalo = 5000 }) {
+export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, pausado = false, intervalo = 5000, sombra = true, prioridade = true }) {
   const raiz = useRef(null);
-  const tela = useRef(null);
+  const [perto, setPerto] = useState(false);
   const motor = useRef(null);
   const avisa = useRef(onIndice);
   const [viva, setViva] = useState(false);
   const [daUrl, setDaUrl] = useState(1);
   const n = versao || daUrl;
-  const fotos = VERSOES[n] || VERSOES[1];
+  const lista = proprias ? proprias.join('|') : '';
+  const fotos = useMemo(() => (lista ? lista.split('|') : VERSOES[n] || VERSOES[1]), [lista, n]);
 
   useEffect(() => { avisa.current = onIndice; }, [onIndice]);
   useEffect(() => {
     const v = Number(new URLSearchParams(window.location.search).get('hero'));
     if (VERSOES[v]) setDaUrl(v);
   }, []);
+  // o navegador limita quantos WebGL existem ao mesmo tempo: longe da tela, solta o contexto
+  useEffect(() => {
+    const o = new IntersectionObserver(([e]) => setPerto(e.isIntersecting), { rootMargin: '50% 0px' });
+    o.observe(raiz.current);
+    return () => o.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = raiz.current;
     const pai = el.closest('section') || el.parentElement;
-    const canvas = tela.current;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!perto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const canvas = document.createElement('canvas'); // um novo a cada vez: contexto solto não volta
+    canvas.className = styles.tela;
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     if (!gl) return undefined;
 
@@ -222,6 +235,7 @@ export default function Fundo({ versao, indice = 0, onIndice, pausado = false, i
 
     carrega(0).then((foto) => {
       if (!vivo) return;
+      el.appendChild(canvas);
       mede();
       liga(0, foto, u.uTamA);
       liga(1, foto, u.uTamB);
@@ -253,20 +267,20 @@ export default function Fundo({ versao, indice = 0, onIndice, pausado = false, i
       pai.removeEventListener('pointermove', move);
       document.removeEventListener('visibilitychange', acorda);
       canvas.removeEventListener('webglcontextlost', perdeu);
-      gl.deleteProgram(prog);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas.remove();
       setViva(false);
     };
-  }, [fotos, intervalo]);
+  }, [fotos, intervalo, perto]);
 
-  useEffect(() => { motor.current?.pausa(pausado); }, [pausado, fotos, intervalo]);
-  useEffect(() => { motor.current?.vai(indice); }, [indice, fotos, intervalo]);
+  useEffect(() => { motor.current?.pausa(pausado); }, [pausado, fotos, intervalo, perto]);
+  useEffect(() => { motor.current?.vai(indice); }, [indice, fotos, intervalo, perto]);
 
   return (
-    <div ref={raiz} className={`${styles.fundo} ${viva ? styles.viva : ''}`} aria-hidden="true">
+    <div ref={raiz} className={`${styles.fundo} ${sombra ? styles.sombra : ''} ${viva ? styles.viva : ''}`} aria-hidden="true">
       <div className={styles.parada}>
-        <Image className={styles.foto} src={fotos[viva ? 0 : indice % fotos.length]} alt="" fill sizes="100vw" priority />
+        <Image className={styles.foto} src={fotos[viva ? 0 : indice % fotos.length]} alt="" fill sizes="100vw" priority={prioridade} />
       </div>
-      <canvas ref={tela} className={styles.tela} />
     </div>
   );
 }

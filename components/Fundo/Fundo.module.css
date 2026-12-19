@@ -31,10 +31,21 @@
 .viva .tela { opacity: 1; }
 .viva .parada { visibility: hidden; }
 
-/* o título vai embaixo: aqui a arte escurece, para o texto claro passar em AA em qualquer quadro */
-.fundo::after {
+/* véu embaixo, onde vai o título (largura toda): leve o bastante para o rosto continuar aparecendo,
+   forte o bastante para o texto branco passar em AA sobre o ponto lima mais claro */
+.sombra::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.8) 30%, rgba(12, 13, 17, 0) 52%);
+  background: linear-gradient(to top, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.62) 22%, rgba(12, 13, 17, 0.48) 42%, rgba(12, 13, 17, 0) 62%);
+}
+
+/* janela baixa (notebook): o título sobe mais na tela, o véu sobe junto */
+@media (max-height: 850px) and (min-aspect-ratio: 3 / 2) {
+  .sombra::after { background: linear-gradient(to top, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.62) 28%, rgba(12, 13, 17, 0.5) 56%, rgba(12, 13, 17, 0) 76%); }
+}
+
+/* retrato estreito: o título ocupa a largura toda */
+@media (max-aspect-ratio: 4 / 5) {
+  .sombra::after { background: linear-gradient(to top, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.8) 30%, rgba(12, 13, 17, 0) 52%); }
 }
