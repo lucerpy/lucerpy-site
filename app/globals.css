@@ -392,3 +392,6 @@ main:focus {
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+/* o cursor é a própria bola enquanto ela cresce (BolaCobre) */
+html[data-cobrindo] [data-bola-cursor] { opacity: 0; }

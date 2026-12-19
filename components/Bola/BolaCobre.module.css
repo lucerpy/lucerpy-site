@@ -7,5 +7,4 @@
 .palco[data-cobrindo] { position: fixed; inset: 0; z-index: 61; flex-direction: column; overflow: hidden; pointer-events: none; }
 .palco[data-cobrindo] .miolo { flex: 1 0 auto; max-width: 100%; }
 .palco[data-cobrindo] a { pointer-events: auto; }
-/* o cursor é a própria bola enquanto ela cresce */
-:global(html[data-cobrindo] [data-bola-cursor]) { opacity: 0; }
+/* o cursor some enquanto a bola cresce: regra em app/globals.css (CSS Module não aceita seletor só global) */
