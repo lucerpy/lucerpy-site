@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/Button/Button';
-import Fitas from './Fitas';
+import Abertura from './Abertura';
 import ListaProjetos from './ListaProjetos';
 import { SERVICOS } from './servicos-data';
 import styles from './Inicio.module.css';
@@ -21,16 +21,7 @@ const TELAS = {
 export default function Inicio() {
   return (
     <>
-      <section className={styles.abertura} aria-labelledby="inicio-titulo">
-        <div className={`container ${styles.chamada}`}>
-          <h1 id="inicio-titulo" className={styles.titulo}>Sites rápidos que transformam visitantes em clientes.</h1>
-          <div className={styles.lado}>
-            <p>UX/UI, sites, landing pages e automações construídas com estratégia.</p>
-            <Button href="/contato" variant="primary">Começar projeto</Button>
-          </div>
-        </div>
-        <Fitas />
-      </section>
+      <Abertura />
 
       <section className={`container ${styles.quem}`} aria-labelledby="inicio-quem">
         <div className={styles.cabeca}>

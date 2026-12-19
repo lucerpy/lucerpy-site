@@ -1,0 +1,40 @@
+/* Abertura: a arte ocupa o alto; o título fica embaixo, em fundo liso, e aguenta de 4 a 9 palavras. */
+.abertura {
+  display: flex;
+  flex-direction: column;
+  height: max(560px, 100svh);
+  /* a arte passa por baixo do cabeçalho em pílula */
+  margin-top: calc(-1 * var(--header-h, 0px));
+  padding-top: var(--header-h, 0px);
+  background: #0C0D11;
+  color: #FFFFFF;
+}
+.arte { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.base { padding-block: clamp(20px, 2.5vw, 56px); }
+.titulo {
+  max-width: 17em;
+  font-size: clamp(2.5rem, 5.4vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.pausa {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: 8px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-full);
+  color: inherit;
+}
+.abertura :focus-visible { outline: 3px solid var(--color-primary); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pausa { display: none; }
+}

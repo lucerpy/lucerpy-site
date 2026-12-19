@@ -1,40 +1,34 @@
-import { ViewTransition } from 'react';
-import Link from 'next/link';
-import CartaoTela from '@/components/CartaoTela/CartaoTela';
-import Button from '@/components/Button/Button';
-import LogoBola from '@/components/Bola/LogoBola';
-import { SHOWCASE } from '@/app/projetos/projects-data';
-import { COR_CLIENTE } from './clientes';
-import { CLIENTES } from './mosaico-data';
-import styles from './Home.module.css';
+'use client';
 
-// Bloco 1: o nome inteiro (a bola é o ponto), a frase e o botão junto dele, e trabalho real no resto da janela.
+import { useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+import Blocos from '@/components/Blocos/Blocos';
+import styles from './Abertura.module.css';
+
+// palavras inteiras: o nome da marca não se parte em duas linhas
+const COMPOSICOES = [
+  [['Lucerpy', 'claro']],
+  [['Design', 'claro'], ['Código', 'lima']],
+  [['Sites', 'lima'], ['Lojas', 'claro']],
+];
+
+// Abertura em tela inteira, só com a nossa identidade: letras gigantes em blocos (components/Blocos)
+// e o título em texto real, embaixo, sobre fundo liso.
 export default function Abertura() {
+  const [indice, setIndice] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  const Icone = pausado ? Play : Pause;
+
   return (
-    <section className={styles.abertura}>
-      <div className="container">
-        <LogoBola className={styles.nome} />
-        <div className={styles.venda}>
-          <div>
-            <h1 className={styles.titulo}>Sites rápidos que transformam visitantes em clientes.</h1>
-            <p className={styles.apoio}>UX/UI, sites, landing pages e automações construídas com estratégia.</p>
-          </div>
-          <Button href="/contato" variant="primary">Começar projeto</Button>
-        </div>
-        <ul className={styles.faixa}>
-          {SHOWCASE.map((p, i) => (
-            <li key={p.href}>
-              <ViewTransition name={`case-${p.href.split('/').pop()}`} share="case" default="none">
-              <Link href={p.href} className={styles.quadro} style={{ '--cliente': COR_CLIENTE[p.href] }}>
-                <span className={`${styles.quadroNome} ${CLIENTES.find((c) => c.href === p.href)?.texto === '#16181F' ? styles.nomeEscuro : ''}`}>{p.title}</span>
-                <span className={styles.quadroTela}>
-                  <CartaoTela href={p.href} src={p.image} alt={`${p.title}: tela do site`} sizes="(max-width: 767px) 50vw, 25vw" priority={i < 2} />
-                </span>
-              </Link>
-              </ViewTransition>
-            </li>
-          ))}
-        </ul>
+    <section className={styles.abertura} aria-labelledby="inicio-titulo">
+      <div className={styles.arte}>
+        <Blocos composicoes={COMPOSICOES} indice={indice} onIndice={setIndice} pausado={pausado} />
+        <button type="button" className={styles.pausa} onClick={() => setPausado((v) => !v)} aria-pressed={pausado} aria-label="Pausar a animação da abertura">
+          <Icone size={16} fill="currentColor" aria-hidden="true" />
+        </button>
+      </div>
+      <div className={`container ${styles.base}`}>
+        <h1 id="inicio-titulo" className={styles.titulo}>Sites rápidos que transformam visitantes em clientes.</h1>
       </div>
     </section>
   );
