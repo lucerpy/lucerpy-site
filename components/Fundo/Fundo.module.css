@@ -1,0 +1,40 @@
+/* Preenche o pai (o pai precisa de position: relative e de altura). */
+.fundo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0c0d11;
+  pointer-events: none;
+}
+
+/* Foto parada já reticulada: primeira pintura, sem WebGL e movimento reduzido.
+   O verde vem da mistura com o bloco lima; a máscara desenha os pontos grossos. */
+.parada {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: var(--color-primary, #ccec7b);
+  -webkit-mask: radial-gradient(circle, #000 56%, transparent 66%) 0 0 / 10px 10px;
+  mask: radial-gradient(circle, #000 56%, transparent 66%) 0 0 / 10px 10px;
+}
+
+.foto { object-fit: cover; object-position: 68% top; mix-blend-mode: multiply; filter: brightness(0.85) contrast(1.15); }
+
+.tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.viva .tela { opacity: 1; }
+.viva .parada { visibility: hidden; }
+
+/* o título vai embaixo: aqui a arte escurece, para o texto claro passar em AA em qualquer quadro */
+.fundo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.8) 30%, rgba(12, 13, 17, 0) 52%);
+}

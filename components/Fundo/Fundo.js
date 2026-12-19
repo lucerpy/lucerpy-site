@@ -1,0 +1,272 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { VERTICE, FRAGMENTO } from './shaders';
+import styles from './Fundo.module.css';
+
+// Fundo da abertura: foto real em retícula grossa, preto e lima (WebGL, sem biblioteca).
+//
+//   <Fundo indice={i} onIndice={setI} pausado={bool} />
+//
+// Preenche o pai. A versão vem de ?hero=1, 2 ou 3 (ou da prop `versao`). A cada `intervalo` ms chama
+// onIndice(próxima). Sem WebGL ou com movimento reduzido fica a foto reticulada parada.
+const VERSOES = {
+  1: ['/hero/escultura-1.jpg', '/hero/escultura-3.jpg'],
+};
+const TROCA_MS = 700;
+const PASSEIA_MS = 2500;
+const MAX_PIXELS = 2_200_000;
+const RASTRO = 160; // largura do canvas do rastro
+
+export default function Fundo({ versao, indice = 0, onIndice, pausado = false, intervalo = 5000 }) {
+  const raiz = useRef(null);
+  const tela = useRef(null);
+  const motor = useRef(null);
+  const avisa = useRef(onIndice);
+  const [viva, setViva] = useState(false);
+  const [daUrl, setDaUrl] = useState(1);
+  const n = versao || daUrl;
+  const fotos = VERSOES[n] || VERSOES[1];
+
+  useEffect(() => { avisa.current = onIndice; }, [onIndice]);
+  useEffect(() => {
+    const v = Number(new URLSearchParams(window.location.search).get('hero'));
+    if (VERSOES[v]) setDaUrl(v);
+  }, []);
+
+  useEffect(() => {
+    const el = raiz.current;
+    const pai = el.closest('section') || el.parentElement;
+    const canvas = tela.current;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return undefined;
+
+    const compila = (tipo, fonte) => {
+      const s = gl.createShader(tipo);
+      gl.shaderSource(s, fonte);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compila(gl.VERTEX_SHADER, VERTICE));
+    gl.attachShader(prog, compila(gl.FRAGMENT_SHADER, FRAGMENTO));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return undefined;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const atr = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(atr);
+    gl.vertexAttribPointer(atr, 2, gl.FLOAT, false, 0, 0);
+    const u = Object.fromEntries(['uA', 'uB', 'uRastro', 'uRes', 'uTamA', 'uTamB', 'uCelula', 'uBloco', 'uTroca', 'uFundo', 'uLima'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    gl.uniform1i(u.uA, 0);
+    gl.uniform1i(u.uB, 1);
+    gl.uniform1i(u.uRastro, 2);
+    gl.uniform3f(u.uFundo, 12 / 255, 13 / 255, 17 / 255);
+    gl.uniform3f(u.uLima, 204 / 255, 236 / 255, 123 / 255);
+
+    const textura = (unidade, fonte) => {
+      const t = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unidade);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, fonte);
+      return t;
+    };
+    const rastro = document.createElement('canvas');
+    const rx = rastro.getContext('2d');
+    let texRastro = null;
+
+    let vivo = true;
+    let raf = 0;
+    let relogio = 0;
+    let naTela = true;
+    let parado = false;
+    let atual = 0;
+    let pedido = 0;
+    let troca = null; // { inicio, tex }
+    let antes = 0;
+    const cache = [];
+    const mouse = { x: 0, y: 0, px: 0, py: 0, visto: -Infinity, novo: false };
+
+    const carrega = (i) => {
+      if (!cache[i]) {
+        const img = new window.Image();
+        img.src = fotos[i];
+        cache[i] = img.decode().then(() => ({ img, w: img.naturalWidth, h: img.naturalHeight }));
+      }
+      return cache[i];
+    };
+    const liga = (unidade, foto, tam) => {
+      foto.tex ||= textura(unidade, foto.img);
+      gl.activeTexture(gl.TEXTURE0 + unidade);
+      gl.bindTexture(gl.TEXTURE_2D, foto.tex);
+      gl.uniform2f(tam, foto.w, foto.h);
+    };
+
+    // carimba o rastro: a cor guarda a direção do movimento
+    const marca = (x, y, vx, vy) => {
+      const k = rastro.width / canvas.width;
+      const v = Math.hypot(vx, vy);
+      if (v < 0.5) return;
+      const raio = rastro.width * 0.12;
+      const g = rx.createRadialGradient(x * k, y * k, 0, x * k, y * k, raio);
+      const cor = `255, ${Math.round(128 + (vx / v) * 127)}, ${Math.round(128 + (vy / v) * 127)}`;
+      g.addColorStop(0, `rgba(${cor}, ${Math.min(0.95, v / 25)})`);
+      g.addColorStop(1, `rgba(${cor}, 0)`);
+      rx.fillStyle = g;
+      rx.fillRect(x * k - raio, y * k - raio, raio * 2, raio * 2);
+    };
+
+    const pinta = () => {
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, texRastro);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, rastro);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const desenha = (agora) => {
+      raf = 0;
+      const dt = Math.min(48, antes ? agora - antes : 16);
+      antes = agora;
+      if (agora - mouse.visto > PASSEIA_MS) {
+        const t = agora / 1000;
+        const x = canvas.width * (0.64 + 0.22 * Math.sin(t * 0.5));
+        const y = canvas.height * (0.36 + 0.2 * Math.sin(t * 0.83 + 1));
+        if (mouse.novo) marca(x, y, (x - mouse.px) * 5, (y - mouse.py) * 5);
+        mouse.px = x;
+        mouse.py = y;
+        mouse.novo = true;
+      }
+      // o rastro apaga aos poucos (volta para "sem força, sem direção")
+      rx.fillStyle = `rgba(0, 128, 128, ${1 - Math.pow(0.955, dt / 16)})`;
+      rx.fillRect(0, 0, rastro.width, rastro.height);
+      let t = 0;
+      if (troca) {
+        t = Math.min(1, (agora - troca.inicio) / TROCA_MS);
+        if (t === 1) {
+          liga(0, troca.foto, u.uTamA);
+          troca = null;
+          t = 0;
+        }
+      }
+      gl.uniform1f(u.uTroca, t);
+      pinta();
+      roda();
+    };
+    const ligado = () => vivo && naTela && !document.hidden && !parado;
+    const roda = () => { if (!raf && ligado()) raf = requestAnimationFrame(desenha); };
+    const agenda = () => {
+      clearTimeout(relogio);
+      if (!ligado() || fotos.length < 2 || !avisa.current) return;
+      relogio = setTimeout(() => avisa.current?.((pedido + 1) % fotos.length), intervalo);
+    };
+    const vai = (i) => {
+      pedido = i % fotos.length;
+      agenda();
+      if (pedido === atual) return;
+      const alvo = pedido;
+      carrega(alvo).then((foto) => {
+        if (!vivo || pedido !== alvo || alvo === atual) return;
+        atual = alvo;
+        liga(1, foto, u.uTamB);
+        troca = { inicio: performance.now(), foto };
+        roda();
+        carrega((alvo + 1) % fotos.length);
+      }).catch(() => {});
+    };
+
+    const mede = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (!w || !h) return;
+      const escala = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(MAX_PIXELS / (w * h)));
+      canvas.width = Math.round(w * escala);
+      canvas.height = Math.round(h * escala);
+      rastro.width = RASTRO;
+      rastro.height = Math.max(1, Math.round((RASTRO * h) / w));
+      rx.fillStyle = 'rgb(0, 128, 128)';
+      rx.fillRect(0, 0, rastro.width, rastro.height);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(u.uRes, canvas.width, canvas.height);
+      gl.uniform1f(u.uCelula, Math.max(8, Math.min(18, w / 130)) * escala);
+      gl.uniform1f(u.uBloco, Math.max(48, w / 16) * escala);
+      mouse.novo = false;
+    };
+
+    const move = (e) => {
+      if (e.pointerType === 'touch' || !ligado()) return;
+      const r = el.getBoundingClientRect();
+      const k = canvas.width / r.width;
+      const x = (e.clientX - r.left) * k;
+      const y = (e.clientY - r.top) * k;
+      if (mouse.novo && performance.now() - mouse.visto < 200) {
+        const vx = x - mouse.px;
+        const vy = y - mouse.py;
+        const passos = Math.min(10, Math.ceil(Math.hypot(vx, vy) / (canvas.width * 0.03)) || 1);
+        for (let i = 1; i <= passos; i++) marca(mouse.px + (vx * i) / passos, mouse.py + (vy * i) / passos, vx, vy);
+      }
+      mouse.px = x;
+      mouse.py = y;
+      mouse.novo = true;
+      mouse.visto = performance.now();
+      roda();
+    };
+
+    const acorda = () => { antes = 0; mouse.novo = false; agenda(); roda(); };
+    const observa = new IntersectionObserver(([e]) => { naTela = e.isIntersecting; acorda(); });
+    const tamanho = new ResizeObserver(() => { mede(); if (texRastro) pinta(); });
+    const perdeu = (e) => { e.preventDefault(); vivo = false; setViva(false); };
+
+    carrega(0).then((foto) => {
+      if (!vivo) return;
+      mede();
+      liga(0, foto, u.uTamA);
+      liga(1, foto, u.uTamB);
+      texRastro = textura(2, rastro);
+      observa.observe(el);
+      tamanho.observe(el);
+      pai.addEventListener('pointermove', move, { passive: true });
+      document.addEventListener('visibilitychange', acorda);
+      canvas.addEventListener('webglcontextlost', perdeu);
+      pinta();
+      setViva(true);
+      vai(pedido);
+      acorda();
+      if (fotos.length > 1) carrega(1);
+    }).catch(() => {});
+
+    motor.current = {
+      vai,
+      pausa: (v) => { parado = v; if (v) { cancelAnimationFrame(raf); raf = 0; clearTimeout(relogio); } else acorda(); },
+    };
+
+    return () => {
+      vivo = false;
+      motor.current = null;
+      cancelAnimationFrame(raf);
+      clearTimeout(relogio);
+      observa.disconnect();
+      tamanho.disconnect();
+      pai.removeEventListener('pointermove', move);
+      document.removeEventListener('visibilitychange', acorda);
+      canvas.removeEventListener('webglcontextlost', perdeu);
+      gl.deleteProgram(prog);
+      setViva(false);
+    };
+  }, [fotos, intervalo]);
+
+  useEffect(() => { motor.current?.pausa(pausado); }, [pausado, fotos, intervalo]);
+  useEffect(() => { motor.current?.vai(indice); }, [indice, fotos, intervalo]);
+
+  return (
+    <div ref={raiz} className={`${styles.fundo} ${viva ? styles.viva : ''}`} aria-hidden="true">
+      <div className={styles.parada}>
+        <Image className={styles.foto} src={fotos[viva ? 0 : indice % fotos.length]} alt="" fill sizes="100vw" priority />
+      </div>
+      <canvas ref={tela} className={styles.tela} />
+    </div>
+  );
+}
