@@ -60,8 +60,8 @@ export default function Rodape() {
 
       <div className="container">
         <Link href="/" scroll={false} className={styles.marca} aria-label="Lucerpy, voltar ao início">
-          {/* desenho oficial com a caixa justa (encosta nas margens) e o ponto redondo */}
-          <img src="/logo/marca-deitada-rodape.svg" alt="" width={2091} height={487} loading="lazy" />
+          {/* a logo com as curvas da fonte Baloo 2 (OFL), conferida contra o oficial; caixa justa */}
+          <img src="/logo/marca-deitada-rodape.svg" alt="" width={2091} height={484} loading="lazy" />
         </Link>
       </div>
     </footer>
