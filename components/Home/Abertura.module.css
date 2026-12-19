@@ -1,5 +1,6 @@
 /* Abertura: a arte ocupa o alto; o título fica embaixo, em fundo liso, e aguenta de 4 a 9 palavras. */
 .abertura {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: max(560px, 100svh);
@@ -9,23 +10,20 @@
   background: #0C0D11;
   color: #FFFFFF;
 }
-.arte { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.arte { position: absolute; inset: 0; overflow: hidden; }
 .base {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px var(--col-gap);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
   padding-block: clamp(20px, 2.5vw, 56px);
+  pointer-events: none;
 }
-/* no computador o botão termina na linha de base do título */
-@media (min-width: 1000px) {
-  .base { flex-wrap: nowrap; }
-  .base > a { flex: none; margin-bottom: 0.4rem; }
-}
+.base > a { pointer-events: auto; }
 .titulo {
-  flex: 1;
-  max-width: 17em;
   font-size: clamp(2.5rem, 5.4vw, 7.5rem);
   font-weight: 800;
   line-height: 0.95;
@@ -34,9 +32,9 @@
 }
 .pausa {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   right: var(--gutter);
-  bottom: 8px;
+  bottom: 104px;
   display: inline-flex;
   flex: none;
   align-items: center;

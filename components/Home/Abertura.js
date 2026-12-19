@@ -2,19 +2,11 @@
 
 import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
-import Blocos from '@/components/Blocos/Blocos';
+import Fundo from '@/components/Fundo/Fundo';
 import Button from '@/components/Button/Button';
 import styles from './Abertura.module.css';
 
-// palavras inteiras; o nome da marca é o desenho da própria logo, nunca texto redigitado
-const COMPOSICOES = [
-  [['Design', 'claro'], ['Código', 'lima']],
-  { deitada: '/logo/marca-deitada.svg', empilhada: '/logo/marca-empilhada.svg' },
-  [['Sites', 'lima'], ['Lojas', 'claro']],
-];
-
-// Abertura em tela inteira, só com a nossa identidade: letras gigantes em blocos (components/Blocos)
-// e o título em texto real, embaixo, sobre fundo liso.
+// Abertura em tela inteira: foto real em retícula (components/Fundo) e o título em texto real por cima.
 export default function Abertura() {
   const [indice, setIndice] = useState(0);
   const [pausado, setPausado] = useState(false);
@@ -23,7 +15,7 @@ export default function Abertura() {
   return (
     <section className={styles.abertura} aria-labelledby="inicio-titulo">
       <div className={styles.arte}>
-        <Blocos composicoes={COMPOSICOES} indice={indice} onIndice={setIndice} pausado={pausado} />
+        <Fundo indice={indice} onIndice={setIndice} pausado={pausado} />
         <button type="button" className={styles.pausa} onClick={() => setPausado((v) => !v)} aria-pressed={pausado} aria-label="Pausar a animação da abertura">
           <Icone size={16} fill="currentColor" aria-hidden="true" />
         </button>
