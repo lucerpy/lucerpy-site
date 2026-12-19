@@ -20,6 +20,21 @@ const VERSOES = {
   2: ['/hero/concreto-1.jpg', '/hero/concreto-3.jpg'],
 };
 const ESQUERDA = /escultura-[34]/; // fotos com o rosto à esquerda
+// Tela em pé: [olhos x, olhos y, largura mostrada] na cena 1920x1200 e altura dos olhos na tela (0 a 1).
+const FOCO = {
+  'escultura-1': [1235, 545, 760, 0.3],
+  'escultura-1-perto': [1150, 610, 900, 0.3],
+  'escultura-3': [680, 545, 760, 0.3],
+  'escultura-3-perto': [770, 500, 900, 0.3],
+  'escultura-2': [1251, 535, 760, 0.3],
+  'escultura-2-perto': [1150, 610, 900, 0.3],
+  'escultura-4': [712, 591, 900, 0.42], // mais baixo: a coroa fica inteira
+  'escultura-4-perto': [770, 500, 900, 0.3],
+};
+const focoDe = (src) => {
+  const f = FOCO[src.split('/').pop().replace('.jpg', '')];
+  return f ? [f[0] / 1920, f[1] / 1200, f[2] / 1920, f[3]] : [0, 0, 0, 0];
+};
 const TROCA_MS = 700;
 const PASSEIA_MS = 2500;
 const ANTES_MS = 2000; // a próxima foto começa a carregar só perto da troca
@@ -75,7 +90,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     const atr = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(atr);
     gl.vertexAttribPointer(atr, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['uA', 'uB', 'uRastro', 'uRes', 'uTamA', 'uTamB', 'uCelula', 'uBloco', 'uTroca', 'uFundo', 'uLima'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const u = Object.fromEntries(['uA', 'uB', 'uRastro', 'uRes', 'uTamA', 'uTamB', 'uFocoA', 'uFocoB', 'uCelula', 'uBloco', 'uTroca', 'uFundo', 'uLima'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     gl.uniform1i(u.uA, 0);
     gl.uniform1i(u.uB, 1);
     gl.uniform1i(u.uRastro, 2);
@@ -111,7 +126,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       if (!cache[i]) {
         const img = new window.Image();
         img.src = fotos[i];
-        cache[i] = img.decode().then(() => ({ img, w: img.naturalWidth, h: img.naturalHeight }));
+        cache[i] = img.decode().then(() => ({ img, w: img.naturalWidth, h: img.naturalHeight, foco: focoDe(fotos[i]) }));
       }
       return cache[i];
     };
@@ -120,6 +135,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       gl.activeTexture(gl.TEXTURE0 + unidade);
       gl.bindTexture(gl.TEXTURE_2D, foto.tex);
       gl.uniform2f(tam, foto.w, foto.h);
+      gl.uniform4f(unidade ? u.uFocoB : u.uFocoA, ...foto.foco);
     };
 
     // carimba o rastro: a cor guarda a direção do movimento
@@ -149,7 +165,8 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       antes = agora;
       if (agora - mouse.visto > PASSEIA_MS) {
         const t = agora / 1000;
-        const x = canvas.width * ((ESQUERDA.test(fotos[atual]) ? 0.36 : 0.64) + 0.22 * Math.sin(t * 0.5));
+        const lado = canvas.height > canvas.width ? 0.5 : ESQUERDA.test(fotos[atual]) ? 0.36 : 0.64;
+        const x = canvas.width * (lado + 0.22 * Math.sin(t * 0.5));
         const y = canvas.height * (0.36 + 0.2 * Math.sin(t * 0.83 + 1));
         if (mouse.novo) marca(x, y, (x - mouse.px) * 5, (y - mouse.py) * 5);
         mouse.px = x;

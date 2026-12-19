@@ -9,8 +9,14 @@ uniform sampler2D uA, uB, uRastro;
 uniform vec2 uRes, uTamA, uTamB;
 uniform float uCelula, uBloco, uTroca;
 uniform vec3 uFundo, uLima;
+uniform vec4 uFocoA, uFocoB; // tela em pé: ponto dos olhos (xy), largura a mostrar (z), altura na tela (w)
 
-vec2 cobre(vec2 px, vec2 tam) {
+vec2 cobre(vec2 px, vec2 tam, vec4 foco) {
+  // tela em pé: cada foto tem o seu enquadramento, rosto no meio
+  if (uRes.y > uRes.x && foco.z > 0.0) {
+    float z = min(uRes.x / (foco.z * tam.x), uRes.y / (tam.x * 0.7292));
+    return foco.xy + (px - vec2(uRes.x * 0.5, uRes.y * foco.w)) / (tam * z);
+  }
   float s = max(uRes.x / tam.x, uRes.y / tam.y);
   vec2 sobra = uRes - tam * s;
   // mesmo enquadramento do <img>: 68% na horizontal, topo na vertical.
@@ -25,7 +31,11 @@ float nova(vec2 px) {
   return step(onda * 0.7 + acaso * 0.3, uTroca * 1.02 - 0.01);
 }
 float tom(vec2 px) {
-  float v = nova(px) > 0.5 ? texture2D(uB, cobre(px, uTamB)).r : texture2D(uA, cobre(px, uTamA)).r;
+  bool b = nova(px) > 0.5;
+  vec2 uv = b ? cobre(px, uTamB, uFocoB) : cobre(px, uTamA, uFocoA);
+  float v = b ? texture2D(uB, uv).r : texture2D(uA, uv).r;
+  // em pé a foto não enche a tela: a borda dela some no escuro em vez de borrar ou cortar reto
+  if (uRes.y > uRes.x) v *= smoothstep(0.0, 0.05, uv.x) * smoothstep(0.0, 0.05, 1.0 - uv.x) * smoothstep(0.0, 0.015, uv.y) * smoothstep(0.0, 0.05, 1.0 - uv.y);
   return pow(clamp(v, 0.0, 1.0), 1.7);
 }
 

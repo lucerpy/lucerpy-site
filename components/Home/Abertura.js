@@ -22,7 +22,7 @@ export default function Abertura() {
       </div>
       <div className={`container ${styles.base}`} data-hero-content="">
         <h1 id="inicio-titulo" className={styles.titulo}>
-          <span>Sites rápidos que transformam </span>
+          <span>Sites rápidos que&nbsp;transformam </span>
           <span>visitantes em clientes.</span>
         </h1>
         <Button href="/contato" variant="primary" className={styles.botao}>Quero um orçamento</Button>
