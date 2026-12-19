@@ -62,6 +62,16 @@ for (const largura of [1366, 1690, 1920, 3440]) {
     await sleep(900);
     await confere(`${largura} ${estado}`);
     const g = await ev(RESPIRO);
+    // logo: 160 no topo e 132 encolhida; à esquerda, 6 a mais que o botão à direita; sem encostar no menu
+    const m = await ev(`(() => {
+      const l = document.querySelector('header [data-pingo]').parentElement.getBoundingClientRect(), barra = document.querySelector('header [class*="barra"]').getBoundingClientRect();
+      const corte = getComputedStyle(document.querySelector('header [class*="fundo"]')).clipPath.match(/inset\\(([^r]*)/);
+      const v = corte ? corte[1].trim().split(/\\s+/).map(parseFloat) : [0];
+      const nav = document.querySelector('header nav[aria-label="Principal"]').getBoundingClientRect(), acoes = document.querySelector('header [class*="acoes"]').getBoundingClientRect();
+      return { largura: Math.round(l.width), esquerda: Math.round(l.left - barra.left - (v.length > 1 ? v[1] : v[0] || 0)), vaoMenu: Math.round(Math.min(nav.left - l.right, acoes.left - nav.right)) };
+    })()`);
+    const alvo = estado === 'topo' ? { largura: 160, esquerda: 22 } : { largura: 132, esquerda: 16 };
+    if (Math.abs(m.largura - alvo.largura) > 1 || Math.abs(m.esquerda - alvo.esquerda) > 1 || m.vaoMenu < 8) falhas.push(`${largura} ${estado}: logo ${JSON.stringify(m)}`);
     if (!g || Math.max(...g) - Math.min(...g) > 1) falhas.push(`${largura} ${estado}: respiro desigual [cima, baixo, direita] = ${g}`);
     const computador = await ev(`!!document.querySelector('header nav[aria-label="Principal"]').getClientRects().length`);
     if (!computador) continue; // 1024: menu do celular

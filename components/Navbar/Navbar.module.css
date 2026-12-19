@@ -139,8 +139,11 @@
 
 @media (min-width: 1100px) {
   .barra { --pad: 16px; grid-template-columns: 1fr auto 1fr; }
-  .brand { --logo-h: 36px; }
-  .brand a > span { top: 3px; }
+  /* logo 160 de largura na pílula grande e 132 na menor. A borda esquerda fica a 22 e 16: 6 a mais que o
+     botão da direita, porque a ponta redonda dele parece mais afastada que a haste reta do L */
+  .brand { margin-left: 6px; --logo-h: 50.2px; }
+  .encolhido .brand { --logo-h: 41.4px; }
+  .brand a > span { top: calc(var(--logo-h) / 12); transition: height var(--t), top var(--t); }
   .acoes .contato { padding: 0 var(--btn-pad); }
   .links { display: flex; }
   .menu { display: none; }
