@@ -23,7 +23,7 @@ export default function Servicos({ completo }) {
         </div>
       )}
       {SERVICOS.map((s) => (
-        <Bloco key={s.nome} href={completo ? undefined : '/servicos'} className={styles.block}>
+        <Bloco key={s.nome} id={completo ? s.slug : undefined} href={completo ? undefined : '/servicos'} className={styles.block}>
           <span className={styles.text}>
             <Nome className={styles.name}>{s.nome}</Nome>
             <span className={styles.line}>{s.linha}</span>

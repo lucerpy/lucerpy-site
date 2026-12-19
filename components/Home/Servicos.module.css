@@ -12,6 +12,7 @@
 }
 
 .block {
+  scroll-margin-top: var(--header-h);
   display: flex;
   flex-direction: column;
   gap: 24px;

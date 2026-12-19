@@ -7,7 +7,7 @@ import styles from './Arremesso.module.css';
 // Seção interativa: o ponto da logo, gigante, que se pega, arremessa e quica, empurrando as palavras
 // dos serviços. Elas giram, se amontoam e voltam ao lugar. Física própria, sem biblioteca.
 //
-//   <Arremesso palavras={['UX/UI Design', 'Desenvolvimento Web', ...]} href="/servicos" />
+//   <Arremesso palavras={[{ nome, linha, href }, ...]} />   (lista estável, fora do componente)
 //
 //  - palavras são links de texto real (leitor de tela e Tab);
 //  - toque: só em cima do ponto ele segura; o resto da seção rola a página;
@@ -18,8 +18,10 @@ const PARA = 0.975; // atrito do ponto por quadro de 16 ms
 const QUIQUE = 0.82;
 const VOLTA_MS = 1400; // sem levar empurrão por esse tempo, a palavra volta
 const RECOLHE_MS = 900; // ponto parado por esse tempo volta para o canto
+const EMPURRA_MS = 2000; // depois disso o ponto solto atravessa as palavras, para elas voltarem e serem lidas
 
-export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serviços' }) {
+export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
+  const dica = useRef(null);
   const secao = useRef(null);
   const bola = useRef(null);
 
@@ -38,9 +40,10 @@ export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serv
     let pegando = null; // { dx, dy, rastro: [[x, y, t]] }
     let arrastou = false;
     let parouEm = 0;
+    let lancadoEm = 0;
     const p = { x: 0, y: 0, vx: 0, vy: 0 };
     // canto de descanso (o mesmo do CSS): embaixo à direita, onde não há palavra
-    const casa = () => [w - raio * 1.3, h - raio * 1.3];
+    const casa = () => [w - raio - 96, h - raio * 1.3]; // 96 px livres para o botão do WhatsApp
     // cada palavra: centro de casa, meia largura e altura, deslocamento, giro e velocidades
     const itens = [...el.querySelectorAll('[data-palavra]')].map((no) => ({ no, cx: 0, cy: 0, mw: 0, mh: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, toque: -Infinity }));
 
@@ -136,7 +139,7 @@ export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serv
       }
       let ativas = 0;
       itens.forEach((i) => {
-        if (movendo) bate(i, agora);
+        if (pegando || (movendo && agora - lancadoEm < EMPURRA_MS)) bate(i, agora);
         const volta = agora - i.toque > VOLTA_MS;
         if (volta) {
           // mola macia até o lugar e o nível
@@ -205,6 +208,7 @@ export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serv
       const f = n > max ? max / n : 1;
       p.vx = vx * f;
       p.vy = vy * f;
+      lancadoEm = performance.now();
       roda();
     };
 
@@ -242,6 +246,7 @@ export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serv
       const [x1, y1] = pegando.rastro.at(-1);
       const dt = Math.max(16, performance.now() - t0);
       pegando = null;
+      if (arrastou) dica.current.style.opacity = 0;
       lanca(((x1 - x0) / dt) * 16.7, ((y1 - y0) / dt) * 16.7);
     };
     const tecla = (e) => {
@@ -254,6 +259,7 @@ export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serv
       }
       if (!d) return;
       e.preventDefault();
+      dica.current.style.opacity = 0;
       lanca(d[0] * raio * 0.4, d[1] * raio * 0.4);
     };
 
@@ -303,14 +309,18 @@ export default function Arremesso({ palavras, href = '/servicos', rotulo = 'Serv
     <section ref={secao} className={styles.secao} aria-label={rotulo}>
       <ul
         className={styles.palavras}
-        style={{ '--n': Math.max(...palavras.map((p) => p.length)), '--l': palavras.length * 1.15 }}
+        style={{ '--n': Math.max(...palavras.map((p) => p.nome.length)), '--l': palavras.length * 1.7 }}
       >
-        {palavras.map((palavra) => (
-          <li key={palavra}>
-            <Link href={href} className={styles.palavra} data-palavra="" draggable={false}>{palavra}</Link>
+        {palavras.map((p) => (
+          <li key={p.nome}>
+            <Link href={p.href} className={styles.palavra} data-palavra="" draggable={false}>
+              {p.nome}
+              <span className={styles.linha}>{p.linha}</span>
+            </Link>
           </li>
         ))}
       </ul>
+      <p ref={dica} className={styles.dica}>Arraste e arremesse o ponto</p>
       <button ref={bola} type="button" className={styles.ponto} data-cursor="Pegar" aria-label="Arremessar o ponto: use as setas ou Enter" />
     </section>
   );

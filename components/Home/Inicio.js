@@ -13,7 +13,7 @@ const PESSOAS = [
   { nome: 'Lucas Pereira', papel: 'Especialista em automação e dados', foto: '/team/lucas-pereira.png', lado: 800 },
 ];
 
-const NOMES = SERVICOS.map((s) => s.nome);
+const PALAVRAS = SERVICOS.map((s) => ({ nome: s.nome, linha: s.linha, href: `/servicos#${s.slug}` }));
 
 export default function Inicio() {
   return (
@@ -33,7 +33,7 @@ export default function Inicio() {
           <Button href="/servicos" variant="secondary">Ver todos os serviços</Button>
         </div>
       </div>
-      <Arremesso palavras={NOMES} />
+      <Arremesso palavras={PALAVRAS} />
 
       <section className={`container ${styles.quem}`} aria-labelledby="inicio-quem">
         <div className={styles.cabeca}>

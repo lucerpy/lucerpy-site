@@ -9,6 +9,9 @@
   container-type: size;
 }
 
+.palavras,
+.ponto { --d: clamp(104px, 22cqmin, 320px); }
+
 /* Composição parada: as palavras no lugar. É também o que se vê com movimento reduzido. */
 .palavras {
   position: absolute;
@@ -16,13 +19,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  padding: 4svh var(--gutter, 24px);
+  /* a faixa de baixo é do ponto: nenhuma palavra nasce tapada */
+  padding: var(--header-h, 4svh) var(--gutter, 24px) calc(var(--d) * 1.25);
   margin: 0;
   list-style: none;
   font-family: var(--font-outfit, sans-serif);
   font-weight: 700;
   /* a palavra mais longa cabe na largura, e todas cabem na altura */
-  font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) * 1.7 / var(--n)), calc(76cqh / var(--l)));
+  font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) * 1.7 / var(--n)), calc(62cqh / var(--l)));
   line-height: 1.15;
   white-space: nowrap;
 }
@@ -37,6 +41,10 @@
   will-change: transform;
 }
 
+.linha { display: block; font-family: var(--font-body); font-size: var(--text-lead, 1.125rem); font-weight: 400; line-height: 1.4; color: var(--color-text-muted); }
+.palavras li:nth-child(even) .palavra { text-align: right; }
+.dica { position: absolute; left: var(--gutter, 24px); bottom: 32px; margin: 0; font-size: var(--text-lead, 1.125rem); color: var(--color-primary, #ccec7b); pointer-events: none; transition: opacity 0.3s; }
+
 .palavra:hover { color: var(--color-primary, #ccec7b); }
 .palavra:focus-visible { outline: 3px solid var(--color-primary, #ccec7b); outline-offset: 2px; }
 
@@ -47,7 +55,6 @@
   top: 0;
   width: var(--d);
   height: var(--d);
-  --d: clamp(104px, 22cqmin, 320px);
   margin: 0;
   padding: 0;
   border: 0;
@@ -55,7 +62,7 @@
   background: var(--color-primary, #ccec7b);
   cursor: grab;
   touch-action: none;
-  transform: translate(calc(100cqw - var(--d) * 1.15), calc(100cqh - var(--d) * 1.15));
+  transform: translate(calc(100cqw - var(--d) - 96px), calc(100cqh - var(--d) * 1.15));
   will-change: transform;
 }
 
@@ -71,4 +78,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ponto { cursor: default; touch-action: auto; }
+  .dica { display: none; }
 }
