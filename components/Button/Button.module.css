@@ -38,7 +38,7 @@
 /* Escuro: grafite cheio, texto branco (convite sobre a inundação lima) */
 .dark {
   background-color: var(--color-ink);
-  color: #FFFFFF;
+  color: var(--color-bg);
   border: 2px solid var(--color-ink);
 }
 
@@ -51,9 +51,9 @@
 
 /* Preenchimento: um círculo que nasce no ponto por onde o mouse entrou e cobre o botão.
    A cor nova do texto entra junto, numa cópia do rótulo que sobe (só transform e opacity). */
-.primary { --cheio: var(--color-ink); --sobre: #FFFFFF; }
+.primary { --cheio: var(--color-ink); --sobre: var(--color-bg); }
 .dark { --cheio: var(--color-primary); --sobre: var(--color-on-primary); }
-.secondary { --cheio: var(--color-ink); --sobre: #FFFFFF; }
+.secondary { --cheio: var(--color-ink); --sobre: var(--color-bg); }
 
 .primary::before,
 .dark::before,

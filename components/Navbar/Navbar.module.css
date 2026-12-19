@@ -29,7 +29,7 @@
 .brand { --logo-h: 48px; }
 .brand a > span { width: calc(var(--logo-h) * 179 / 52) !important; height: var(--logo-h) !important; transition: width 0.2s ease, height 0.2s ease; }
 .brand img { width: 100% !important; height: 100% !important; }
-.brand a > span > span { display: none; } /* ponto extra da animação antiga: posição em px, sai */
+.brand a > span > span:not([data-pingo]) { display: none; } /* ponto extra da animação antiga: posição em px, sai */
 
 .links { display: none; margin-right: auto; align-items: center; gap: 4px; }
 

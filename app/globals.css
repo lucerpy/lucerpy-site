@@ -3,19 +3,20 @@
 @import "./originkit-section-themes.css";
 @import "./originkit-section-theme.css";
 :root {
-  /* Estúdio claro (versão 2): 60% branco e cinza neutro, 30% grafite da marca, 10% lima.
-     Lima NUNCA é cor de texto sobre branco: só preenchimento, com texto grafite. */
-  --color-bg: #FFFFFF;
-  --color-bg-light: #F4F4F5;      /* superfície 1 (cinza neutro, sem creme) */
-  --color-bg-lighter: #E9E9EC;    /* superfície 2 */
-  --color-ink: #16181F;           /* grafite da marca: letras, textos, botão escuro */
-  --color-primary: #CCEC7B;       /* lima: só preenchimento (botão, bola, inundação) */
+  /* Tema escuro (tudo nasce do ponto da logo): 60% quase preto, 30% superfícies, 10% lima.
+     --color-ink e --color-text são a cor CLARA das letras. Texto sobre lima usa --color-on-primary. */
+  color-scheme: dark;
+  --color-bg: #0C0D11;
+  --color-bg-light: #16181F;      /* superfície 1 */
+  --color-bg-lighter: #20232D;    /* superfície 2 */
+  --color-ink: #F4F5F7;           /* letras, contornos, botão claro: 17,8:1 no fundo */
+  --color-primary: #CCEC7B;       /* lima: só acento */
   --color-primary-hover: #B8DE5A;
   --color-on-primary: #16181F;    /* texto sobre lima */
   --color-accent: #E8A659;
-  --color-text: #16181F;
-  --color-text-muted: #5B5F69;    /* 6,4:1 sobre branco */
-  --color-border: #E2E2E6;
+  --color-text: #EDEEF2;
+  --color-text-muted: #A7ABB5;    /* 6,8:1 na superfície 2 */
+  --color-border: #2C303B;
 
   --font-heading: var(--font-outfit), sans-serif;
   --font-body: var(--font-inter), sans-serif;
@@ -45,6 +46,9 @@
   --radius-full: 9999px;
   --radius-pill: 9999px;   /* botões, filtros e etiquetas */
 
+  /* espaço ocupado pelo cabeçalho em pílula (12 de vão + 64 de altura + 12) */
+  --header-h: 88px;
+
   /* Espaço de seção (grade de 8) */
   --space-section: 80px;
   --space-section-md: 120px;
@@ -52,7 +56,7 @@
   /* Lima com transparência: só derivados do #CCEC7B */
   --color-primary-soft: rgba(204, 236, 123, 0.35);
   --color-primary-line: #B8DE5A;
-  --color-error: #B23434;  /* só mensagem de erro de formulário */
+  --color-error: #FF8A80;  /* só mensagem de erro de formulário */
 
   /* Botões: sempre pílula, um componente só */
   /* Proporção: campo e botão da mesma linha têm a mesma altura e o mesmo tamanho de texto */
@@ -178,7 +182,7 @@
 
 /* Foco visível em tudo que se clica, na cor da luz */
 :focus-visible {
-  /* grafite com anel branco: aparece no branco e no lima */
+  /* anel claro com respiro escuro: aparece no escuro e no lima */
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--color-bg);

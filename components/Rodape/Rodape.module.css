@@ -1,6 +1,6 @@
 /* Rodapé curto, em grafite, na mesma grade do site; encosta no bloco de cima (sem vão nem borda) */
 .rodape {
-  background: var(--color-ink);
+  background: var(--color-bg-light);
   color: #FFFFFF;
   padding: 48px 0 104px; /* embaixo: o botão do WhatsApp não cobre o texto */
 }
@@ -67,7 +67,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 /* sobre o grafite, o preenchimento do botão no mouse é branco (o grafite sumiria) */
-.chamar a { --cheio: #FFFFFF; --sobre: var(--color-ink); }
+.chamar a { --cheio: #FFFFFF; --sobre: var(--color-on-primary); }
 .chamar h2 { font-size: clamp(2.5rem, 6.6vw, 9rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
 .chamar p { margin-top: 12px; font-size: var(--text-lead); }
 .email {

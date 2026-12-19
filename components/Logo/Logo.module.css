@@ -33,18 +33,16 @@
   clip-path: inset(0 10% 0 90%);
 }
 
-/* Positioned exactly over the dot in the wordmark art (measured: center at
-   88.7%/61.5% of the 179x52 box), sized to match that same natural dot so
-   it's indistinguishable from it at rest. Visible at natural size from the
-   very start (the wipe's own dot is clipped away, so this is the only dot
-   on screen); once the wipe finishes it pulses up and settles back to this
-   same natural size, rather than popping in from nothing. */
+/* O pingo da logo é um elemento próprio (a bola pousa nele). Em % da caixa 179x52,
+   então acompanha qualquer altura; a arte perde o ponto dela no recorte abaixo. */
+.logoImage { clip-path: inset(0 13% 0 0); }
+
 .logoDot {
   position: absolute;
-  left: 155px;
-  top: 28px;
-  width: 7px;
-  height: 7px;
+  left: 86.6%;
+  top: 53.8%;
+  width: 3.9%;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-primary, #CCEC7B);
   transform: scale(1);

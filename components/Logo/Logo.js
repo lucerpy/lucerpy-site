@@ -13,9 +13,9 @@ const RAPID_CLICK_WINDOW_MS = 2000;
 
 // AVIF first (smallest), WebP as <picture> fallback. This renders on every
 // page (eager-loaded), so the size matters site-wide.
-// Site claro: letras grafite com o ponto lima (arquivo da marca)
-const WHITE_DOT_AVIF = '/logo/lucerpy-wordmark-black-lime-dot-transparent.avif';
-const WHITE_DOT_WEBP = '/logo/lucerpy-wordmark-black-lime-dot-transparent.webp';
+// Site escuro: letras brancas. O ponto da arte é recortado (CSS); o ponto visível é o [data-pingo].
+const WHITE_DOT_AVIF = '/logo/lucerpy-wordmark-white-lime-dot-transparent.avif';
+const WHITE_DOT_WEBP = '/logo/lucerpy-wordmark-white-lime-dot-transparent.webp';
 
 export default function Logo({ className }) {
   const { wiped, bounced, bounceKey, replay } = useLogoReveal();
@@ -45,7 +45,7 @@ export default function Logo({ className }) {
       style={{ perspective: 800 }}
     >
       <span key={spinKey} className={spinKey ? `${styles.logoStack} ${styles.gira}` : styles.logoStack}>
-        {/* Letras grafite, ponto lima */}
+        {/* Letras, sem o ponto */}
         <picture>
           <source srcSet={WHITE_DOT_AVIF} type="image/avif" />
           <img src={WHITE_DOT_WEBP} alt="Lucerpy" className={styles.logoImage} loading="eager" />
@@ -56,6 +56,7 @@ export default function Logo({ className }) {
         <span
           key={bounceKey}
           data-bola-destino
+          data-pingo
           className={`${styles.logoDot} ${bounced ? styles.logoDotBounce : ''}`}
         />
       </span>

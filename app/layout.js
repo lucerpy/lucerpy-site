@@ -17,10 +17,10 @@ const SILKTIDE_THEME_CSS = `
 #stcm-wrapper {
   --boxShadow: -5px 5px 10px 0px #00000012, 0px 0px 50px 0px #0000001a;
   --fontFamily: Helvetica Neue, Segoe UI, Arial, sans-serif;
-  --primaryColor: #16181F; /* grafite: links, ícones e botão X (lima não é cor de texto no branco) */
-  --backgroundColor: #FFFFFF;
-  --textColor: #16181F;
-  --backdropBackgroundColor: #16181F33;
+  --primaryColor: #EDEEF2; /* claro: links, ícones e botão X (lima não é cor de texto no branco) */
+  --backgroundColor: #16181F;
+  --textColor: #EDEEF2;
+  --backdropBackgroundColor: #0C0D11B3;
   --backdropBackgroundBlur: 0px;
   /* Silktide's naming is swapped from what it implies: --iconColor actually
      drives the button's own background, and --iconBackgroundColor drives
@@ -30,11 +30,11 @@ const SILKTIDE_THEME_CSS = `
   --iconBackgroundColor: #16181F;
 }
 
-/* Faixa de cookies no padrão do site (claro): compacta, uma linha de botões em pílula. Sem o logo do Silktide. */
+/* Faixa de cookies no padrão do site (escuro): compacta, uma linha de botões em pílula. Sem o logo do Silktide. */
 #stcm-wrapper #stcm-banner {
-  background-color: #FFFFFF;
+  background-color: #16181F;
   border: 0;
-  border-top: 1px solid #E2E2E6;
+  border-top: 1px solid #2C303B;
   border-radius: 0;
   padding: 12px var(--gutter);
   left: 0;
@@ -52,12 +52,12 @@ const SILKTIDE_THEME_CSS = `
   font-size: 14px;
   box-shadow: 0 -8px 24px rgba(22, 24, 31, 0.08);
 }
-#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.4; margin: 0; color: #5B5F69; flex: 1 1 auto; }
-#stcm-wrapper #stcm-banner p a { color: #16181F; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+#stcm-wrapper #stcm-banner p { font-size: 14px; line-height: 1.4; margin: 0; color: #A7ABB5; flex: 1 1 auto; }
+#stcm-wrapper #stcm-banner p a { color: #EDEEF2; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 #stcm-wrapper #stcm-banner .stcm-logo { display: none; }
 #stcm-wrapper #stcm-banner .stcm-actions { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 0; }
 #stcm-wrapper #stcm-banner .stcm-actions-row { flex-grow: 0; }
-#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #16181F; text-decoration: underline; min-height: 48px; align-items: center; }
+#stcm-wrapper #stcm-banner .stcm-preferences-button { padding: 0 8px; font-size: 14px; font-weight: 600; color: #EDEEF2; text-decoration: underline; min-height: 48px; align-items: center; }
 #stcm-wrapper .stcm-button {
   min-height: 44px;
   min-height: 48px;
@@ -71,10 +71,10 @@ const SILKTIDE_THEME_CSS = `
 }
 #stcm-wrapper .stcm-button-primary { background-color: #CCEC7B; color: #16181F; }
 #stcm-wrapper .stcm-button-primary:hover { background-color: #B8DE5A; color: #16181F; }
-#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border: 2px solid #16181F; color: #16181F; }
-#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #16181F; color: #FFFFFF; border-color: #16181F; }
+#stcm-wrapper #stcm-banner .stcm-reject-all, #stcm-wrapper .stcm-button-secondary { background-color: transparent; border: 2px solid #EDEEF2; color: #EDEEF2; }
+#stcm-wrapper #stcm-banner .stcm-reject-all:hover, #stcm-wrapper .stcm-button-secondary:hover { background-color: #EDEEF2; color: #16181F; border-color: #EDEEF2; }
 #stcm-wrapper a:focus, #stcm-wrapper #stcm-banner button:focus, #stcm-wrapper #stcm-modal button:focus { border-radius: 9999px; }
-#stcm-wrapper #stcm-modal { background-color: #FFFFFF; color: #16181F; border-radius: 24px; border: 1px solid #E2E2E6; }
+#stcm-wrapper #stcm-modal { background-color: #16181F; color: #EDEEF2; border-radius: 24px; border: 1px solid #2C303B; }
 /* WhatsApp sobe enquanto a faixa de cookies estiver aberta */
 body:has(#stcm-banner) a[aria-label="Falar no WhatsApp"] { bottom: 96px !important; }
 
