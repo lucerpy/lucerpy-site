@@ -19,7 +19,8 @@
 .legenda { position: absolute; left: 8px; right: 8px; bottom: 12px; font-size: 0.875rem; line-height: 1.3; }
 .legenda strong { display: block; }
 /* no toque a legenda fica sempre à vista; com mouse, aparece na célula apontada ou focada */
-.convite { color: var(--color-primary); }
+/* o convite é texto: ocupa a mesma largura das logos, com o mesmo respiro */
+.convite { max-width: 72%; font-size: clamp(1.25rem, 2.2vw, 3.25rem); color: var(--color-primary); }
 .celula:hover .convite, .celula:focus-visible .convite { color: inherit; }
 @media (hover: hover) {
   .legenda { opacity: 0; }
