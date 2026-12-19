@@ -43,7 +43,8 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
     let lancadoEm = 0;
     const p = { x: 0, y: 0, vx: 0, vy: 0 };
     // canto de descanso (o mesmo do CSS): embaixo à direita, onde não há palavra
-    const casa = () => [w - raio - 96, h - raio * 1.3]; // 96 px livres para o botão do WhatsApp
+    // tela estreita: acima do convite e do botão do WhatsApp; larga: 96 px livres para o botão
+    const casa = () => (w < 900 ? [w - raio - 16, h - raio - 96] : [w - raio - 96, h - raio * 1.3]);
     // cada palavra: centro de casa, meia largura e altura, deslocamento, giro e velocidades
     const itens = [...el.querySelectorAll('[data-palavra]')].map((no) => ({ no, cx: 0, cy: 0, mw: 0, mh: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, toque: -Infinity }));
 

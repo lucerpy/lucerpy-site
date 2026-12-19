@@ -69,10 +69,18 @@
 .ponto:active { cursor: grabbing; }
 .ponto:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 
+@media (max-width: 899px) {
+  .secao { min-height: 720px; }
+  .palavras, .ponto { --d: 88px; }
+  .palavras { padding-bottom: calc(var(--d) + 104px); }
+  .ponto { transform: translate(calc(100cqw - var(--d) - 16px), calc(100cqh - var(--d) - 96px)); }
+}
+
 @media (max-width: 767px) {
   /* em pé, a palavra quebra e a letra cresce */
-  .palavras { white-space: normal; font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) / 8.4), calc(68cqh / 10)); line-height: 1.05; }
-  .palavras li { max-width: 92%; }
+  .palavras { white-space: normal; font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) / 9.2), calc(68cqh / 10)); line-height: 1.05; }
+  .palavras li { max-width: 100%; }
+  .linha { font-size: 1rem; }
   .palavras li:nth-child(even) { text-align: right; }
 }
 

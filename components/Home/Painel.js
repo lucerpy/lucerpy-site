@@ -1,6 +1,6 @@
 import styles from './Painel.module.css';
 
-// Painel de exemplo do serviço Painéis & Dados. Tudo aqui é inventado: nenhum dado vem de cliente.
+// Painel de exemplo do serviço Análise de Dados. Tudo aqui é inventado: nenhum dado vem de cliente.
 const RESUMO = [['Documentos vencendo no mês', 4], ['Faltas hoje', 3], ['Entregas atrasadas', 9, true]];
 const FORNECEDORES = [['Fornecedor A', 5], ['Fornecedor B', 3], ['Fornecedor C', 1]];
 const VENCEM = [['Certificado A', 'M. S***', 'dia 05'], ['Licença B', 'J. P***', 'dia 12'], ['Contrato C', 'A. R***', 'dia 21'], ['Laudo D', 'C. L***', 'dia 28']];

@@ -1,0 +1,22 @@
+/* Sete casas entre fios, em larguras diferentes, para não virar lista. */
+.secao { padding-block: var(--section-y); }
+.titulo { max-width: 14em; font-size: var(--text-title); line-height: 1.05; }
+.grade { display: grid; list-style: none; margin: var(--col-gap) 0 0; padding: 0; border-top: 1px solid var(--color-border); border-left: 1px solid var(--color-border); }
+.grade li { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2vw, 40px); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.grade h3 { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.2vw, 3rem); font-weight: 800; line-height: 1.05; }
+.grade p { font-size: var(--text-lead); line-height: 1.45; color: var(--color-text-muted); }
+.grade .mostra { margin-top: auto; padding-top: 12px; color: var(--color-ink); border-top: 2px solid var(--color-primary); }
+.grade li:first-child { background: var(--color-primary); color: var(--color-on-primary); }
+.grade li:first-child p { color: inherit; }
+.grade li:first-child .mostra { border-top-color: currentColor; font-weight: 600; }
+.chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: var(--col-gap); }
+.chamada p { font-family: var(--font-heading); font-size: clamp(1.75rem, 3vw, 4rem); font-weight: 800; line-height: 1.1; }
+@media (min-width: 700px) {
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade li:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grade li:first-child, .grade li:nth-child(5) { grid-column: span 2; }
+  .grade li:last-child { grid-column: 1 / -1; }
+}

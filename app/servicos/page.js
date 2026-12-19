@@ -9,6 +9,7 @@ import { Plus } from 'lucide-react';
 import { faqs, faqJsonLd } from '../faq-data';
 import Image from 'next/image';
 import Servicos3 from '@/components/Home/Servicos';
+import Construidos from '@/components/Home/Construidos';
 import { OG } from '@/lib/og';
 
 // Os textos, agrupados nos quatro blocos. Nome do projeto só onde o case comprova o serviço.
@@ -50,22 +51,27 @@ const SERVICES = [
     description: 'Planos de suporte contínuo para manter tudo sempre atualizado e funcionando com excelência e segurança.',
   },
   {
-    bloco: 'Painéis & Dados',
+    bloco: 'Análise de Dados',
+    title: 'Isso acontece aí?',
+    description: 'Planilha em que ninguém confia, relatório montado à mão toda segunda, prazo que vence sem ninguém ver.',
+  },
+  {
+    bloco: 'Análise de Dados',
+    title: 'O que você passa a ter',
+    description: 'Tudo num painel só, aviso antes do prazo e o relatório certo chegando pronto para cada gestor. Se falta dado, o envio espera.',
+  },
+  {
+    bloco: 'Análise de Dados',
     title: 'O que a gente faz',
-    description: 'Juntamos o que está em sistemas, planilhas e bancos de dados, conferimos se está certo e mostramos em painéis. Uma rotina pode enviar o relatório certo para cada gestor e segurar o envio quando falta dado. Dados pessoais aparecem mascarados. Por trás, Power BI, Python e Power Automate.',
+    description: 'Juntamos sistemas, planilhas e bancos de dados, conferimos a qualidade e montamos o painel, com dados pessoais mascarados. Por trás, Power BI, Python e Power Automate.',
   },
   {
-    bloco: 'Painéis & Dados',
-    title: 'Para quem serve',
-    description: 'Para quem decide olhando várias planilhas ou monta o mesmo relatório à mão toda semana: frota, equipes, fornecedores, documentos, unidades.',
-  },
-  {
-    bloco: 'Painéis & Dados',
-    title: 'Perguntas que um painel responde',
+    bloco: 'Análise de Dados',
+    title: 'Perguntas que o painel responde',
     perguntas: ['Quais documentos vencem este mês?', 'Quem faltou hoje?', 'Que fornecedor mais atrasa?'],
   },
   {
-    bloco: 'Painéis & Dados',
+    bloco: 'Análise de Dados',
     title: 'E as automações?',
     description: 'Automações & CRMs cuida da conversa com o cliente. Aqui o assunto é a informação de dentro da empresa.',
   },
@@ -73,14 +79,14 @@ const SERVICES = [
 
 export const metadata = {
   title: 'Serviços',
-  description: 'Conheça nossas soluções digitais: UX/UI, sites, landing pages, integrações, automações e painéis de dados.',
+  description: 'Conheça nossas soluções digitais: UX/UI, sites, landing pages, integrações, automações e análise de dados.',
   alternates: {
     canonical: 'https://lucerpy.com.br/servicos',
   },
   openGraph: {
     ...OG,
     title: 'Serviços | Lucerpy',
-    description: 'Conheça nossas soluções digitais: UX/UI, sites, landing pages, integrações, automações e painéis de dados.',
+    description: 'Conheça nossas soluções digitais: UX/UI, sites, landing pages, integrações, automações e análise de dados.',
     url: 'https://lucerpy.com.br/servicos',
   },
 };
@@ -92,7 +98,7 @@ export default function Servicos() {
         <div className={`container ${styles.openingGrid}`}>
           <div>
             <h1 className={styles.heroTitle}>Soluções digitais que entregam resultado</h1>
-            <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações, automações e painéis de dados construídos com estratégia e cuidado para o seu negócio.</p>
+            <p className={styles.heroLead}>UX/UI, sites, landing pages, integrações, automações e análise de dados construídos com estratégia e cuidado para o seu negócio.</p>
             <div className={styles.heroActions}>
               <Button href="/contato" variant="primary">Fale conosco</Button>
               <Button href="/projetos" variant="secondary">Ver projetos</Button>
@@ -106,6 +112,8 @@ export default function Servicos() {
       </section>
 
       <Servicos3 completo={SERVICES} />
+
+      <Construidos />
 
       <section className={`${base.section} ${base.surface}`}>
         <div className="container">
