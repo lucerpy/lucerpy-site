@@ -54,6 +54,7 @@
   height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: var(--radius-full);
+  background: var(--color-bg); /* sólido: some nos closes claros sem ele */
   color: inherit;
 }
 .abertura :focus-visible { outline: 3px solid var(--color-primary); box-shadow: none; }
