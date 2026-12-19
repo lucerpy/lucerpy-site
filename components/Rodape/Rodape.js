@@ -33,11 +33,11 @@ export default function Rodape() {
           <div className={styles.chamar}>
             <div>
               <h2>Vamos conversar?</h2>
-              <p>A primeira call é por nossa conta.</p>
+              <p>A primeira reunião é por nossa conta.</p>
             </div>
             <Button href="/contato" variant="primary">Falar com a Lucerpy</Button>
           </div>
-          <a href="mailto:lucerpy@lucerpy.com.br" className={styles.email}>lucerpy<wbr />@lucerpy.com.br</a>
+          <a href="mailto:lucerpy@lucerpy.com.br" className={styles.email}>lucerpy@lucerpy.com.br</a>
         </div>
       )}
 
@@ -57,7 +57,8 @@ export default function Rodape() {
         </nav>
 
         <ul className={`${styles.lista} ${styles.contato} ${styles.bloco}`} aria-label="Contato">
-          {CONTATO.map((l) => (
+          {/* no Início o e-mail já está grande em cima */}
+          {CONTATO.filter((l) => !grande || !l.href.startsWith('mailto:')).map((l) => (
             <li key={l.label}>
               <a
                 href={l.href}

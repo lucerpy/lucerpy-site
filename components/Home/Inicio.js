@@ -1,26 +1,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/Button/Button';
+import Fitas from './Fitas';
 import ListaProjetos from './ListaProjetos';
-import { PROJETOS_INICIO } from './projetos-inicio';
 import { SERVICOS } from './servicos-data';
 import styles from './Inicio.module.css';
 
-const CAPA = PROJETOS_INICIO.find((p) => p.href === '/projetos/nk3it');
-
 const PESSOAS = [
   { nome: 'Eduardo Serpa', papel: 'Especialista em e-commerce e lojas virtuais', foto: '/team/eduardo-serpa-v2.png', lado: 928 },
-  { nome: 'Lucas Pereira', papel: 'Especialista em automação e dados', foto: '/team/lucas-pereira.png', lado: 800, circulo: true },
+  { nome: 'Lucas Pereira', papel: 'Especialista em automação e dados', foto: '/team/lucas-pereira.png', lado: 800 },
 ];
+
+// Pedaços legíveis de telas reais, um por serviço, no tamanho real do recorte.
+const TELAS = {
+  'UX/UI Design': { src: '/cases/inicio/servico-design.avif', width: 800, height: 400 },
+  'Desenvolvimento Web': { src: '/cases/inicio/servico-web.avif', width: 1200, height: 600 },
+  'Automações & CRMs': { src: '/cases/inicio/servico-automacao.avif', width: 1072, height: 536 },
+};
 
 export default function Inicio() {
   return (
     <>
       <section className={styles.abertura} aria-labelledby="inicio-titulo">
-        <Link href={CAPA.href} className={styles.capa}>
-          <Image src={CAPA.foto} alt={`${CAPA.nome}: tela do site`} fill sizes="100vw" priority />
-          <span className={styles.legenda}>{CAPA.nome}, {CAPA.servico.toLowerCase()}</span>
-        </Link>
         <div className={`container ${styles.chamada}`}>
           <h1 id="inicio-titulo" className={styles.titulo}>Sites rápidos que transformam visitantes em clientes.</h1>
           <div className={styles.lado}>
@@ -28,6 +29,7 @@ export default function Inicio() {
             <Button href="/contato" variant="primary">Começar projeto</Button>
           </div>
         </div>
+        <Fitas />
       </section>
 
       <section className={`container ${styles.quem}`} aria-labelledby="inicio-quem">
@@ -39,11 +41,11 @@ export default function Inicio() {
         <ul className={styles.pessoas}>
           {PESSOAS.map((p) => (
             <li key={p.nome}>
-              <div className={`${styles.foto} ${p.circulo ? styles.recortada : ''}`}>
-                <Image src={p.foto} alt={p.nome} width={p.lado} height={p.lado} sizes="50vw" />
+              <Image src={p.foto} alt={p.nome} width={p.lado} height={p.lado} sizes="(max-width: 899px) 45vw, 400px" className={styles.foto} />
+              <div>
+                <h3>{p.nome}</h3>
+                <p>{p.papel}</p>
               </div>
-              <h3>{p.nome}</h3>
-              <p>{p.papel}</p>
             </li>
           ))}
         </ul>
@@ -66,10 +68,12 @@ export default function Inicio() {
           {SERVICOS.map((s) => (
             <li key={s.nome}>
               <Link href="/servicos" className={styles.servico}>
-                <h3>{s.nome}</h3>
-                <p>{s.linha}</p>
-                <span className={styles.amostra}>
-                  <Image src={s.imagem} alt="" fill sizes="(max-width: 899px) 100vw, 30vw" />
+                <span>
+                  <h3>{s.nome}</h3>
+                  <p>{s.linha}</p>
+                </span>
+                <span className={styles.amostra} style={{ maxWidth: TELAS[s.nome].width }}>
+                  <Image {...TELAS[s.nome]} alt="" sizes="(max-width: 899px) 100vw, 55vw" />
                 </span>
               </Link>
             </li>

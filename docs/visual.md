@@ -41,10 +41,10 @@ Todas abrem com a mesma peça: título gigante grafite sobre branco, apoio curto
 - Projetos (lista e cases): telas reais grandes, uma por vez, sem moldura de cartão.
 
 ## Bola da troca de página (BolaTransicao): como usar em qualquer desenho
-- Onde pôr: uma vez no `app/layout.js`, em volta do `children`: `<BolaTransicao ignorar="^/projetos/[^/]+/?$">{children}</BolaTransicao>`. Código em `components/Bola/BolaTransicao.js`; não depende do desenho da página.
+- Onde pôr: uma vez no `app/layout.js`, em volta do `children`: `<BolaTransicao>{children}</BolaTransicao>`. Código em `components/Bola/BolaTransicao.js`; não depende do desenho da página.
 - Destino: marque com `data-bola-destino` o elemento onde a bola pousa (hoje o ponto da logo no cabeçalho). Sem marca, ela some no ponto do clique.
 - Cor: variável CSS `--bola-cor` (padrão `--color-primary`).
-- Desligar: `data-sem-bola` no link (ou num elemento em volta) navega normal; a prop `ignorar` (texto de expressão regular) tira caminhos inteiros, como os cartões de cliente, que têm transição própria.
+- Desligar: `data-sem-bola` no link (ou num elemento em volta) navega normal; a prop `ignorar` (texto de expressão regular) tira caminhos inteiros, se preciso. Os cartões coloridos de cliente (`Mosaico`) têm transição própria e usam `data-sem-bola`.
 - Já vem desligado: link para outro site, nova aba, Ctrl/Cmd/Shift+clique, mesma página. Voltar e avançar do navegador não passam pela bola. Movimento reduzido: sem círculo, a tela só esmaece.
 - Teste: `components/Bola/teste/bola-transicao.mjs` (cabeçalho do arquivo diz como rodar).
 

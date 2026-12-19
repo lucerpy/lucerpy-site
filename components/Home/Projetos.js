@@ -12,7 +12,7 @@ export function Mosaico({ itens, className = '' }) {
       {itens.map((c) => (
         <li key={c.href} className={styles.cell}>
           <ViewTransition name={`case-${c.href.split('/').pop()}`} share="case" default="none">
-            <Link href={c.href} className={styles.block} style={{ background: c.cor, color: c.texto }}>
+            <Link href={c.href} data-sem-bola className={styles.block} style={{ background: c.cor, color: c.texto }}>
               <span className={styles.name}>{c.nome}</span>
               <span className={styles.kind}>{c.tipo}</span>
               <span className={styles.screen}>

@@ -13,11 +13,12 @@ Visto em locomotive.ca: Início, Work e Agency, a 1690x1265 e 390. Aprendemos o 
 - O que não levamos: rolagem sem fim (o rodapé precisa terminar), loja, a letra serifada deles, os símbolos desenhados.
 
 ## Na Lucerpy, seção por seção (Início)
-1. Abertura: tela de um projeto real (NK3IT, 1830 px) de borda a borda; abaixo, o H1 enorme e o botão. Na primeira janela aparecem a imagem e a frase.
-2. Quem faz: a frase "Unimos design..." em tamanho de manifesto, botão Quem somos e as duas fotos reais da equipe.
-3. Projetos: os oito projetos reais em lista com fios; foto segue o mouse e aparece no foco do teclado; no toque, miniatura na linha.
-4. Serviços: três linhas (nome enorme, uma frase, uma tela) e "Ver todos os serviços". Detalhe fica em /servicos (docs/textos-propostos.md).
-5. Rodapé (só no Início, por enquanto): "Vamos conversar?", e-mail gigante, WhatsApp, Instagram, páginas, novidades, em grafite.
+1. Abertura: o H1 manda, no alto, com o botão; embaixo, "Trabalhos da Lucerpy" em duas fileiras de telas passando, recortadas sem o menu do cliente. Param com o mouse, o foco ou o botão de pausa.
+2. Quem faz: a frase "Unimos design..." em tamanho de manifesto, botão Quem somos e as duas fotos da equipe, redondas e do mesmo tamanho.
+3. Projetos: oito linhas com nome, um pedaço da tela sempre à vista (cresce com o mouse) e o serviço. Sem prévia flutuante: ela tapava os nomes.
+4. Serviços: três linhas com nome, frase e um pedaço legível de tela, e "Ver todos os serviços".
+5. Rodapé (só no Início, por enquanto): "Vamos conversar?", e-mail gigante (uma vez só), WhatsApp, Instagram, páginas, novidades, em grafite.
+Imagem nunca é mostrada maior que o arquivo. Recortes em public/cases/inicio.
 
 ## Regras
 - Cores: as de app/globals.css. Branco 60, grafite 30, lima só em realce (botão, fio da linha ativa).

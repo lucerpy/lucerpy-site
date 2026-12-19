@@ -229,7 +229,7 @@ export default function RootLayout({ children }) {
         <CookieConsent />
         <LogoRevealProvider>
           <Navbar />
-          <main id="conteudo" tabIndex={-1}><BolaTransicao ignorar="^/projetos/[^/]+/?$">{children}</BolaTransicao></main>
+          <main id="conteudo" tabIndex={-1}><BolaTransicao>{children}</BolaTransicao></main>
           <Footer />
           <WhatsAppButton />
         </LogoRevealProvider>
