@@ -12,18 +12,21 @@ import styles from './Fundo.module.css';
 //
 // Pode haver vários na página: o WebGL só existe enquanto o fundo está perto da tela.
 // Preenche o pai. A versão vem de ?hero=1 ou 2 (ou da prop `versao`). A cada `intervalo` ms chama
-// onIndice(próxima). Sem WebGL ou com movimento reduzido fica a foto reticulada parada.
-// 1 estátuas (principal): barba, rachada, mulher. 2 concreto (reserva). Revezam pela grade de blocos.
+// onIndice(próxima); foto terminada em -perto (close) fica 1 s a menos. Sem WebGL ou com movimento reduzido fica a foto reticulada parada.
+// 1 estátuas (principal): barba, imperatriz, rachada, Liberdade, cada uma seguida do close. O lado
+// alterna: 1 e 2 (arquivo) à direita, 3 e 4 à esquerda. 2 concreto (reserva). Revezam pela grade de blocos.
 const VERSOES = {
-  1: ['/hero/escultura-1.jpg', '/hero/escultura-2.jpg', '/hero/escultura-3.jpg'],
+  1: [1, 3, 2, 4].flatMap((n) => [`/hero/escultura-${n}.jpg`, `/hero/escultura-${n}-perto.jpg`]),
   2: ['/hero/concreto-1.jpg', '/hero/concreto-3.jpg'],
 };
+const ESQUERDA = /escultura-[34]/; // fotos com o rosto à esquerda
 const TROCA_MS = 700;
 const PASSEIA_MS = 2500;
+const ANTES_MS = 2000; // a próxima foto começa a carregar só perto da troca
 const MAX_PIXELS = 2_200_000;
 const RASTRO = 160; // largura do canvas do rastro
 
-export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, pausado = false, intervalo = 8000, sombra = true, prioridade = true }) {
+export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, pausado = false, intervalo = 6000, sombra = true, prioridade = true }) {
   const raiz = useRef(null);
   const [perto, setPerto] = useState(false);
   const motor = useRef(null);
@@ -94,6 +97,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     let vivo = true;
     let raf = 0;
     let relogio = 0;
+    let adianto = 0;
     let naTela = true;
     let parado = false;
     let atual = 0;
@@ -145,7 +149,7 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       antes = agora;
       if (agora - mouse.visto > PASSEIA_MS) {
         const t = agora / 1000;
-        const x = canvas.width * (0.64 + 0.22 * Math.sin(t * 0.5));
+        const x = canvas.width * ((ESQUERDA.test(fotos[atual]) ? 0.36 : 0.64) + 0.22 * Math.sin(t * 0.5));
         const y = canvas.height * (0.36 + 0.2 * Math.sin(t * 0.83 + 1));
         if (mouse.novo) marca(x, y, (x - mouse.px) * 5, (y - mouse.py) * 5);
         mouse.px = x;
@@ -172,13 +176,16 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     const roda = () => { if (!raf && ligado()) raf = requestAnimationFrame(desenha); };
     const agenda = () => {
       clearTimeout(relogio);
+      clearTimeout(adianto);
       if (!ligado() || fotos.length < 2 || !avisa.current) return;
       const troque = () => {
         // não troca enquanto a pessoa está revelando o mármore com o mouse
         if (performance.now() - mouse.visto < PASSEIA_MS) relogio = setTimeout(troque, PASSEIA_MS);
         else avisa.current?.((pedido + 1) % fotos.length);
       };
-      relogio = setTimeout(troque, intervalo);
+      const dura = fotos[pedido].includes('-perto') ? intervalo - 1000 : intervalo;
+      relogio = setTimeout(troque, dura);
+      adianto = setTimeout(() => carrega((pedido + 1) % fotos.length).catch(() => {}), dura - ANTES_MS);
     };
     const vai = (i) => {
       pedido = i % fotos.length;
@@ -236,10 +243,6 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
     const tamanho = new ResizeObserver(() => { mede(); if (texRastro) pinta(); });
     const perdeu = (e) => { e.preventDefault(); vivo = false; setViva(false); };
 
-    const adianta = () => {
-      fotos.forEach((_, i) => carrega(i).catch(() => {}));
-    };
-
     carrega(0).then((foto) => {
       if (!vivo) return;
       el.appendChild(canvas);
@@ -256,21 +259,19 @@ export default function Fundo({ versao, fotos: proprias, indice = 0, onIndice, p
       setViva(true);
       vai(pedido);
       acorda();
-      if (document.readyState === 'complete') adianta();
-      else window.addEventListener('load', adianta, { once: true });
     }).catch(() => {});
 
     motor.current = {
       vai,
-      pausa: (v) => { parado = v; if (v) { cancelAnimationFrame(raf); raf = 0; clearTimeout(relogio); } else acorda(); },
+      pausa: (v) => { parado = v; if (v) { cancelAnimationFrame(raf); raf = 0; clearTimeout(relogio); clearTimeout(adianto); } else acorda(); },
     };
 
     return () => {
       vivo = false;
-      window.removeEventListener('load', adianta);
       motor.current = null;
       cancelAnimationFrame(raf);
       clearTimeout(relogio);
+      clearTimeout(adianto);
       observa.disconnect();
       tamanho.disconnect();
       pai.removeEventListener('pointermove', move);

@@ -13,8 +13,10 @@ uniform vec3 uFundo, uLima;
 vec2 cobre(vec2 px, vec2 tam) {
   float s = max(uRes.x / tam.x, uRes.y / tam.y);
   vec2 sobra = uRes - tam * s;
-  // mesmo enquadramento do <img>: 68% na horizontal, topo na vertical
-  return (px - vec2(sobra.x * 0.68, 0.0)) / (tam * s);
+  // mesmo enquadramento do <img>: 68% na horizontal, topo na vertical.
+  // Em tela muito larga a foto sobe um pouco, para os olhos ficarem acima do título.
+  float sobe = tam.y * s * 0.073 * smoothstep(2.0, 2.35, uRes.x / uRes.y);
+  return (px - vec2(sobra.x * 0.68, -sobe)) / (tam * s);
 }
 float nova(vec2 px) {
   vec2 b = floor(px / uBloco);
