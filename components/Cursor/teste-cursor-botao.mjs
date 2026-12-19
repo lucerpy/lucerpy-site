@@ -73,7 +73,7 @@ for (const nome of (process.env.MOTORES || 'chromium').split(',')) {
 
   // cursor: palavras e passagem para a transição
   await p.goto(base + '/', { waitUntil: 'load' }); await p.waitForTimeout(900);
-  const cartao = p.locator('main a[href^="/projetos/"]:visible').first();
+  const cartao = p.locator('#inicio-projetos ~ * a, section[aria-labelledby=inicio-projetos] li a').first(); // a capa se move: usa a lista
   await cartao.hover({ position: { x: 40, y: 40 } }); await p.waitForTimeout(500);
   let c = await estado(p);
   ok('cursor sobre projeto: "Ver"', c.e === 'palavra' && c.t === 'Ver', JSON.stringify(c));

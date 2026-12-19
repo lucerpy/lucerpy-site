@@ -12,17 +12,17 @@
 .bola,
 .palavra {
   position: absolute;
-  left: -40px;
-  top: -40px;
-  width: 80px;
-  height: 80px;
+  left: -28px;
+  top: -28px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
 }
 
 .bola {
   background: var(--bola-cor, var(--color-primary, #ccec7b));
   opacity: 0;
-  transform: scale(0.15);
+  transform: scale(0.215);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s linear;
 }
 
@@ -30,16 +30,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 600 0.9375rem/1 var(--font-outfit, sans-serif);
+  font: 600 0.8125rem/1 var(--font-outfit, sans-serif);
   color: var(--color-on-primary, #16181f);
   opacity: 0;
   transition: opacity 0.15s linear;
 }
 
-.cursor[data-estado='solto'] .bola { opacity: 1; transform: scale(0.15); }   /* 12 px */
-.cursor[data-estado='link'] .bola { opacity: 0.55; transform: scale(0.55); } /* 44 px */
-.cursor[data-estado='botao'] .bola { opacity: 0; transform: scale(0.15); }   /* o botão já reage */
-.cursor[data-estado='palavra'] .bola { opacity: 1; transform: scale(1); }    /* 80 px */
+.cursor[data-estado='solto'] .bola { opacity: 1; transform: scale(0.215); }   /* 12 px */
+.cursor[data-estado='link'] .bola { opacity: 0.55; transform: scale(0.79); } /* 44 px */
+.cursor[data-estado='botao'] .bola { opacity: 0; transform: scale(0.215); }   /* o botão já reage */
+.cursor[data-estado='palavra'] .bola { opacity: 1; transform: scale(1); }    /* 56 px: menor, para não tapar o texto da linha */
 .cursor[data-estado='palavra'] .palavra { opacity: 1; }
 
 /* durante a troca de página a bolinha é a própria transição */

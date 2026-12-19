@@ -13,9 +13,9 @@ const PESSOAS = [
 
 // Pedaços legíveis de telas reais, um por serviço, no tamanho real do recorte.
 const TELAS = {
-  'UX/UI Design': { src: '/cases/inicio/servico-design.avif', width: 800, height: 400 },
+  'UX/UI Design': { src: '/cases/inicio/servico-design.avif', width: 1440, height: 720 },
   'Desenvolvimento Web': { src: '/cases/inicio/servico-web.avif', width: 1200, height: 600 },
-  'Automações & CRMs': { src: '/cases/inicio/servico-automacao.avif', width: 1072, height: 536 },
+  'Automações & CRMs': { src: '/cases/inicio/servico-automacao.avif', width: 1370, height: 685 },
 };
 
 export default function Inicio() {
