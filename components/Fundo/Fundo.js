@@ -11,13 +11,12 @@ import styles from './Fundo.module.css';
 //   <Fundo fotos={['/hero/x.jpg']} sombra={false} prioridade={false} />   (outra seção)
 //
 // Pode haver vários na página: o WebGL só existe enquanto o fundo está perto da tela.
-// Preenche o pai. A versão vem de ?hero=1, 2 ou 3 (ou da prop `versao`). A cada `intervalo` ms chama
+// Preenche o pai. A versão vem de ?hero=1 ou 2 (ou da prop `versao`). A cada `intervalo` ms chama
 // onIndice(próxima). Sem WebGL ou com movimento reduzido fica a foto reticulada parada.
-// 1 escultura (principal), 2 concreto, 3 máquina. A segunda foto de cada uma é a que entra em blocos.
+// 1 escultura (principal), 2 concreto (reserva). A segunda foto de cada uma é a que entra em blocos.
 const VERSOES = {
   1: ['/hero/escultura-1.jpg', '/hero/escultura-3.jpg'],
   2: ['/hero/concreto-1.jpg', '/hero/concreto-3.jpg'],
-  3: ['/hero/maquina-1.jpg', '/hero/maquina-3.jpg'],
 };
 const TROCA_MS = 700;
 const PASSEIA_MS = 2500;
