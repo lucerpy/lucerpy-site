@@ -40,7 +40,9 @@
 @media (max-width: 519px) {
   .tabela tr > :nth-child(2) { display: none; }
   .tabela { font-size: 0.875em; }
-  .valor { font-size: 0.6875rem; }
+  .valor { font-size: 0.75rem; }
+  /* colunas estreitas: um valor por vez, para o do mês atual não encostar no tocado */
+  .custos ol:has(button:hover, button:focus) button[aria-current]:not(:hover, :focus) .valor { opacity: 0; }
 }
 @media (min-width: 900px) {
   .painel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
