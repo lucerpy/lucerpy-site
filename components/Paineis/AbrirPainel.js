@@ -37,6 +37,14 @@ export default function AbrirPainel({ slug, nome }) {
     // quem chegou pelo link fecha e já está na casa certa
     if (!empurrou.current) botao.current.scrollIntoView({ block: 'center', behavior: 'instant' });
     d.showModal();
+    // o modal deixa o resto da página inerte: a faixa de cookies vai para dentro dele para poder responder
+    const levarCookies = () => {
+      const faixa = document.getElementById('stcm-wrapper');
+      if (faixa && faixa.parentNode === document.body) d.appendChild(faixa);
+    };
+    levarCookies();
+    const vigia = new MutationObserver(levarCookies); // na primeira visita a faixa chega depois do painel
+    vigia.observe(document.body, { childList: true });
     const raiz = document.documentElement;
     raiz.style.overflow = 'hidden';
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -48,6 +56,9 @@ export default function AbrirPainel({ slug, nome }) {
       d.querySelector(`.${styles.veu}`).animate([{ opacity: 1 }, { opacity: 0 }], tempo);
     }
     return () => {
+      vigia.disconnect();
+      const faixa = d.querySelector('#stcm-wrapper');
+      if (faixa) document.body.prepend(faixa);
       raiz.style.overflow = '';
       d.close();
       botao.current?.focus({ preventScroll: true });
