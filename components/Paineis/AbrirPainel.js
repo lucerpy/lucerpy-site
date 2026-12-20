@@ -91,7 +91,12 @@ export default function AbrirPainel({ slug, nome }) {
         aria-labelledby={`painel-${slug}`}
         onCancel={(e) => { e.preventDefault(); fechar(); }}
         onClose={() => { if (!janela.current?.open) fechar(); }}
-        onClick={(e) => { if (e.target === e.currentTarget) fechar(); }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) fechar();
+          // link de dentro do painel: fecha antes, senão o modal cobre a bola. Sem mexer no histórico
+          // (voltar interromperia a transição), e por isso o "voltar" do navegador reabre o painel.
+          else if (e.defaultPrevented && e.target.closest('a[href]')) setAberto(false);
+        }}
       >
           <div className={styles.folha}>
             <header className={styles.topo}>
