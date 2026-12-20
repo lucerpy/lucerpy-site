@@ -178,13 +178,14 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 24px;
+  padding: 24px 16px;
   border-radius: 24px;
   color: var(--color-ink);
 }
 .item strong { font-family: var(--font-heading); font-size: clamp(1.25rem, 2.4cqi, 2.25rem); line-height: 1.05; letter-spacing: -0.03em; }
 .item strong i { font-style: normal; color: var(--color-primary); }
-.item span { color: var(--color-text-muted); font-size: 1rem; }
+.item span { color: var(--color-text-muted); font-size: 0.9375rem; text-wrap: balance; }
+@media (max-width: 1279px) { .item { padding-inline: 12px; } .item span { font-size: 0.875rem; } }
 .item:hover, .item:focus-visible { background: var(--color-primary); color: var(--color-on-primary); }
 .item:hover span, .item:focus-visible span, .item:hover i, .item:focus-visible i { color: var(--color-on-primary); }
 

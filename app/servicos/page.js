@@ -17,7 +17,7 @@ const SERVICES = [
   {
     bloco: 'UX/UI Design',
     title: 'UX/UI Design',
-    description: 'Interfaces que convertem. Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
+    description: 'Criamos experiências intuitivas e bonitas que guiam seus usuários até a ação desejada com elegância.',
     project: 'Conceito Metais',
     href: '/projetos/conceito-metais',
   },

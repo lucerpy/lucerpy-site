@@ -1,6 +1,7 @@
 .secao {
   position: relative;
-  height: 100svh;
+  /* desconta o cabeçalho "Serviços" de cima: nomes e bola inteira cabem juntos na tela */
+  height: calc(100svh - 96px);
   min-height: 520px;
   overflow: hidden;
   background: #0c0d11;
@@ -10,7 +11,7 @@
 }
 
 .palavras,
-.ponto { --d: clamp(104px, 22cqmin, 320px); }
+.ponto { --d: clamp(128px, 22cqmin, 320px); }
 
 /* Composição parada: as palavras no lugar. É também o que se vê com movimento reduzido. */
 .palavras {
@@ -20,7 +21,7 @@
   flex-direction: column;
   justify-content: space-evenly;
   /* a faixa de baixo é do ponto: nenhuma palavra nasce tapada */
-  padding: var(--header-h, 4svh) var(--gutter, 24px) calc(var(--d) * 1.25);
+  padding: 24px var(--gutter, 24px) calc(var(--d) * 1.25);
   margin: 0;
   list-style: none;
   font-family: var(--font-outfit, sans-serif);
@@ -41,9 +42,18 @@
   will-change: transform;
 }
 
-.linha { display: block; font-family: var(--font-body); font-size: var(--text-lead, 1.125rem); font-weight: 400; line-height: 1.4; color: var(--color-text-muted); }
+.linha { display: block; position: relative; width: fit-content; font-family: var(--font-body); font-size: var(--text-lead, 1.125rem); font-weight: 400; line-height: 1.4; color: var(--color-text-muted); }
 .palavras li:nth-child(even) .palavra { text-align: right; }
-.dica { position: absolute; left: var(--gutter, 24px); bottom: 32px; margin: 0; font-size: var(--text-lead, 1.125rem); color: var(--color-primary, #ccec7b); pointer-events: none; transition: opacity 0.3s; }
+.palavras li:nth-child(even) .linha { margin-left: auto; }
+/* aparece no serviço batido; faz parte do link, então clicar nele abre o serviço */
+.ver { position: absolute; top: 50%; left: calc(100% + 12px); translate: 0 -50%; padding: 4px 14px; border-radius: 999px; background: var(--color-primary, #ccec7b); color: #0c0d11; font-size: 0.875rem; font-weight: 600; white-space: nowrap; visibility: hidden; }
+.palavras li:nth-child(even) .ver { left: auto; right: calc(100% + 12px); }
+.palavra[data-aceso] { color: var(--color-primary, #ccec7b); }
+.palavra[data-aceso] .ver { visibility: visible; }
+.convite { display: none; font-family: var(--font-heading); font-size: calc(var(--d) * 0.17); font-weight: 800; line-height: 1.05; color: #0c0d11; pointer-events: none; text-wrap: balance; }
+.ponto[data-novo] { animation: pulso 1.8s ease-out infinite; }
+.ponto[data-novo] .convite { display: block; }
+@keyframes pulso { from { box-shadow: 0 0 0 0 rgb(204 236 123 / 0.55); } to { box-shadow: 0 0 0 28px rgb(204 236 123 / 0); } }
 
 .palavra:hover { color: var(--color-primary, #ccec7b); }
 .palavra:focus-visible { outline: 3px solid var(--color-primary, #ccec7b); outline-offset: 2px; }
@@ -55,8 +65,11 @@
   top: 0;
   width: var(--d);
   height: var(--d);
+  display: grid;
+  place-items: center;
   margin: 0;
-  padding: 0;
+  padding: 12px;
+  text-align: center;
   border: 0;
   border-radius: 50%;
   background: var(--color-primary, #ccec7b);
@@ -69,9 +82,14 @@
 .ponto:active { cursor: grabbing; }
 .ponto:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 
+/* primeira visita: a faixa de cookies cobriria o ponto; a seção encurta para caber acima dela */
+@media (min-width: 900px) {
+  :global(body:has(#stcm-banner)) .secao { height: calc(100svh - 184px); }
+}
+
 @media (max-width: 899px) {
-  .secao { min-height: 720px; }
-  .palavras, .ponto { --d: 88px; }
+  .secao { min-height: 820px; }
+  .palavras, .ponto { --d: 112px; }
   .palavras { padding-bottom: calc(var(--d) + 104px); }
   .ponto { transform: translate(calc(100cqw - var(--d) - 16px), calc(100cqh - var(--d) - 96px)); }
 }
@@ -80,11 +98,13 @@
   /* em pé, a palavra quebra e a letra cresce */
   .palavras { white-space: normal; font-size: min(calc((100cqw - 2 * var(--gutter, 24px)) / 9.2), calc(68cqh / 10)); line-height: 1.05; }
   .palavras li { max-width: 100%; }
-  .linha { font-size: 1rem; }
+  .linha { font-size: 1rem; line-height: 1.3; }
+  .ver, .palavras li:nth-child(even) .ver { position: static; display: inline-block; translate: none; margin-left: 8px; }
   .palavras li:nth-child(even) { text-align: right; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ponto { cursor: default; touch-action: auto; }
-  .dica { display: none; }
+  /* sem movimento não há arremesso: ficam só os serviços */
+  .ponto { display: none; }
+  .palavras { padding-bottom: var(--header-h, 4svh); }
 }

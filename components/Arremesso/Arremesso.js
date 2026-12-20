@@ -13,7 +13,9 @@ import styles from './Arremesso.module.css';
 //  - toque: só em cima do ponto ele segura; o resto da seção rola a página;
 //  - teclado: foco no ponto, setas e Enter arremessam;
 //  - parado, o ponto volta para o canto dele: nenhuma palavra fica tapada;
-//  - movimento reduzido: composição parada. Fora da tela ou aba escondida: nada roda.
+//  - a seção se explica: ao entrar na tela o ponto se arremessa uma vez e o serviço batido acende;
+//    o convite fica dentro do ponto até o primeiro arremesso da pessoa; clique simples mira um serviço;
+//  - movimento reduzido: só o texto, sem ponto. Fora da tela ou aba escondida: nada roda.
 const PARA = 0.975; // atrito do ponto por quadro de 16 ms
 const QUIQUE = 0.82;
 const VOLTA_MS = 1400; // sem levar empurrão por esse tempo, a palavra volta
@@ -21,7 +23,6 @@ const RECOLHE_MS = 150; // ponto parado por esse tempo volta para o canto
 const EMPURRA_MS = 2000; // depois disso o ponto solto atravessa as palavras, para elas voltarem e serem lidas
 
 export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
-  const dica = useRef(null);
   const secao = useRef(null);
   const bola = useRef(null);
 
@@ -37,6 +38,9 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
     let antes = 0;
     let naTela = false;
     let convidou = false;
+    let demo = 0; // demonstração marcada ou em andamento
+    let acendeu = false; // cada arremesso acende só o primeiro serviço batido
+    let proximo = 0; // serviço que o próximo clique mira
     let pegando = null; // { dx, dy, rastro: [[x, y, t]] }
     let arrastou = false;
     let parouEm = 0;
@@ -103,6 +107,11 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
       const my = qx * sen + qy * cos;
       i.va = Math.max(-0.14, Math.min(0.14, i.va + ((mx * uy - my * ux) / (i.mw * i.mw + 1)) * bate * 0.4));
       i.toque = agora;
+      if (pegando || !acendeu) {
+        itens.forEach((o) => delete o.no.dataset.aceso);
+        i.no.dataset.aceso = '';
+        acendeu = true;
+      }
       if (!pegando) { p.vx *= 0.96; p.vy *= 0.96; }
     };
 
@@ -116,7 +125,7 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
         if (p.x > w - raio) { p.x = w - raio; p.vx = -Math.abs(p.vx) * QUIQUE; }
         if (p.y < raio) { p.y = raio; p.vy = Math.abs(p.vy) * QUIQUE; }
         if (p.y > h - raio) { p.y = h - raio; p.vy = -Math.abs(p.vy) * QUIQUE; }
-        if (Math.hypot(p.vx, p.vy) < 0.08) p.vx = p.vy = 0;
+        if (Math.hypot(p.vx, p.vy) < 1.2) p.vx = p.vy = 0; // devagar já volta: não fica em cima de um nome
       }
       const movendo = pegando || p.vx || p.vy;
       // parado, desliza de volta para o canto (sem empurrar ninguém no caminho)
@@ -207,7 +216,19 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
       p.vx = vx * f;
       p.vy = vy * f;
       lancadoEm = performance.now();
+      acendeu = false;
       roda();
+    };
+    // o ponto para com atrito: 1 - PARA da distância por quadro chega lá; a sobra é a batida
+    const mira = (i) => lanca((i.cx + i.x - p.x) * (1 - PARA) * 1.3, (i.cy + i.y - p.y) * (1 - PARA) * 1.3);
+    const miraProximo = () => mira(itens[proximo++ % itens.length]);
+    const usou = () => delete b.dataset.novo;
+    // a pessoa tocou na seção: a demonstração para na hora
+    const interrompe = () => {
+      if (!demo) return;
+      clearTimeout(demo);
+      demo = 0;
+      if (!pegando) p.vx = p.vy = 0;
     };
 
     const ponto = (e) => {
@@ -244,35 +265,36 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
       const [x1, y1] = pegando.rastro.at(-1);
       const dt = Math.max(16, performance.now() - t0);
       pegando = null;
-      if (arrastou) dica.current.style.opacity = 0;
-      lanca(((x1 - x0) / dt) * 16.7, ((y1 - y0) / dt) * 16.7);
+      usou();
+      if (arrastou) lanca(((x1 - x0) / dt) * 16.7, ((y1 - y0) / dt) * 16.7);
+      else miraProximo();
     };
     const tecla = (e) => {
       const setas = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
       let d = setas[e.key];
-      // Enter/espaço: joga para o lado das palavras, cada vez num ângulo
-      if (!d && (e.key === 'Enter' || e.key === ' ')) {
-        const a = Math.atan2(h / 2 - p.y, w / 2 - p.x) + (Math.random() - 0.5);
-        d = [Math.cos(a), Math.sin(a)];
-      }
-      if (!d) return;
+      const enter = e.key === 'Enter' || e.key === ' ';
+      if (!d && !enter) return;
       e.preventDefault();
-      dica.current.style.opacity = 0;
-      lanca(d[0] * raio * 0.4, d[1] * raio * 0.4);
+      interrompe();
+      usou();
+      if (enter) miraProximo();
+      else lanca(d[0] * raio * 0.4, d[1] * raio * 0.4);
     };
+    // clique de leitor de tela (sem ponteiro nem tecla)
+    const clique = (e) => { if (e.detail === 0) { usou(); miraProximo(); } };
 
     const observa = new IntersectionObserver(([e]) => {
       naTela = e.isIntersecting;
       // saiu da tela: já fica no canto, para não voltar parado em cima de um nome
       if (!naTela) { if (!pegando) { guarda(); poeBola(); } return; }
       antes = 0;
-      // convite: na primeira vez que entra, o ponto se mexe sozinho
-      if (!convidou && e.intersectionRatio > 0.5) {
+      // demonstração: uma vez só, quando a seção está quase toda à vista
+      if (!convidou && e.intersectionRatio >= (w < 900 ? 0.75 : 0.85)) {
         convidou = true;
-        lanca(-raio * 0.1, 0); // só de lado: não sobe até os nomes
+        demo = setTimeout(() => { if (b.dataset.novo !== undefined) mira(itens[2 % itens.length]); }, 600);
       }
       roda();
-    }, { threshold: [0, 0.55] });
+    }, { threshold: [0, 0.75, 0.85] });
     const tamanho = new ResizeObserver(() => { if (el.clientWidth !== Math.round(w) || el.clientHeight !== Math.round(h)) mede(); });
     const visivel = () => { antes = 0; roda(); };
 
@@ -287,12 +309,17 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
       b.addEventListener('pointerup', solta);
       b.addEventListener('pointercancel', solta);
       b.addEventListener('keydown', tecla);
+      b.addEventListener('click', clique);
+      el.addEventListener('pointerdown', interrompe, true);
       document.addEventListener('visibilitychange', visivel);
     });
 
     return () => {
       vivo = false;
       cancelAnimationFrame(raf);
+      clearTimeout(demo);
+      b.removeEventListener('click', clique);
+      el.removeEventListener('pointerdown', interrompe, true);
       observa.disconnect();
       tamanho.disconnect();
       b.removeEventListener('pointerdown', desce);
@@ -314,13 +341,17 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
           <li key={p.nome}>
             <Link href={p.href} className={styles.palavra} data-palavra="" draggable={false}>
               {p.nome}
-              <span className={styles.linha}>{p.linha}</span>
+              <span className={styles.linha}>
+                {p.linha}
+                <span className={styles.ver} aria-hidden="true">Ver serviço</span>
+              </span>
             </Link>
           </li>
         ))}
       </ul>
-      <p ref={dica} className={styles.dica}>Arraste e arremesse o ponto</p>
-      <button ref={bola} type="button" className={styles.ponto} data-cursor="Pegar" aria-label="Arremessar o ponto: use as setas ou Enter" />
+      <button ref={bola} type="button" className={styles.ponto} data-sem-cursor="" data-novo="" aria-label="Arraste e solte a bola num serviço, ou use as setas e Enter">
+        <span className={styles.convite}>Arraste e solte</span>
+      </button>
     </section>
   );
 }

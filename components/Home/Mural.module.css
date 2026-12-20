@@ -43,6 +43,8 @@
   text-align: center;
 }
 .todos:hover, .todos:focus-visible { background: var(--color-primary); color: var(--color-on-primary); }
+/* a marca da NK3IT é cheia: com 3/4 da largura pesa como as vizinhas */
+.celula[href$="nk3it"] .logo { width: 54%; }
 /* duas colunas: a logo da Cavent é quase quadrada e pesava bem mais que as deitadas */
 @media (max-width: 899px) { .celula[href$="cavent-engenharia"] .logo { width: 44%; } }
 /* celular: a legenda fica sempre à vista e repetiria o convite logo acima */
