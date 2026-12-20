@@ -27,13 +27,15 @@ export default function Inicio() {
         <Mural />
       </section>
 
-      <div className={`container ${styles.servicos}`}>
-        <div className={styles.cabeca}>
-          <h2 id="inicio-servicos" className={styles.rotulo}>Serviços</h2>
-          <Button href="/servicos" variant="secondary">Ver todos os serviços</Button>
+      <div className={styles.servicos}>
+        <div className="container">
+          <div className={styles.cabeca}>
+            <h2 id="inicio-servicos" className={styles.rotulo}>Serviços</h2>
+            <Button href="/servicos" variant="secondary">Ver todos os serviços</Button>
+          </div>
         </div>
+        <Arremesso palavras={PALAVRAS} />
       </div>
-      <Arremesso palavras={PALAVRAS} />
 
       <section className={`container ${styles.quem}`} aria-labelledby="inicio-quem">
         <div className={styles.cabeca}>

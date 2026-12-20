@@ -335,7 +335,7 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
     <section ref={secao} className={styles.secao} aria-label={rotulo}>
       <ul
         className={styles.palavras}
-        style={{ '--n': Math.max(...palavras.map((p) => p.nome.length)), '--l': palavras.length * 1.7 }}
+        style={{ '--n': Math.max(...palavras.map((p) => p.nome.length)), '--q': palavras.length }}
       >
         {palavras.map((p) => (
           <li key={p.nome}>

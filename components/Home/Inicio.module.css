@@ -37,8 +37,14 @@
   .foto { width: clamp(220px, 16vw, 400px); }
 }
 
-/* ---------- serviços: só o cabeçalho; as palavras ficam na seção do ponto ---------- */
-.servicos { padding-top: var(--section-y); }
+/* ---------- serviços: cabeçalho e seção do ponto numa tela só, abaixo da pílula do menu ---------- */
+.servicos { display: flex; flex-direction: column; margin-top: max(0px, var(--section-y) - var(--header-h)); padding-top: var(--header-h); }
+.servicos > section { flex: 1 1 0; height: auto; }
+@media (min-width: 900px) {
+  .servicos { height: 100svh; }
+  /* primeira visita: a faixa de cookies cobriria o ponto */
+  :global(body:has(#stcm-banner)) .servicos { height: calc(100svh - 88px); }
+}
 
 /* ---------- marcas ---------- */
 .marcas { padding-top: var(--section-y); }
