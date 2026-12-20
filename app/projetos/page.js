@@ -50,7 +50,7 @@ export default function Projetos() {
                 <Button href="https://margifica.com.br/" target="_blank" rel="noopener noreferrer" variant="secondary" className={styles.site}>Abrir o site</Button>
               </div>
             </div>
-            <Image className={styles.tela} src="/cases/margifica/app.jpg" alt="Calculadora do Margifica com um produto de exemplo: preço e margem em 7 canais" width={2816} height={1102} sizes="(max-width: 1099px) 100vw, 68vw" priority />
+            <Image className={styles.tela} src="/cases/margifica/calculadora-112.avif" alt="Calculadora do Margifica com um produto de exemplo: preço de R$ 38,90, margem de 28,44% e a comparação de 7 canais" width={2880} height={1800} sizes="(max-width: 1099px) 100vw, 68vw" priority />
           </div>
         </div>
       </section>

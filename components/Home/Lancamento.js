@@ -20,9 +20,9 @@ export default function Lancamento() {
         </div>
         <figure className={styles.tela}>
           <picture>
-            {/* celular: a tela de celular do próprio app, com letra legível */}
-            <source media="(max-width: 767px)" srcSet="/cases/margifica/calculadora-celular.avif" width={716} height={696} />
-            <img src="/cases/margifica/inicio-app.avif" alt="Tela do Margifica: margem média, preços a revisar e quanto sobra em cada canal de venda" width={2880} height={1800} loading="lazy" decoding="async" />
+            {/* celular: recorte do Início no celular, com a rosca inteira */}
+            <source media="(max-width: 767px)" srcSet="/cases/margifica/inicio-112-celular.avif" width={780} height={1245} />
+            <img src="/cases/margifica/inicio-112.avif" alt="Início do Margifica: de cada R$ 100 vendidos, sobram R$ 29,04, com o gráfico de custo, taxas, impostos e sobra" width={2880} height={2200} loading="lazy" decoding="async" />
           </picture>
           <figcaption>Tela com dados de exemplo</figcaption>
         </figure>
