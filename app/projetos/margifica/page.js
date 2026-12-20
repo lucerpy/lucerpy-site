@@ -1,5 +1,6 @@
 import CaseScreens from '../CaseScreens';
 import { OG } from '@/lib/og';
+import { PAGINAS } from '../paginas';
 
 const DESCRICAO = 'Margifica, produto da própria Lucerpy: preço e margem em 7 canais de venda, já com comissão, frete e imposto.';
 
@@ -18,16 +19,11 @@ export const metadata = {
   },
 };
 
-// começo da página pública (margifica.com.br), em fatias [arquivo, largura, altura]
-const fatias = (tipo, largura, alturas) => alturas.map((h, i) => [`/cases/margifica/trecho-${tipo}-${i + 1}.avif`, largura, h]);
-// fim: a rolagem para em "Teste com um produto" (computador) e no cartão de preço (celular)
-const PAGINA = { pc: fatias('pc', 2880, [1570, 1570, 1570, 1568]), cel: fatias('cel', 780, [1300, 1300]), fim: [2664 / 2880, 1420 / 780, 1950 / 2880] };
-
 export default function Margifica() {
   return (
     <CaseScreens
       title="Margifica"
-      pagina={PAGINA}
+      pagina={PAGINAS.margifica}
       meta="Produto próprio da Lucerpy"
       description={
         <>

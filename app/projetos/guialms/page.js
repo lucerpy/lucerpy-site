@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { PAGINAS } from '../paginas';
 import { OG } from '@/lib/og';
 
 export const metadata = {
@@ -21,6 +22,7 @@ export const metadata = {
 export default function GuiaLMS() {
   return (
     <CaseScreens
+      pagina={PAGINAS.guialms}
       title="GuiaLMS"
       meta="Institucional"
       description={

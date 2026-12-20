@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { PAGINAS } from '../paginas';
 import { OG } from '@/lib/og';
 
 export const metadata = {
@@ -26,6 +27,7 @@ export const metadata = {
 export default function Torqx() {
   return (
     <CaseScreens
+      pagina={PAGINAS.torqx}
       title="Torqx Testing Equipment"
       meta="E-commerce"
       description={

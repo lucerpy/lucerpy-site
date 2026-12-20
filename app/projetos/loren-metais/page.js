@@ -2,6 +2,7 @@ import styles from '../case.module.css';
 import Fatos from '../Fatos';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
+import { PAGINAS } from '../paginas';
 import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
 import { OG } from '@/lib/og';
@@ -82,8 +83,7 @@ export default function LorenMetais() {
     <article className={styles.caseArticle}>
       <CaseOpening
         title="Loren Metais"
-        desktop={{ alt: 'Loren Metais: páginas da loja nova', width: 1440, stack: ['inicio', 'torneiras', 'produto', 'buscar', 'obras'].map((s) => ({ src: `${IMG}/depois-${s}.jpg`, width: 1440, height: 900 })) }}
-        mobile={{ alt: 'Loren Metais: páginas da loja nova no celular', width: 390, stack: ['inicio', 'torneiras', 'produto'].map((s) => ({ src: `${IMG}/depois-${s}-mobile.jpg`, width: 390, height: 844 })) }}
+        pagina={{ ...PAGINAS['loren-metais'], alt: 'Loren Metais: página inicial da loja nova' }}
       />
 
       <section className={styles.intro}>

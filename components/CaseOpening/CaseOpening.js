@@ -87,6 +87,8 @@ export default function CaseOpening({ title, desktop, mobile, pagina, backHref =
     const mede = () => {
       if (!folha || reduce) return;
       el.dataset.vivo = '';
+      moldura.style.maxHeight = ''; // tela em pé: a moldura não passa do fim da imagem
+      moldura.style.maxHeight = `${folha.offsetHeight}px`;
       // a moldura começa abaixo da perna das letras (g, j, p, q, y) do nome
       el.style.setProperty('--desc', /[gjpqyç]/.test(title) ? `${parseFloat(h1.style.fontSize) * 0.12}px` : '0px');
       cresce = Math.round(window.innerHeight * 0.6);
