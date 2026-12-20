@@ -17,7 +17,8 @@ import styles from './CaseOpening.module.css';
 // sem `mobile`, o celular mostra as mesmas telas paradas, empilhadas, sem rolagem presa
 // pagina = { pc, cel, fim }: o começo da página do cliente em fatias [src, largura, altura]; a moldura
 // fica presa abaixo do menu, a rolagem da própria pessoa corre só esse trecho e solta.
-// fim = centro da seção em que o trecho para, em altura/largura da imagem, [computador, celular].
+// fim = onde o trecho para, em altura/largura da imagem: [centro da seção no computador, idem no celular,
+// topo dela]; o topo vale em tela em pé (tablet), onde centrar quase não andaria.
 // A primeira fatia vem com a página; as outras só quando a pessoa começa a descer.
 function Pagina({ pagina: { pc, cel }, alt }) {
   const [p1, c1] = [pc[0], cel[0]];
@@ -91,7 +92,8 @@ export default function CaseOpening({ title, desktop, mobile, pagina, backHref =
       cresce = Math.round(window.innerHeight * 0.6);
       // só uma partezinha: até a seção de chegada ficar no meio, no máximo 1,25 tela (meia no celular)
       const cel = window.innerWidth < 768;
-      const alvo = folha.offsetWidth * pagina.fim[cel ? 1 : 0] - moldura.clientHeight / 2;
+      let alvo = folha.offsetWidth * pagina.fim[cel ? 1 : 0] - moldura.clientHeight / 2;
+      if (!cel) alvo = Math.max(alvo, Math.min(folha.offsetWidth * pagina.fim[2], window.innerHeight * 0.45));
       percurso = Math.max(0, Math.min(alvo, folha.offsetHeight - moldura.clientHeight, window.innerHeight * (cel ? 0.5 : 1.25)));
       el.style.setProperty('--cresce', `${cresce}px`);
       el.style.setProperty('--percurso', `${percurso}px`);

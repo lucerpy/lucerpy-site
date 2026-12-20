@@ -148,6 +148,7 @@
 }
 .pagina { transform: translateY(var(--anda, 0px)); will-change: transform; }
 .pagina img { display: block; width: 100%; height: auto; }
+.pagina div img { margin-top: -1px; } /* sobrepõe 1 px: com zoom aparecia um risco na emenda das fatias */
 
 /* Movimento reduzido: título e tela empilhados, tela parada, sem rolagem presa */
 @media (prefers-reduced-motion: reduce) {

@@ -19,9 +19,9 @@ export const metadata = {
 };
 
 // começo da página pública (margifica.com.br), em fatias [arquivo, largura, altura]
-const fatias = (tipo, largura, alturas) => alturas.map((h, i) => [`/cases/margifica/pagina-${tipo}-${i + 1}.avif`, largura, h]);
+const fatias = (tipo, largura, alturas) => alturas.map((h, i) => [`/cases/margifica/trecho-${tipo}-${i + 1}.avif`, largura, h]);
 // fim: a rolagem para em "Teste com um produto" (computador) e no cartão de preço (celular)
-const PAGINA = { pc: fatias('pc', 2880, [1559, 1559, 1558]), cel: fatias('cel', 780, [1300, 1300]), fim: [2664 / 2880, 1420 / 780] };
+const PAGINA = { pc: fatias('pc', 2880, [1570, 1570, 1570, 1568]), cel: fatias('cel', 780, [1300, 1300]), fim: [2664 / 2880, 1420 / 780, 1950 / 2880] };
 
 export default function Margifica() {
   return (
