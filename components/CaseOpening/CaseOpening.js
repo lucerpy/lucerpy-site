@@ -19,7 +19,8 @@ import styles from './CaseOpening.module.css';
 // fica presa abaixo do menu, a rolagem da própria pessoa corre só esse trecho e solta.
 // fim = onde o trecho para, em altura/largura da imagem: [centro da seção no computador, idem no celular,
 // topo dela]; o topo vale em tela em pé (tablet), onde centrar quase não andaria.
-// A primeira fatia vem com a página; as outras só quando a pessoa começa a descer.
+// Carrega de saída o que aparece na moldura parada (lazy do navegador, vale sem JavaScript);
+// o resto, quando a pessoa começa a descer.
 function Pagina({ pagina: { pc, cel }, alt }) {
   const [p1, c1] = [pc[0], cel[0]];
   return (
@@ -30,7 +31,7 @@ function Pagina({ pagina: { pc, cel }, alt }) {
       </picture>
       {[[pc, styles.onlyDesktop, '(min-width: 768px)'], [cel, styles.onlyMobile, '(max-width: 767px)']].map(([fatias, so, media]) => (
         <div key={media} className={so}>
-          {fatias.slice(1).map(([src, w, h]) => <img key={src} data-src={src} data-media={media} alt="" width={w} height={h} />)}
+          {fatias.slice(1).map(([src, w, h]) => <img key={src} src={src} loading="lazy" data-media={media} alt="" width={w} height={h} />)}
         </div>
       ))}
     </div>
@@ -100,10 +101,8 @@ export default function CaseOpening({ title, desktop, mobile, pagina, backHref =
       el.style.setProperty('--cresce', `${cresce}px`);
       el.style.setProperty('--percurso', `${percurso}px`);
     };
-    const carrega = () => folha.querySelectorAll('img[data-src]').forEach((img) => {
-      if (!window.matchMedia(img.dataset.media).matches) return;
-      img.src = img.dataset.src;
-      img.removeAttribute('data-src');
+    const carrega = () => folha.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      if (window.matchMedia(img.dataset.media).matches) img.loading = 'eager';
     });
 
     const update = () => {
@@ -153,7 +152,7 @@ export default function CaseOpening({ title, desktop, mobile, pagina, backHref =
             {title.split(' ').map((w) => <span key={w}>{w}</span>)}
           </h1>
         </div>
-        <div className={styles.frame}>
+        <div className={styles.frame} style={pagina && { '--pagina': pagina.cor }}>
           {pagina ? <Pagina pagina={pagina} alt={pagina.alt} /> : (
             <div className={styles.scroller}>
               <Shots shot={desktop} className={styles.onlyDesktop} />
