@@ -6,7 +6,7 @@
 .foto { position: absolute; inset: 0; z-index: -1; }
 .foto img { object-fit: cover; }
 /* véu: 88% de grafite atrás de todo o texto garante 4,5:1 mesmo sobre branco */
-.texto { display: flex; flex-direction: column; gap: 10px; padding: 96px clamp(20px, 1.8vw, 40px) clamp(20px, 1.8vw, 40px); background: linear-gradient(to bottom, transparent, rgb(12 13 17 / 0.88) 96px); }
+.texto { display: flex; flex-direction: column; gap: 10px; padding: 48px clamp(20px, 1.8vw, 40px) clamp(20px, 1.8vw, 40px); background: linear-gradient(to bottom, transparent, rgb(12 13 17 / 0.88) 48px); }
 .grade h3 { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.2vw, 3rem); font-weight: 800; line-height: 1.05; }
 .grade p { font-size: var(--text-lead); line-height: 1.4; color: #D5D7DD; }
 .grade .mostra { padding-top: 10px; color: #FFFFFF; border-top: 2px solid var(--color-primary); }
@@ -29,4 +29,24 @@
   .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .grade li:first-child { grid-column: span 2; grid-row: span 2; }
   .grade li:nth-child(n + 6) { grid-column: span 2; }
+  /* casas pequenas: a foto fica no alto, livre em mais da metade; o texto tem sempre a mesma altura, e os títulos se alinham */
+  .grade li:nth-child(n + 2):nth-child(-n + 5) { min-height: clamp(520px, 34vw, 1170px); background: var(--color-bg-light); }
+  .grade li:nth-child(n + 2):nth-child(-n + 5) .foto { bottom: 42%; mask-image: linear-gradient(#000 92%, transparent); }
+  .grade li:nth-child(n + 2):nth-child(-n + 5) .foto img { object-position: 50% 0; }
+  .grade li:nth-child(n + 2):nth-child(-n + 5) .texto { gap: 8px; padding-top: 16px; padding-inline: clamp(16px, 1.3vw, 32px); }
+  .grade li:nth-child(n + 2):nth-child(-n + 5) h3 { font-size: clamp(1.5rem, 1.7vw, 2.75rem); }
+  .grade li:nth-child(n + 2):nth-child(-n + 5) p { min-height: 2lh; font-size: clamp(1rem, 1.1vw, 1.75rem); }
+  .grade li:nth-child(n + 2):nth-child(-n + 5) .mostra { min-height: calc(2lh + 12px); }
+}
+/* em tela estreita há título que quebra: reserva as duas linhas para os vizinhos não desalinharem */
+@media (min-width: 1000px) and (max-width: 1365px) {
+  .grade li:nth-child(n + 2):nth-child(-n + 5) h3 { min-height: 2lh; }
+}
+/* Frota: casa alta no toque, para a fila de caminhões ficar acima do texto */
+.grade li:first-child .foto img { object-position: 50% 30%; }
+@media (max-width: 699px) {
+  .grade li:first-child { min-height: 600px; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .grade li:first-child { min-height: 900px; }
 }
