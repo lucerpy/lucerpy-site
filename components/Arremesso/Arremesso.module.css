@@ -74,7 +74,7 @@
   background: var(--color-primary, #ccec7b);
   cursor: grab;
   touch-action: none;
-  transform: translate(calc(100cqw - var(--d) - 96px), calc(100cqh - var(--d) * 1.15));
+  transform: translate(calc(100cqw - var(--d) - max(96px, var(--gutter, 24px) / 2 + 64px)), calc(100cqh - var(--d) * 1.15));
   will-change: transform;
 }
 
