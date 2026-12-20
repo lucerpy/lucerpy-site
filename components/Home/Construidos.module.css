@@ -50,3 +50,5 @@
 @media (min-width: 700px) and (max-width: 999px) {
   .grade li:first-child { min-height: 900px; }
 }
+/* na casa que abre, o texto deixa o pé livre para o convite */
+.grade li:has(> button) > div:has(> h3) { padding-bottom: calc(60px + clamp(20px, 1.8vw, 40px)); }

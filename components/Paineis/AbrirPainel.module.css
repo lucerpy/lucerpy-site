@@ -1,0 +1,22 @@
+.casa { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: flex-start; padding: clamp(20px, 1.8vw, 40px); border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.casa:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; box-shadow: none; }
+.convite { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; font-size: var(--control-text); }
+
+.janela { width: min(96vw, 2400px); max-width: none; height: 94dvh; max-height: none; margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-bg); color: var(--color-ink); }
+.janela::backdrop { background: rgb(12 13 17 / 0.85); }
+.folha { display: flex; flex-direction: column; height: 100%; }
+.topo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 16px; padding: 12px clamp(12px, 1.6vw, 40px); border-bottom: 1px solid var(--color-border); }
+.topo h2 { font-family: var(--font-heading); font-size: clamp(1.5rem, 2vw, 3rem); font-weight: 800; }
+.topo p { justify-self: start; padding: 6px 12px; border: 1px dashed var(--color-accent); border-radius: 8px; color: var(--color-ink); font-size: clamp(0.8125rem, 0.8vw, 1.25rem); line-height: 1.3; }
+.topo button { grid-column: 3; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-bg-lighter); color: inherit; cursor: pointer; }
+.corpo { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.carregando { padding: 24px; }
+/* a passagem em meios-tons, o mesmo verde do mouse sobre a casa */
+.veu { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle, transparent 1.5px, rgb(12 13 17 / 0.85) 2.6px) 0 0 / 5px 5px, var(--color-primary); }
+
+@media (max-width: 599px) {
+  .janela { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .topo { grid-template-columns: 1fr auto; }
+  .topo p { grid-row: 2; grid-column: 1 / -1; }
+  .topo button { grid-column: 2; grid-row: 1; }
+}

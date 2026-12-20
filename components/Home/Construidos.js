@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Button from '@/components/Button/Button';
+import AbrirPainel from '@/components/Paineis/AbrirPainel';
 import styles from './Construidos.module.css';
 
 // Experiência do Lucas, não projeto da Lucerpy: sem empresa, setor, sistema ou número.
@@ -33,6 +34,8 @@ export default function Construidos() {
               <p>{problema}</p>
               <p className={styles.mostra}>{mostra}</p>
             </div>
+            {/* só a Frota por enquanto: é o modelo dos outros seis */}
+            {i === 0 && <AbrirPainel slug="frota" nome={nome} />}
           </li>
         ))}
       </ul>
