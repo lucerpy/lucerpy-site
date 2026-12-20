@@ -16,12 +16,13 @@
 .custos { display: flex; flex-direction: column; }
 .custos ol { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; min-height: 220px; }
 .custos li { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--color-text-muted); }
-.custos button { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; padding: 0; border: 0; border-bottom: 1px solid var(--color-text-muted); background: none; color: var(--color-ink); font: inherit; cursor: pointer; }
-.valor { font-size: 0.8125em; white-space: nowrap; opacity: 0; }
-/* a barra fica numa caixa de altura própria para a porcentagem valer */
-.barra { width: min(70%, 56px); flex: none; max-height: calc(100% - 24px); border-radius: 4px 4px 0 0; background: var(--color-primary); opacity: 0.45; }
-.custos button:hover .valor, .custos button:focus-visible .valor, .custos button:focus .valor, .custos button[aria-current] .valor { opacity: 1; }
-.custos button:hover .barra, .custos button:focus .barra, .custos button[aria-current] .barra { opacity: 1; }
+.custos button { flex: 1; width: 100%; display: flex; flex-direction: column; padding: 1.75em 0 0; border: 0; border-bottom: 1px solid var(--color-text-muted); background: none; color: var(--color-ink); font: inherit; cursor: pointer; }
+.coluna { flex: 1; position: relative; }
+.barra { position: absolute; bottom: 0; left: 50%; width: min(70%, 56px); transform: translateX(-50%); border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--color-primary) 45%, transparent); }
+/* o valor fica acima da barra, fora da altura dela */
+.valor { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 0.8125em; white-space: nowrap; opacity: 0; }
+.custos button:hover .valor, .custos button:focus .valor, .custos button[aria-current] .valor { opacity: 1; }
+.custos button:hover .barra, .custos button:focus .barra, .custos button[aria-current] .barra { background: var(--color-primary); }
 .custos button[aria-current] .valor { font-weight: 700; }
 
 .situacao li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 10px; padding-block: 10px; }

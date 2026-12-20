@@ -67,8 +67,12 @@ export default function PainelFrota() {
             <li key={nome}>
               {/* botão: o valor aparece no mouse, no toque e no teclado; o rótulo é lido por inteiro */}
               <button type="button" aria-label={`${nome}: ${reais(valor)}`} aria-current={i === 5 ? 'true' : undefined}>
-                <span className={styles.valor}>{curto(valor)}</span>
-                <span className={styles.barra} style={{ height: `${(valor / teto) * 100}%` }} />
+                {/* a caixa da barra não tem mais nada dentro: a porcentagem vale sobre ela inteira, a partir do zero */}
+                <span className={styles.coluna}>
+                  <span data-barra className={styles.barra} style={{ height: `${(valor / teto) * 100}%` }}>
+                    <span className={styles.valor}>{curto(valor)}</span>
+                  </span>
+                </span>
               </button>
               <span aria-hidden="true">{nome.slice(0, 3)}</span>
             </li>
