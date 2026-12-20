@@ -169,10 +169,12 @@
 /* quatro serviços grandes na largura toda; respiro 8 do painel e raio 32 - 8 = 24 no item */
 .largo[hidden] { display: none; }
 .largo { padding: 8px; }
-.itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; }
+/* a letra segue a largura da caixa, não a da janela: com a pílula encolhida os nomes encavalavam */
+.itens { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; }
 .itens li { display: flex; }
 .item {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -180,7 +182,7 @@
   border-radius: 24px;
   color: var(--color-ink);
 }
-.item strong { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.05; letter-spacing: -0.03em; }
+.item strong { font-family: var(--font-heading); font-size: clamp(1.25rem, 2.4cqi, 2.25rem); line-height: 1.05; letter-spacing: -0.03em; }
 .item strong i { font-style: normal; color: var(--color-primary); }
 .item span { color: var(--color-text-muted); font-size: 1rem; }
 .item:hover, .item:focus-visible { background: var(--color-primary); color: var(--color-on-primary); }
