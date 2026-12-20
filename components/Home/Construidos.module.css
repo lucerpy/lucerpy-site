@@ -8,7 +8,7 @@
 /* véu: 88% de grafite atrás de todo o texto garante 4,5:1 mesmo sobre branco */
 .texto { display: flex; flex-direction: column; gap: 10px; padding: 48px clamp(20px, 1.8vw, 40px) clamp(20px, 1.8vw, 40px); background: linear-gradient(to bottom, transparent, rgb(12 13 17 / 0.88) 48px); }
 .grade h3 { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.2vw, 3rem); font-weight: 800; line-height: 1.05; }
-.grade p { font-size: var(--text-lead); line-height: 1.4; color: #D5D7DD; }
+.grade p { font-size: var(--text-lead); line-height: 1.4; color: #D5D7DD; text-wrap: balance; }
 .grade .mostra { padding-top: 10px; color: #FFFFFF; border-top: 2px solid var(--color-primary); }
 .grade li:first-child h3 { font-size: clamp(2.5rem, 5vw, 7rem); color: var(--color-primary); }
 /* o mesmo gesto dos botões: o verde cresce em círculo, em meios-tons como na abertura */

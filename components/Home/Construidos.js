@@ -9,7 +9,7 @@ const PAINEIS = [
   ['Condução segura', 'Eventos de direção que ninguém acompanha.', 'Eventos por pessoa e por gestor.', '/servicos/paineis/conducao-segura.jpg'],
   ['Presença de equipes', 'Falta descoberta tarde.', 'Faltas por posto e turno, avisadas ao gestor da equipe.', '/servicos/paineis/presenca-de-equipes.jpg'],
   ['Certificados e licenças', 'Validade que passa sem ninguém ver.', 'O que vence em breve e o que já venceu.', '/servicos/paineis/certificados-e-licencas.jpg'],
-  ['Fornecedores', 'Não conformidade que some no e-mail.', 'Em que etapa cada uma está e há quanto tempo.', '/servicos/paineis/fornecedores.jpg'],
+  ['Fornecedores', 'Não conformidade que some no e‑mail.', 'Em que etapa cada uma está e há quanto tempo.', '/servicos/paineis/fornecedores.jpg'],
   ['Pesquisa de satisfação', 'Muita resposta e nenhuma leitura.', 'As respostas viram nota por local e período.', '/servicos/paineis/pesquisa-de-satisfacao.jpg'],
   ['Mapa de unidades', 'Informação de cada unidade espalhada.', 'Todas num mapa, com a estrutura de cada uma.', '/servicos/paineis/mapa-de-unidades.jpg'],
 ];
