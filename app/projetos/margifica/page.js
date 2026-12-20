@@ -36,7 +36,7 @@ export default function Margifica() {
       screens={[
         ['inicio.jpg', 'página inicial'],
         ['testar.jpg', 'teste com um produto e a sobra em cada canal'],
-        ['respostas.jpg', 'as três respostas antes de decidir o preço', 'Três respostas antes do preço', 'Quanto sobra neste preço, se o preço é bom e quanto cobrar para sobrar o que você quer.'],
+        ['respostas-112.jpg', 'as três respostas antes de decidir o preço', 'Três respostas antes do preço', 'Quanto sobra neste preço, se o preço é bom e quanto cobrar para sobrar o que você quer.'],
         ['precos.jpg', 'planos e preços', 'Teste e planos à vista', '7 dias de teste sem cartão. Depois, Profissional a R$ 49,90 ou Escala a R$ 249,90 por mês.'],
       ]}
       heading="A conta antes do anúncio"
