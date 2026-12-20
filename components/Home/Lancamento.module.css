@@ -1,33 +1,52 @@
-/* quase uma tela: nome de ponta a ponta, texto à esquerda e a tela do app saindo pela direita */
-.faixa {
-  display: grid;
-  gap: clamp(16px, 3svh, 48px) var(--col-gap);
-  align-content: center;
-  min-height: 90svh;
-  padding-block: clamp(40px, 6svh, 120px);
-  border-bottom: 1px solid var(--color-border);
+/* Cores dos tokens do app (calculadora-margem, index.css): o degradê é o --sol do Início no tema claro;
+   azul-marinho --foreground; azul de apoio --link. */
+.margi {
+  --mg-marinho: #1b2a4a;
+  --mg-azul: #2f4a80;
+  --banda: clamp(64px, 10svh, 160px);
+  position: relative;
   overflow: hidden;
+  padding-block: calc(var(--banda) + 4px);
+  color: var(--mg-marinho);
+  background:
+    radial-gradient(90% 120% at 0% 0%, #ffc65c, transparent 60%),
+    radial-gradient(80% 110% at 100% 100%, #ff6f2e, transparent 65%),
+    #ff8a0f;
 }
-.rotulo, .nome { grid-column: 1 / -1; }
-.rotulo { font-size: var(--text-lead); color: var(--color-primary); }
-.nome {
-  font-size: clamp(3.5rem, min(14.8vw, 26svh), 26rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: var(--track-gigante);
+.margi ::selection { background: var(--mg-marinho); color: #fff; }
+
+/* color = a cor dos pontos: o preto do site */
+.banda { position: absolute; left: 0; top: -1px; width: 100%; height: var(--banda); color: var(--color-bg); pointer-events: none; }
+.banda[data-fim] { top: auto; bottom: -1px; }
+@media (prefers-reduced-motion: reduce) {
+  .margi { --banda: clamp(40px, 6svh, 96px); }
+  .banda { display: none; }
 }
-.texto { display: grid; gap: 24px; justify-items: start; align-content: center; }
-.linha { max-width: 18em; font-size: var(--text-lead); }
+
+.grade { display: grid; gap: clamp(16px, 2.5svh, 32px) var(--col-gap); }
+.chamada, .nome { grid-column: 1 / -1; }
+.chamada { max-width: 24em; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 3.5rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+/* a logo ocupa o mesmo tamanho que a palavra tinha (4,47 vezes o corpo da letra) */
+.nome { line-height: 0; }
+.nome img { display: block; width: min(100%, calc(clamp(3.5rem, min(14.8vw, 26svh), 26rem) * 4.47)); height: auto; }
+
+.texto { display: grid; gap: 24px; justify-items: start; align-content: start; }
+.linha { max-width: 24em; font-size: var(--text-lead); font-weight: 500; }
+.margi .botao { background-color: var(--mg-marinho); border-color: var(--mg-marinho); color: #fff; --cheio: var(--mg-azul); --sobre: #fff; }
+.margi .botao:focus-visible { outline-color: var(--mg-marinho); }
+.por { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; font-weight: 600; }
+/* marca oficial da Lucerpy em uma cor só, pequena */
+.lucerpy { display: block; width: 96px; aspect-ratio: 2341.9 / 734.9; background: var(--mg-marinho); mask: url(/logo/marca-deitada.svg) center / contain no-repeat; }
+
 .tela { min-width: 0; }
-.tela img { display: block; width: 100%; height: auto; border: 1px solid var(--color-primary); border-radius: clamp(24px, 2vw, 48px); }
-.tela figcaption { padding-top: 8px; font-size: 0.875rem; color: var(--color-text-muted); }
+.tela img { display: block; width: 100%; height: auto; border-radius: clamp(16px, 1.4vw, 32px); box-shadow: 0 24px 64px rgb(27 42 74 / 0.35); }
+.tela figcaption { padding-top: 12px; font-size: 0.875rem; font-weight: 600; }
+
 @media (min-width: 1000px) {
-  .faixa { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
-  /* sai pela borda só a folga de dentro da tela: nenhum valor é cortado */
-  .tela { justify-self: end; width: min(100%, 120svh); margin-right: calc(-1 * var(--gutter) - 1vw); }
+  .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+  /* até 1440 de largura: o arquivo tem 2880, nítido em 2x */
+  .tela { justify-self: end; width: min(100%, 1440px, 85svh); }
 }
-.tela img.estreita { display: none; max-width: 420px; }
 @media (max-width: 767px) {
-  .tela img.larga { display: none; }
-  .tela img.estreita { display: block; }
+  .tela { justify-self: center; width: min(100%, 420px); }
 }
