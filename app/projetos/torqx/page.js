@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { PAGINAS } from '../paginas';
 import { OG } from '@/lib/og';
 
 export const metadata = {
@@ -26,6 +27,7 @@ export const metadata = {
 export default function Torqx() {
   return (
     <CaseScreens
+      pagina={PAGINAS.torqx}
       title="Torqx Testing Equipment"
       meta="E-commerce"
       description={
@@ -39,10 +41,10 @@ export default function Torqx() {
       size={[1200,750]}
       edge={0}
       cuts={{"torqx-top.jpg":[0,23],"torqx-mid.jpg":[3,9],"torqx-check.jpg":[4,3],"torqx-form.jpg":[5,0],"torqx-bottom.jpg":[0,8]}}
-      zoom={{"torqx-check.jpg":[18.3,41.5,20.6,50],"torqx-form.jpg":[26,20.5,23.5,37.5],"torqx-bottom.jpg":[53,8,25,56]}}
+      zoom={{"torqx-mid.jpg":[16,3,68,44],"torqx-check.jpg":[18.3,41.5,20.6,50],"torqx-form.jpg":[26,20.5,23.5,37.5],"torqx-bottom.jpg":[53,8,25,56]}}
       screens={[
         ["torqx-top.jpg","página inicial"],
-        ["torqx-mid.jpg","logos de clientes e conteúdo técnico"],
+        ["torqx-mid.jpg","logos de clientes e conteúdo técnico", "Quem usa e por que confiar", "As marcas atendidas e a explicação de por que a AW é referência em dinamômetros."],
         ["torqx-check.jpg","benefícios e características do produto","Cada característica, com sua própria justificativa","Cada recurso do equipamento vem com o porquê ele importa para quem opera a máquina."],
         ["torqx-form.jpg","formulário de orçamento e equipe","O pedido de orçamento chega qualificado","O formulário pede empresa e WhatsApp junto com o e-mail."],
         ["torqx-bottom.jpg","página de produto","Uma página de produto que também educa","Galeria e a evolução técnica do modelo."],

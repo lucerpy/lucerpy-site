@@ -2,6 +2,7 @@ import styles from '../case.module.css';
 import Fatos from '../Fatos';
 import Link from 'next/link';
 import CaseOpening from '@/components/CaseOpening/CaseOpening';
+import { PAGINAS } from '../paginas';
 import ChamadaFinal from '@/components/ChamadaFinal/ChamadaFinal';
 import { Fragment } from 'react';
 import BeforeAfter from '@/components/BeforeAfter/BeforeAfter';
@@ -93,8 +94,7 @@ export default function ConceitoMetais() {
     <article className={styles.caseArticle}>
       <CaseOpening
         title="Conceito Metais"
-        desktop={{ src: '/cases/conceito-metais/home-desktop.jpeg', alt: 'Conceito Metais: página inicial da loja nova', width: 1440, height: 5300, crop: 12 }}
-        mobile={{ src: '/cases/conceito-metais/home-mobile.jpeg', alt: 'Conceito Metais: página inicial da loja nova no celular', width: 780, height: 4600 }}
+        pagina={{ ...PAGINAS['conceito-metais'], alt: 'Conceito Metais: página inicial da loja nova' }}
       />
 
       <section className={styles.intro}>

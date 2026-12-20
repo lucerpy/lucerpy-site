@@ -1,5 +1,6 @@
 import CaseScreens from '../CaseScreens';
 import { OG } from '@/lib/og';
+import { PAGINAS } from '../paginas';
 
 const DESCRICAO = 'Margifica, produto da própria Lucerpy: preço e margem em 7 canais de venda, já com comissão, frete e imposto.';
 
@@ -22,6 +23,7 @@ export default function Margifica() {
   return (
     <CaseScreens
       title="Margifica"
+      pagina={PAGINAS.margifica}
       meta="Produto próprio da Lucerpy"
       description={
         <>

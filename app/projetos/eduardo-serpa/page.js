@@ -1,4 +1,5 @@
 import CaseScreens from '../CaseScreens';
+import { PAGINAS } from '../paginas';
 import { OG } from '@/lib/og';
 
 export const metadata = {
@@ -26,6 +27,7 @@ export const metadata = {
 export default function EduardoSerpa() {
   return (
     <CaseScreens
+      pagina={PAGINAS['eduardo-serpa']}
       title="Eduardo Serpa"
       meta="Landing page, portfólio pessoal"
       description={
@@ -39,10 +41,10 @@ export default function EduardoSerpa() {
       size={[1440,900]}
       edge={1}
       cuts={{"stack.jpeg":[30,0],"projetos.jpeg":[0,17],"contato.jpeg":[30,0]}}
-      zoom={{"experiencia.jpeg":[18,36,40,60],"projetos.jpeg":[62,43,24,40],"automacoes.jpeg":[62,41,25,33],"contato.jpeg":[12,35,52,28]}}
+      zoom={{"stack.jpeg":[9,30,42,58],"experiencia.jpeg":[18,36,40,60],"projetos.jpeg":[62,43,24,40],"automacoes.jpeg":[62,41,25,33],"contato.jpeg":[12,35,52,28]}}
       screens={[
         ["hero.jpeg","página inicial"],
-        ["stack.jpeg","stack técnica"],
+        ["stack.jpeg","stack técnica", "Ferramentas por área", "E-commerce, backend, IA e marketing em blocos, para achar rápido o que importa."],
         ["experiencia.jpeg","linha do tempo de experiência","Trajetória em linha do tempo","Cada posição vem com o trabalho técnico feito nela, não só cargo e data."],
         ["projetos.jpeg","seção de projetos","Cases da própria Lucerpy, linkados de verdade","Os cases da agência aparecem com link direto para o case completo."],
         ["automacoes.jpeg","automações em código aberto","Código de verdade","Repositórios de integração, sanitizados para portfólio."],

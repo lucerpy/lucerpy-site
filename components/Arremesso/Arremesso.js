@@ -34,6 +34,7 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
     let w = 0;
     let h = 0;
     let raio = 0;
+    let folga = 96; // do repouso à beirada direita
     let raf = 0;
     let antes = 0;
     let naTela = false;
@@ -48,7 +49,7 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
     const p = { x: 0, y: 0, vx: 0, vy: 0 };
     // canto de descanso (o mesmo do CSS): embaixo à direita, onde não há palavra
     // tela estreita: acima do convite e do botão do WhatsApp; larga: 96 px livres para o botão
-    const casa = () => (w < 900 ? [w - raio - 16, h - raio - 96] : [w - raio - 96, h - raio * 1.3]);
+    const casa = () => (w < 900 ? [w - raio - 16, h - raio - 96] : [w - raio - folga, h - raio * 1.3]);
     // cada palavra: centro de casa, meia largura e altura, deslocamento, giro e velocidades
     const itens = [...el.querySelectorAll('[data-palavra]')].map((no) => ({ no, cx: 0, cy: 0, mw: 0, mh: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, toque: -Infinity }));
 
@@ -63,6 +64,8 @@ export default function Arremesso({ palavras, rotulo = 'Serviços' }) {
       w = r.width;
       h = r.height;
       raio = b.offsetWidth / 2;
+      // o botão do WhatsApp ocupa meia margem + 32 px; mais 32 para a bola e o pulso não encostarem
+      folga = Math.max(96, parseFloat(getComputedStyle(el.querySelector('ul')).paddingRight) / 2 + 64);
       itens.forEach((i) => {
         i.no.style.transform = '';
         const q = i.no.getBoundingClientRect();

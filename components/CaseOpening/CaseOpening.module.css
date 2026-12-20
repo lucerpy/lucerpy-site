@@ -127,6 +127,29 @@
   100% { transform: translateY(min(0px, calc(-100% + 100svh))); }
 }
 
+/* Página navegável: a moldura cresce até caber inteira abaixo do menu e a rolagem corre a página
+   por dentro. Sem JavaScript ou com movimento reduzido: a mesma vista inicial, parada. */
+.navega { height: auto; }
+.navega[data-vivo] { height: calc(100svh + var(--cresce) + var(--percurso)); }
+.navega .stage { position: relative; }
+.navega[data-vivo] .stage { position: sticky; }
+.navega .frame {
+  --ini: calc(100svh - var(--room, 54svh) + var(--desc, 0px)); /* topo da moldura parada, logo abaixo do nome */
+  top: var(--header-h);
+  bottom: auto;
+  left: max(16px, calc(50% - 1100px));
+  width: min(100% - 32px, 2200px);
+  height: calc(100svh - var(--header-h) - 16px);
+  transform-origin: 50% 0;
+  transform: translateY(calc((1 - var(--g)) * (var(--ini) - var(--header-h)))) scale(calc(var(--start) + (1 - var(--start)) * var(--g)));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 40px 80px rgba(22, 24, 31, 0.18);
+}
+.pagina { transform: translateY(var(--anda, 0px)); will-change: transform; }
+.pagina img { display: block; width: 100%; height: auto; }
+.pagina div img { margin-top: -1px; } /* sobrepõe 1 px: com zoom aparecia um risco na emenda das fatias */
+
 /* Movimento reduzido: título e tela empilhados, tela parada, sem rolagem presa */
 @media (prefers-reduced-motion: reduce) {
   .opening { height: auto; }
@@ -135,6 +158,7 @@
   .title { animation: none; }
   .frame { position: relative; height: auto; transform: none; margin-inline: var(--gutter); border-radius: var(--radius-xl); box-shadow: none; }
   .scroller { animation: none; max-height: 80svh; overflow: hidden; }
+  .navega .frame { position: relative; top: auto; left: auto; width: auto; height: 80svh; transform: none; box-shadow: none; }
 }
 
 /* tablet em pé: as capturas são mais baixas que a tela, então ficam paradas, sem sobra branca */
