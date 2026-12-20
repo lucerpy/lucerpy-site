@@ -38,10 +38,10 @@ export default function GuiaLMS() {
       size={[1200,750]}
       edge={0}
       cuts={{"guialms-home.jpg":[0,23],"guialms-article.jpg":[0,8],"guialms-content.jpg":[25,11]}}
-      zoom={{"guialms-article.jpg":[26,40,37,50],"guialms-content.jpg":[25,26,39,60]}}
+      zoom={{"guialms-categories.jpg":[22,0,58,48],"guialms-article.jpg":[26,40,37,50],"guialms-content.jpg":[25,26,39,60]}}
       screens={[
         ["guialms-home.jpg","página inicial"],
-        ["guialms-categories.jpg","categorias e newsletter"],
+        ["guialms-categories.jpg","categorias e newsletter", "Artigos separados por assunto", "Escolha do editor, newsletter e os temas do portal, cada um com o seu bloco."],
         ["guialms-article.jpg","página de artigo","Artigo com estrutura de autoridade","Autor identificado, categoria, tempo de leitura e compartilhamento fixo."],
         ["guialms-content.jpg","conteúdo aprofundado","Profundidade organizada para ser escaneada","Subtítulos, listas numeradas e destaques quebram textos longos em passos."],
       ]}

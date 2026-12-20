@@ -9,7 +9,9 @@ export default function CaseScreens({ title, meta, description, metrics, feito, 
   const cut = (file) => { const [t, b] = cuts[file] || [0, 0]; return [t, edge, b]; };
   // zoom = [x, y, largura, altura] em %
   const closeUp = (file) => { const [x, y, w, h] = zoom[file] || [0, 0, 100, 100]; return [y, 100 - x - w, 100 - y - h, x]; };
-  const [first, second, ...rest] = screens;
+  // a segunda tela só abre o case parado; com a página navegável, volta à galeria se tiver texto próprio
+  const [first, second] = screens;
+  const rest = screens.slice(pagina && second[2] ? 1 : 2);
   return (
     <article className={styles.caseArticle}>
       <CaseOpening
