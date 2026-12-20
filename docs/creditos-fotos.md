@@ -17,7 +17,7 @@ O efeito de retícula é um shader escrito aqui (components/Fundo); nenhum códi
 
 ## Painéis em /servicos
 
-Licença conferida na página de cada foto no Wikimedia Commons (CC0 ou domínio público; uso comercial livre). Todas em preto e branco contrastado e recortadas. No volante o emblema foi borrado; o extintor é um corte fechado da parte de cima, sem rótulo nem marca.
+Licença conferida na página de cada foto no Wikimedia Commons (CC0 ou domínio público; uso comercial livre). Todas em preto e branco contrastado e recortadas. No volante o emblema foi borrado; o extintor é um corte fechado da parte de cima, sem rótulo. Há marcas pequenas, ilegíveis no tamanho usado, nas caixas de fornecedores e na mangueira do extintor.
 
 | Arquivo | Obra | Autor | Endereço | Licença |
 |---|---|---|---|---|

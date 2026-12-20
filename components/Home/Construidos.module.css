@@ -42,6 +42,10 @@
 @media (min-width: 1000px) and (max-width: 1365px) {
   .grade li:nth-child(n + 2):nth-child(-n + 5) h3 { min-height: 2lh; }
 }
+/* aqui uma frase de baixo vira três linhas: reserva as três nas quatro casas */
+@media (min-width: 1000px) and (max-width: 1179px) {
+  .grade li:nth-child(n + 2):nth-child(-n + 5) .mostra { min-height: calc(3lh + 12px); }
+}
 /* Frota: casa alta no toque, para a fila de caminhões ficar acima do texto */
 .grade li:first-child .foto img { object-position: 50% 30%; }
 @media (max-width: 699px) {
