@@ -46,6 +46,11 @@
   .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
   /* até 1440 de largura: o arquivo tem 2880, nítido em 2x */
   .tela { justify-self: end; width: min(100%, 1440px, 85svh); }
+  /* a coluna do texto é curta perto da tela: centrada nela e com letra que cresce junto, sem vazio embaixo */
+  .texto { align-self: center; gap: clamp(24px, 1.6vw, 48px); }
+  .linha { max-width: 18em; font-size: clamp(var(--text-lead), 1.9vw, 2.75rem); line-height: 1.4; }
+  .por { font-size: clamp(0.9375rem, 1vw, 1.5rem); }
+  .lucerpy { width: clamp(96px, 6.5vw, 180px); }
 }
 @media (max-width: 767px) {
   .tela { justify-self: center; width: min(100%, 420px); }
