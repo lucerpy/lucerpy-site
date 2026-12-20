@@ -35,9 +35,9 @@ export default function Margifica() {
       size={[1830, 1144]}
       screens={[
         ['inicio.jpg', 'página inicial'],
-        ['testar.jpg', 'teste com um produto e a sobra em cada canal'],
+        ['testar-112.jpg', 'teste com um produto e a sobra em cada canal'],
         ['respostas-112.jpg', 'as três respostas antes de decidir o preço', 'Três respostas antes do preço', 'Quanto sobra neste preço, se o preço é bom e quanto cobrar para sobrar o que você quer.'],
-        ['precos.jpg', 'planos e preços', 'Teste e planos à vista', '7 dias de teste sem cartão. Depois, Profissional a R$ 49,90 ou Escala a R$ 249,90 por mês.'],
+        ['precos-112.jpg', 'planos e preços', 'Teste e planos à vista', '7 dias de teste sem cartão. Depois, Profissional a R$ 49,90 ou Escala a R$ 249,90 por mês.'],
       ]}
       heading="A conta antes do anúncio"
       lead="Mercado Livre, Shopee, TikTok Shop, SHEIN, loja online, loja física e atacado."
